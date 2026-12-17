@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Alpenglow · Mac beta</title>
+    <sparkle:bundleIdentifier>io.github.hardchor.alpenglow.beta</sparkle:bundleIdentifier>
+    <item>
+      <title>Alpenglow 0.71.0 · Beta 7100</title>
+      <sparkle:version>7100</sparkle:version>
+      <sparkle:shortVersionString>0.71.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/hardchor/alpenglow/releases/download/v0.71.0-beta.7100/Alpenglow-0.71.0-7100-arm64.zip" length="217603948" type="application/octet-stream" sparkle:edSignature="Hl98fDRM+nuzArMQOxMLygkY28aaGm53CAl0LpNdZ3m6md43x6fvDzLLM+MLWhe/TGIV80B4NTN5f2AcqTs1Cw=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: MludYk9b0QD00bku416E/vXWYjRq+KGL2ZroV6XUbyFfevIEWVsWA0w0SaQAJX3wyb+ejIc7rI6MfD4zvJCCBw==
+length: 1108
+-->
