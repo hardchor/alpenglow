@@ -1,0 +1,93 @@
+{
+  "id": "SmartphoneMap",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Handhelds",
+  "pivots": {},
+  "sockets": {
+    "Grip": [
+      0,
+      0,
+      0
+    ],
+    "Screen": [
+      0,
+      0,
+      0.0056
+    ],
+    "RearLens": [
+      0.021,
+      0.055,
+      -0.0079
+    ],
+    "FrontLens": [
+      0,
+      0.067,
+      0.0056
+    ],
+    "Shutter": [
+      0.0384,
+      0.01,
+      0
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "face": "+Z",
+  "screenMetres": [
+    0.068,
+    0.144
+  ],
+  "bounds": [
+    [
+      -0.0389,
+      -0.07635,
+      -0.008271
+    ],
+    [
+      0.0389,
+      0.076,
+      0.00756
+    ]
+  ],
+  "textureSize": 256,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 3588,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/SmartphoneMap_LOD0.glb",
+      "unity": "Unity/SmartphoneMap_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 736,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/SmartphoneMap_LOD1.glb",
+      "unity": "Unity/SmartphoneMap_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 368,
+      "meshes": 1,
+      "webTextureSize": 64,
+      "web": "Web/SmartphoneMap_LOD2.glb",
+      "unity": "Unity/SmartphoneMap_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/SmartphoneMap.blend": "4642639f32bd42febddeefe50c38c77ad06b91e358a22c69cc9a37b6e77cab5c",
+    "Exports/Unity/Textures/SmartphoneMap_BaseColor.png": "1156213dfceeb3d8341c0842081abcc7d8dac297a20298346e6419aefb4e33b5",
+    "Exports/Unity/Textures/SmartphoneMap_Emission.png": "3602baee7305eb661b3d83bc39122457fd86261d89972374ee79a44dfa8873f2",
+    "Exports/Unity/Textures/SmartphoneMap_MetalSmooth.png": "31d0b640d24ab7cc175f6dc8cdd333abaee4e670ebe8d1990b1d1f932b473fae",
+    "Exports/Unity/Textures/SmartphoneMap_Normal.png": "900962f0ed116bbfc4c923cff2ebdd17dc24d0c162fb209bbde51c52d48d0ebf",
+    "Exports/Unity/Textures/SmartphoneMap_Occlusion.png": "baf8aac0453f2077d9d4615c125106e3a0b9ed55d729081608c9ba479cd24c7d",
+    "Exports/Web/SmartphoneMap_LOD0.glb": "d7b4096284d399474a7305a3ed7555ae95120c199eaa79ce8fc3cea074a689ae",
+    "Exports/Unity/SmartphoneMap_LOD0.fbx": "01d7bdc31986d3f7cabb0b1758942ed4a405fe2397dc0830f84d172977ccdf07",
+    "Exports/Web/SmartphoneMap_LOD1.glb": "6e9cf85a2035145c2de0ece2d3a5bb1b05165af49df88f04c87ced08b7bf47c9",
+    "Exports/Unity/SmartphoneMap_LOD1.fbx": "733746e9d31945c0d5103fbd720ffa6ac6cc46600d90f73d5a1f389ccb532d29",
+    "Exports/Web/SmartphoneMap_LOD2.glb": "87f94027a48a443f43a3a6f4ffacf25f2c9668b5d50e5b5b79e8d1e03b7e296e",
+    "Exports/Unity/SmartphoneMap_LOD2.fbx": "0206e7bd25ff07c58ee02488bd39190702b2ba22adfc283456032dd09c60c307"
+  }
+}

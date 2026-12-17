@@ -1,0 +1,383 @@
+{
+  "id": "AlpineSkierJunior",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Riders",
+  "pivots": {
+    "Root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Hips": [
+      0.0,
+      0.660593,
+      -0.02376
+    ],
+    "Spine": [
+      0.0,
+      0.769313,
+      -0.02376
+    ],
+    "Chest": [
+      0.0,
+      0.882353,
+      -0.02376
+    ],
+    "Neck": [
+      0.0,
+      1.008353,
+      -0.02376
+    ],
+    "Head": [
+      0.0,
+      1.104113,
+      -0.01512
+    ],
+    "Gear": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Board": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Clavicle_L": [
+      0.0,
+      1.008353,
+      -0.02376
+    ],
+    "UpperArm_L": [
+      0.151258,
+      1.008353,
+      -0.02376
+    ],
+    "Forearm_L": [
+      0.281578,
+      0.826193,
+      -0.02376
+    ],
+    "Hand_L": [
+      0.381658,
+      0.665633,
+      0.01152
+    ],
+    "Thigh_L": [
+      0.077875,
+      0.660593,
+      -0.02376
+    ],
+    "Shin_L": [
+      0.077875,
+      0.380822,
+      -0.02376
+    ],
+    "Foot_L": [
+      0.077875,
+      0.11088,
+      -0.02376
+    ],
+    "Ski_L": [
+      0.077875,
+      -0.0,
+      0.0
+    ],
+    "Pole_L": [
+      0.406368,
+      0.625989,
+      0.020231
+    ],
+    "Clavicle_R": [
+      0.0,
+      1.008353,
+      -0.02376
+    ],
+    "UpperArm_R": [
+      -0.151258,
+      1.008353,
+      -0.02376
+    ],
+    "Forearm_R": [
+      -0.281578,
+      0.826193,
+      -0.02376
+    ],
+    "Hand_R": [
+      -0.381658,
+      0.665633,
+      0.01152
+    ],
+    "Thigh_R": [
+      -0.077875,
+      0.660593,
+      -0.02376
+    ],
+    "Shin_R": [
+      -0.077875,
+      0.380822,
+      -0.02376
+    ],
+    "Foot_R": [
+      -0.077875,
+      0.11088,
+      -0.02376
+    ],
+    "Ski_R": [
+      -0.077875,
+      -0.0,
+      0.0
+    ],
+    "Pole_R": [
+      -0.406368,
+      0.625989,
+      0.020231
+    ]
+  },
+  "sockets": {
+    "GoggleView": [
+      0.0,
+      1.153793,
+      0.12168
+    ],
+    "SeatContact": [
+      0.0,
+      0.584273,
+      -0.02376
+    ],
+    "BoardContact": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "BoardNose": [
+      0.0,
+      0.06336,
+      0.51894
+    ],
+    "Grip_L": [
+      0.406368,
+      0.625989,
+      0.020231
+    ],
+    "Sole_L": [
+      0.077875,
+      0.04392,
+      0.0
+    ],
+    "SkiContact_L": [
+      0.077875,
+      -0.0,
+      0.0
+    ],
+    "SkiTip_L": [
+      0.077875,
+      0.07992,
+      0.626256
+    ],
+    "PoleTip_L": [
+      0.406368,
+      -0.148011,
+      0.020231
+    ],
+    "Binding_L": [
+      0.0,
+      0.04392,
+      0.19296
+    ],
+    "Grip_R": [
+      -0.406368,
+      0.625989,
+      0.020231
+    ],
+    "Sole_R": [
+      -0.077875,
+      0.04392,
+      0.0
+    ],
+    "SkiContact_R": [
+      -0.077875,
+      -0.0,
+      0.0
+    ],
+    "SkiTip_R": [
+      -0.077875,
+      0.07992,
+      0.626256
+    ],
+    "PoleTip_R": [
+      -0.406368,
+      -0.148011,
+      0.020231
+    ],
+    "Binding_R": [
+      0.0,
+      0.04392,
+      -0.19296
+    ]
+  },
+  "parents": {
+    "Hips": "Root",
+    "Spine": "Hips",
+    "Chest": "Spine",
+    "Neck": "Chest",
+    "Head": "Neck",
+    "GoggleView": "Head",
+    "SeatContact": "Hips",
+    "Gear": "Root",
+    "Board": "Gear",
+    "BoardContact": "Board",
+    "BoardNose": "Board",
+    "Clavicle_L": "Chest",
+    "UpperArm_L": "Clavicle_L",
+    "Forearm_L": "UpperArm_L",
+    "Hand_L": "Forearm_L",
+    "Grip_L": "Hand_L",
+    "Thigh_L": "Hips",
+    "Shin_L": "Thigh_L",
+    "Foot_L": "Shin_L",
+    "Sole_L": "Foot_L",
+    "Ski_L": "Gear",
+    "SkiContact_L": "Ski_L",
+    "SkiTip_L": "Ski_L",
+    "Pole_L": "Gear",
+    "PoleTip_L": "Pole_L",
+    "Binding_L": "Board",
+    "Clavicle_R": "Chest",
+    "UpperArm_R": "Clavicle_R",
+    "Forearm_R": "UpperArm_R",
+    "Hand_R": "Forearm_R",
+    "Grip_R": "Hand_R",
+    "Thigh_R": "Hips",
+    "Shin_R": "Thigh_R",
+    "Foot_R": "Shin_R",
+    "Sole_R": "Foot_R",
+    "Ski_R": "Gear",
+    "SkiContact_R": "Ski_R",
+    "SkiTip_R": "Ski_R",
+    "Pole_R": "Gear",
+    "PoleTip_R": "Pole_R",
+    "Binding_R": "Board"
+  },
+  "clips": {
+    "Glide": {
+      "frames": 48,
+      "loop": true
+    },
+    "Carve": {
+      "frames": 72,
+      "loop": true
+    },
+    "CarveLeft": {
+      "frames": 36,
+      "loop": false
+    },
+    "CarveRight": {
+      "frames": 36,
+      "loop": false
+    },
+    "Tuck": {
+      "frames": 48,
+      "loop": true
+    },
+    "Snowplough": {
+      "frames": 48,
+      "loop": true
+    },
+    "Brake": {
+      "frames": 30,
+      "loop": false
+    },
+    "Skate": {
+      "frames": 36,
+      "loop": true
+    },
+    "Fall": {
+      "frames": 24,
+      "loop": false
+    },
+    "Recover": {
+      "frames": 46,
+      "loop": false
+    },
+    "ChairBoard": {
+      "frames": 38,
+      "loop": false
+    },
+    "ChairRide": {
+      "frames": 72,
+      "loop": true
+    },
+    "ChairUnload": {
+      "frames": 36,
+      "loop": false
+    },
+    "Dance": {
+      "frames": 64,
+      "loop": true
+    }
+  },
+  "sport": "ski",
+  "age": "Junior",
+  "style": "ears",
+  "skeleton": "Alpine-1",
+  "chairOffset": [
+    0,
+    0,
+    0.208
+  ],
+  "fps": 24,
+  "bounds": [
+    [
+      -0.46862,
+      -0.148011,
+      -0.527158
+    ],
+    [
+      0.46862,
+      1.306113,
+      0.628181
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 23012,
+      "meshes": 1,
+      "webTextureSize": 512,
+      "web": "Web/AlpineSkierJunior_LOD0.glb",
+      "unity": "Unity/AlpineSkierJunior_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 2694,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/AlpineSkierJunior_LOD1.glb",
+      "unity": "Unity/AlpineSkierJunior_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1066,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/AlpineSkierJunior_LOD2.glb",
+      "unity": "Unity/AlpineSkierJunior_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/AlpineSkierJunior.blend": "54034a628610c0b9eba92934bdc7d6444e01b19a3b9684b9ad7564849a0b06db",
+    "Exports/Unity/Textures/AlpineSkierJunior_BaseColor.png": "689de29c13e0cd6648104aa00532acffd4865aade974ef3720a90f752060340f",
+    "Exports/Unity/Textures/AlpineSkierJunior_Emission.png": "6dd7b30ca2443a17023ac30706b5195268943ff4d82c948cfb72ef800e8bbdd5",
+    "Exports/Unity/Textures/AlpineSkierJunior_MetalSmooth.png": "63db6307ad45b4aec4e37afcdbddc2f21c13da682684dfc46e8c8f209e361507",
+    "Exports/Unity/Textures/AlpineSkierJunior_Normal.png": "d110ce64191dfa4b7caee5e2a7d028884118c91d7ffd71b133e4670a1265fd2f",
+    "Exports/Unity/Textures/AlpineSkierJunior_Occlusion.png": "bbe0822b9582ee1f5fe15788e5d75aba953b64ffa77d1cd70004416cee425117",
+    "Exports/Web/AlpineSkierJunior_LOD0.glb": "c8f6dd1e1e825a96aec48667b64ac0a8960fa2503326c819ed02aa5af100d904",
+    "Exports/Unity/AlpineSkierJunior_LOD0.fbx": "07d3c11c7cdc1c7c2fb64986212cb33e3e5af818e3b4c68c7f6e8825156c944e",
+    "Exports/Web/AlpineSkierJunior_LOD1.glb": "644b2380f58f41382a57ea457cf235202c034fabf0588caafc5c80cb32d5f8cc",
+    "Exports/Unity/AlpineSkierJunior_LOD1.fbx": "0910d43195491b42fe8b57d38b6f524d9ea6bb5e2ce64424f2a1a5377ca52bdf",
+    "Exports/Web/AlpineSkierJunior_LOD2.glb": "c7c86ecc2949f4c56bb777a57de001a5c16d3b9cfa75a214cf1a94dd3ae628ca",
+    "Exports/Unity/AlpineSkierJunior_LOD2.fbx": "63da88466d16011f247d0fe0686b010e61827d63c11458c7b173713212ec68de"
+  }
+}

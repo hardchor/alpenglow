@@ -1,0 +1,283 @@
+#screen {
+    --ink: #10263b;
+    --frost: #f3f9ff;
+    --muted: #bbd2e3;
+    --teal: #78e7d2;
+    --mint: #78e7d2;
+    --gold: #ffca54;
+    --yellow: #ffca54;
+    --orange: #ffbf46;
+    --pane: #10263a;
+    --sky: #b6d5e9;
+    --paper: #234159;
+    --hover: #315572;
+    --rim: rgba(195,225,249,.16);
+    --dark: rgba(14,37,57,.975);
+    --danger: #ffa587;
+    flex-grow: 1;
+    color: var(--frost);
+    font-size: 15px;
+    -unity-font-definition: url("Fonts/Manrope.ttf");
+}
+Label {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-left;
+    flex-shrink: 0;
+}
+Button {
+    margin: 0;
+    padding: 0 12px;
+    height: 39px;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-width: 0;
+    border-radius: 8px;
+    background-image: none;
+    color: var(--frost);
+    background-color: var(--paper);
+    -unity-font-definition: url("Fonts/ManropeBold.ttf");
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+Button:hover { background-color: var(--hover); }
+Button:active { background-color: #40627c; }
+Button:disabled { opacity: .64; }
+.row { flex-direction: row; align-items: center; flex-shrink: 0; }
+.column { flex-direction: column; flex-shrink: 0; }
+.spread { justify-content: space-between; }
+.center { align-items: center; justify-content: center; }
+.grow { flex-grow: 1; flex-shrink: 1; }
+.overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.gap { width: 7px; height: 7px; flex-shrink: 0; }
+.dark { background-color: var(--dark); border-radius: 14px; color: white; }
+.bold { -unity-font-definition: url("Fonts/ManropeBold.ttf"); }
+.condensed { -unity-font-definition: url("Fonts/BarlowCondensed.ttf"); }
+.light { color: white; }
+.mint { color: var(--mint); }
+.gold { color: var(--yellow); }
+.teal { color: var(--teal); }
+.red { color: var(--danger); }
+.warn { color: rgb(229,85,32); }
+.note { color: var(--muted); font-size: 14px; white-space: normal; margin: 5px 0; }
+.mini { font-size: 12px; }
+.subtle { color: rgb(189,215,226); }
+.eyebrow { font-size: 11px; letter-spacing: 1.65px; -unity-font-definition: url("Fonts/ManropeBold.ttf"); }
+.hero { position: absolute; left: 5%; bottom: 8%; width: 433px; padding: 0 25px 24px; border-radius: 21px; overflow: hidden; }
+.summit, .skyline { background-image: url("../Resources/AlpineUI/ridge.png"); background-size: cover; background-position: right center; }
+.summit { margin-left: -25px; margin-right: -25px; padding: 21px 25px 5px; background-size: 100% 100%; }
+.sign { height: 43px; width: 43px; flex-shrink: 0; }
+.hero-name { font-size: 76px; height: 92px; letter-spacing: -1px; margin-left: -1px; }
+.hero-tag { font-size: 15px; margin: 9px 0 12px; color: var(--muted); }
+.hero Button { height: 49px; font-size: 16px; margin-top: 8px; }
+.hero .plain { height: 32px; font-size: 13px; margin-top: 9px; }
+.intro-actions { position: absolute; top: 4%; right: 3.8%; padding: 6px; border-radius: 14px; }
+.intro-actions Button { font-size: 15px; height: 40px; min-width: 108px; padding: 0 15px; }
+.intro-quit { margin-left: 5px; }
+.ski-time { position: absolute; top: 17px; left: 18px; min-width: 225px; }
+.ski-time .clock { font-size: 25px; height: 29px; }
+Button.piste-step { width: 38px; height: 35px; font-size: 24px; padding: 0; }
+.ski-time .swatch { margin-top: 8px; }
+.ski-tools { position: absolute; bottom: 17px; left: 0; right: 0; }
+.ski-tools .tray { padding: 8px; }
+.ski-flash { padding: 9px 16px; border-radius: 12px; font-size: 20px; color: var(--gold); margin-bottom: 30%; }
+.ski-help { position: absolute; bottom: 91px; left: 50%; translate: -50% 0; padding: 8px 13px; border-radius: 10px; }
+.split-seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background-color: #122335; }
+.hero Button.start-choice { height: 64px; padding: 0 15px; }
+.start-choice .start-icon { width: 40px; height: 40px; margin-right: 13px; }
+.start-choice .bold { font-size: 18px; }
+.start-choice .mini { font-size: 13px; }
+.start-choice.primary .chevron { -unity-background-image-tint-color: var(--ink); }
+.hero Button.plain { padding: 0 4px; }
+Button.menu-link .grow .mini { margin-top: 2px; }
+.intro-caption { position: absolute; right: 3.8%; bottom: 5%; padding: 11px 16px; border-radius: 11px; }
+Button.primary { background-color: var(--gold); color: var(--ink); }
+Button.primary:hover { background-color: #ffda7c; }
+Button.primary:active { background-color: #f7ad28; }
+Button.positive { color: #a3f6e5; background-color: #17515b; }
+Button.positive:hover { background-color: #216874; }
+Button.invert { color: white; background-color: var(--paper); }
+Button.invert:hover { background-color: var(--hover); }
+Button.plain { color: #dcecf7; background-color: transparent; }
+Button.plain:hover { color: white; background-color: rgba(150,202,234,.18); }
+Button.danger { background-color: #5b3235; color: #ffd2be; }
+Button.danger:hover { background-color: #783e3c; }
+Button.chosen { background-color: #32607a; color: white; }
+Button.compact { padding: 0 9px; min-width: 32px; height: 34px; font-size: 14px; }
+Button.large { height: 45px; font-size: 16px; }
+Button.action { margin-top: 7px; }
+Button.small { height: 33px; width: 33px; padding: 0; font-size: 17px; }
+.header { position: absolute; top: 17px; left: 19px; right: 19px; justify-content: space-between; height: 60px; }
+.cluster { height: 60px; border-radius: 15px; padding: 0 9px; }
+.cluster .sign { width: 47px; height: 47px; margin-right: 7px; }
+.cluster .brand { font-size: 24px; letter-spacing: .3px; margin-right: 5px; height: 28px; }
+.cluster Button { margin: 0 1px; }
+.cluster .stat { height: 48px; align-items: center; padding: 0 10px; }
+.cluster .value { font-size: 18px; -unity-font-definition: url("Fonts/ManropeBold.ttf"); }
+.cluster .clock { font-size: 26px; height: 27px; }
+.cluster .eyebrow { font-size: 12px; }
+.divider { width: 1px; height: 31px; background-color: var(--rim); margin: 0 5px; }
+.drawer {
+    position: absolute; left: 19px; top: 89px; bottom: 103px; width: 386px;
+    background-color: var(--pane); border-color: var(--rim); border-width: 1px;
+    border-radius: 17px; overflow: hidden;
+}
+.drawer-title { font-size: 29px; height: 38px; letter-spacing: .35px; }
+.drawer .unity-scroll-view { flex-grow: 1; margin: 13px 10px 12px 17px; }
+.unity-scroll-view__content-container { flex-grow: 1; padding-right: 7px; padding-bottom: 5px; }
+.unity-scroller--vertical { width: 6px; margin-left: 1px; background-color: transparent; }
+.unity-scroller--vertical .unity-scroller__slider { width: 6px; min-width: 0; margin: 0; padding: 0; }
+.unity-scroller--vertical .unity-base-slider__tracker { width: 5px; background-color: #152f46; border-width: 0; border-radius: 4px; background-image: none; }
+.unity-scroller--vertical .unity-base-slider__dragger { width: 5px; min-width: 0; margin: 0; background-color: #547592; border-radius: 4px; border-width: 0; background-image: none; }
+.unity-scroller__low-button, .unity-scroller__high-button { display: none; }
+.big { font-size: 22px; margin-bottom: 4px; }
+.section { margin-top: 14px; margin-bottom: 5px; font-size: 12px; letter-spacing: 1.12px; color: var(--gold); -unity-font-definition: url("Fonts/ManropeBold.ttf"); }
+.metric { min-height: 29px; padding: 3px 0; border-bottom-width: 1px; border-bottom-color: var(--rim); }
+.metric Label { font-size: 14px; }
+.metric Label.bold { -unity-text-align: middle-right; white-space: normal; flex-shrink: 1; margin-left: 8px; }
+.block { padding: 12px; background-color: var(--paper); border-radius: 9px; margin: 8px 0 3px; }
+.block Label { white-space: normal; }
+.badge { padding: 4px 8px; font-size: 11px; border-radius: 6px; background-color: #164453; color: var(--teal); }
+.swatch { height: 5px; margin: 6px 0; background-color: #35556c; border-radius: 3px; }
+.fill { background-color: var(--teal); height: 5px; border-radius: 3px; }
+.dock-holder { position: absolute; bottom: 17px; left: 0; right: 0; align-items: center; }
+.dock { padding: 6px; border-radius: 16px; border-width: 2px; border-color: #ffffff; background-color: #f3f8fc; }
+.dock Button { width: 75px; height: 61px; margin: 0 1px; padding: 0; justify-content: center; }
+.dock Button.plain { color: var(--ink); }
+.dock Button:hover { background-color: #d4e5f1; }
+.dock Button.chosen { background-color: var(--gold); }
+.dock .divider { background-color: #c9dde9; height: 34px; }
+.dock Label { font-size: 13px; -unity-text-align: middle-center; }
+.card { position: absolute; bottom: 99px; background-color: var(--dark); border-radius: 14px; padding: 14px 19px; color: white; }
+.lower { position: absolute; left: 0; right: 0; bottom: 22px; align-items: center; }
+.tray { padding: 13px 18px; border-radius: 13px; }
+.map { position: absolute; left: 19px; bottom: 17px; width: 165px; }
+.chart { width: 100%; height: 120px; }
+.toast-holder { position: absolute; left: 0; right: 0; top: 89px; align-items: center; }
+.toast { padding: 9px 16px; background-color: rgba(15,76,80,.97); border-radius: 9px; color: white; font-size: 14px; }
+.corner { position: absolute; right: 19px; top: 89px; }
+.corner Button { margin-left: 7px; height: 36px; }
+.dialog { width: 432px; padding: 23px; border-radius: 14px; background-color: var(--pane); }
+.modal { background-color: rgba(5,27,42,.49); }
+.huge { font-size: 64px; }
+.world-label { position: absolute; color:white; background-color: rgba(17,48,66,.89); border-radius: 6px; padding: 4px 9px; font-size: 12px; }
+.smallbar { height: 34px; margin-top: 7px; }
+.story { white-space: normal; margin-top: 3px; }
+.ghost { opacity: .5; }
+
+Button.row { flex-direction: row; justify-content: space-between; }
+Button.action.row Label { font-size: 14px; }
+Button.action.row .mini { font-size: 12px; }
+.world-label { translate: -50% -50%; border-width: 1px; border-color: rgba(255,255,255,.65); }
+.map { padding: 3px 7px 7px; }
+.chart { overflow: hidden; border-radius: 9px; }
+.bigmap { position: absolute; left: 418px; top: 151px; right: 19px; bottom: 99px; padding: 7px 13px; }
+.bigmap .chart { height: auto; flex-grow: 1; background-size: 100% 100%; }
+.place { position: absolute; translate: -50% 10px; padding: 4px 8px; border-radius: 5px; background-color: var(--dark); font-size:13px; }
+.legend { height: 31px; border-radius: 7px; padding: 0 7px; margin-top: 6px; background-color: white; }
+.legend Label { color: var(--ink); }
+.legend .grow { -unity-text-align: middle-right; }
+.key { width: 14px; height: 5px; border-radius: 2px; margin-right: 5px; margin-left: 9px; }
+
+.legend-title { height: 32px; }
+.survey-plot {
+    height: 66px;
+    flex-shrink: 0;
+    background-color: rgb(232,243,247);
+    margin-top: 7px;
+    margin-bottom: 6px;
+    border-width: 1px;
+    border-color: rgb(174,199,208);
+    overflow: hidden;
+    border-radius: 6px;
+}
+.key-chip { width: 9px; height: 9px; border-width: 1px; border-color: rgba(15,48,75,.2); border-radius: 3px; }
+.ski-pad { position: absolute; bottom: 22px; padding: 7px; }
+.ski-key { width: 76px; height: 54px; border-radius: 9px; background-color: rgb(37,71,86); }
+.ski-key:hover { background-color: rgb(54,99,112); }
+.ski-key.held { color: var(--ink); background-color: var(--mint); }
+.ski-hint { font-size: 12px; color: var(--mint); }
+.ski-key.held .ski-hint { color: #125557; }
+.race-gate { position: absolute; translate: -50% -100%; padding: 5px 10px; font-size: 13px;
+    background-color: rgba(15,48,63,.89); border-radius: 7px; color: white; }
+.cap-meter { width: 90px; height: 6px; background-color: rgb(220,232,235); border-radius: 3px; }
+.cap-line { position: absolute; width: 1px; left: 50%; top: -3px; bottom: -3px; background-color: var(--frost); }
+.cap-fill { position: absolute; height: 6px; background-color: var(--teal); }
+
+.tour-card { position: absolute; top: 89px; left: 19px; width: 262px; padding: 9px 14px 12px; }
+.tour-card .eyebrow { margin-top: 6px; }
+.tour-card .story { margin-bottom: 2px; }
+.tour-name { margin: 0; height: 37px; flex-shrink: 0; }
+.tour-name .unity-text-field__input {
+    background-color: white; border-radius: 7px; color: var(--frost);
+    border-width: 1px; border-color: rgb(180,204,209); padding: 5px 9px;
+    -unity-font-definition: url("Fonts/ManropeBold.ttf");
+}
+.tour-name:focus .unity-text-field__input { border-color: var(--teal); }
+Button.tour-route { min-height: 53px; height: auto; padding: 6px 12px; align-items: flex-start; }
+Button.tour-route Label { margin-bottom: 2px; max-width: 258px; }
+.tour-stage .story { white-space: normal; max-width: 242px; }
+
+/* Mountain controls */
+.glyph, .panel-symbol { width: 21px; height: 21px; flex-shrink: 0; }
+.panel-symbol { margin-right: 10px; }
+.skyline { height: 64px; padding: 0 14px 0 18px; background-size: 78% 115%; background-repeat: no-repeat; background-color: #142d45; }
+.drawer-title { flex-shrink: 1; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.stat-symbol { width: 30px; height: 30px; margin-right: 8px; flex-shrink: 0; }
+.tool-symbol { width: 34px; height: 34px; margin-bottom: 3px; }
+.weather-symbol { width: 28px; height: 28px; margin: 0 7px; }
+.star { width: 12px; height: 12px; margin: 1px 5px 0 1px; -unity-background-image-tint-color: #708698; }
+.star.earned { -unity-background-image-tint-color: var(--yellow); }
+.identity { padding: 0 7px 0 0; height: 54px; }
+.dial { width: 37px; height: 38px; padding: 0; color: white; border-radius: 9px; background-color: var(--dark); }
+.settings-key { width: 58px; height: 58px; margin-left: 9px; border-radius: 14px; }
+.ticket { position: absolute; top: 87px; left: 19px; height: 59px; padding: 0 14px 0 8px; }
+.ticket-icon { width: 36px; height: 36px; margin-right: 11px; }
+.reward { margin-left: 19px; }
+.shortcuts { position: absolute; left: 191px; bottom: 17px; }
+.shortcuts.flush { left: 19px; }
+.shortcut { margin-top: 5px; width: 105px; height: 34px; padding: 0 10px; background-color: var(--dark); color: white; }
+.shortcut .glyph { margin-right: 8px; width: 18px; height: 18px; }
+.orbit { position: absolute; right: 19px; bottom: 17px; }
+.orbit .dial { width: 44px; height: 41px; margin-top: 1px; }
+.orbit .glyph { width: 24px; height: 24px; }
+.mirror .glyph { scale: -1 1; }
+.map .chart { height: 73px; }
+.tabs { padding: 4px; border-radius: 10px; background-color: #091d30; margin-bottom: 6px; }
+.tab { flex-basis: 0; padding: 0 4px; }
+Button.menu-link { height: auto; min-height: 45px; padding: 9px 6px; margin: 0; background-color: transparent; border-bottom-width: 1px; border-bottom-color: var(--rim); border-radius: 5px; }
+Button.menu-link:hover { background-color: #1c3a53; }
+Button.tab { background-color: transparent; color: var(--muted); }
+Button.tab:hover { background-color: #1c3a53; }
+Button.selected { background-color: #315572; color: white; }
+.menu-link .glyph, .chevron { -unity-background-image-tint-color: #8bc7ec; }
+.panel-symbol { -unity-background-image-tint-color: var(--gold); }
+.skyline .dial { width: 34px; height: 34px; border-radius: 19px; }
+.skyline #back { margin-right: 8px; }
+Button.menu-link .grow { white-space: normal; }
+Button.menu-link Label.mini { font-size: 12px; white-space: normal; }
+.volume .unity-base-slider__tracker { height: 6px; background-color: #52718d; border-width: 0; border-radius: 3px; background-image: none; }
+.volume .unity-base-slider__dragger { width: 17px; height: 17px; background-color: var(--gold); border-width: 0; border-radius: 10px; background-image: none; }
+.volume .unity-base-slider__dragger-border { border-width: 0; }
+.cluster .dial { background-color: transparent; }
+Button.running, .cluster Button.running { color: var(--ink); background-color: var(--gold); }
+Button.running .glyph { -unity-background-image-tint-color: var(--ink); }
+Button.dial:hover, Button.shortcut:hover { background-color: var(--hover); }
+Button.running:hover, .cluster Button.running:hover { background-color: #ffda7c; }
+Button.ticket { background-color: #fffdfa; color: var(--ink); border-radius: 12px; }
+Button.ticket:hover { background-color: #fff1cd; }
+.ticket .eyebrow { color: #84571b; }
+.ticket .reward { color: #00745c; }
+.header, .hero, .dock, .drawer, .ticket, .shortcuts, .map { filter: drop-shadow(0 4px 9px rgba(8,24,42,.27)); }
+.menu-link .glyph { margin-right: 10px; }
+.menu-link .hint { margin: 0 7px; }
+.chevron { width: 15px; height: 15px; margin-left: 4px; }
+.switch { width: 39px; height: 22px; border-radius: 12px; padding: 3px; margin-left: 8px; background-color: #60798b; }
+.thumb { height: 16px; width: 16px; border-radius: 9px; background-color: white; }
+.switch.enabled { align-items: flex-end; background-color: var(--mint); }
+.switch.enabled .thumb { background-color: #143247; }
+.volume-fill { height: 100%; background-color: var(--gold); border-radius: 3px; }
+.volume { height: 22px; margin: 4px 3px; }

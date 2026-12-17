@@ -1,0 +1,78 @@
+{
+  "id": "MarketLights",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Christmas market",
+  "pivots": {},
+  "sockets": {
+    "End_L": [
+      -11.7,
+      3.86,
+      3.7
+    ],
+    "End_R": [
+      11.7,
+      3.86,
+      3.7
+    ],
+    "Middle": [
+      0,
+      2.75,
+      3.7
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "bounds": [
+    [
+      -11.802999,
+      2.100783,
+      3.597
+    ],
+    [
+      11.802999,
+      3.885716,
+      3.803
+    ]
+  ],
+  "textureSize": 256,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 8642,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/MarketLights_LOD0.glb",
+      "unity": "Unity/MarketLights_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 1886,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/MarketLights_LOD1.glb",
+      "unity": "Unity/MarketLights_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 294,
+      "meshes": 1,
+      "webTextureSize": 64,
+      "web": "Web/MarketLights_LOD2.glb",
+      "unity": "Unity/MarketLights_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/MarketLights.blend": "718f966d96b57803ee66e1a354027403f21f493d5046769b6ac0d0489cab3df5",
+    "Exports/Unity/Textures/MarketLights_BaseColor.png": "ce11c26b28ec813a0bcedfddcb4c035bea57e33b942b77900d15b3621f90d49b",
+    "Exports/Unity/Textures/MarketLights_Emission.png": "2f8d4aec237efdc84395d9d20d6223f118ea53fad07d86af5f64bbb089589053",
+    "Exports/Unity/Textures/MarketLights_MetalSmooth.png": "e0811af5f07f3ccca48183f41003fd5b8a81f4a5180b8743c1bbf3b9cf870020",
+    "Exports/Unity/Textures/MarketLights_Normal.png": "bc786ae6b4a917a2c0470b3357df10412038e7471410c558a4673c295d1b7270",
+    "Exports/Unity/Textures/MarketLights_Occlusion.png": "c0862459d8035d5e9a0c3b8d186a4b04c6d874d229ae99db42fa20d1181a9f91",
+    "Exports/Web/MarketLights_LOD0.glb": "47c48b2ac1c83f95ea35c7df5c220ecd03f876ca17f63c0e80912ab71ae91fd9",
+    "Exports/Unity/MarketLights_LOD0.fbx": "107b509499738517e19ea9b17a15589bbf0f0e81ffe2923ed68bcc228f1e9520",
+    "Exports/Web/MarketLights_LOD1.glb": "253dd043d43060ec7c3f8b27f1b919f729752546f4ef3b38ace9d66ef2636c92",
+    "Exports/Unity/MarketLights_LOD1.fbx": "08524518639529a667e5fcc831995b79734d3775ac005ee3535a6c5353e60502",
+    "Exports/Web/MarketLights_LOD2.glb": "6aa29f757e0dfbdb0eadcad5dfa16f5f917c8fe28b5dba7d8249d9b3f350b204",
+    "Exports/Unity/MarketLights_LOD2.fbx": "dae1a383be91ac569538a31813f2b0239aae1147481e634cc59bc5be0565d42a"
+  }
+}

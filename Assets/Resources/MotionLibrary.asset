@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6099c7fd0415d4537b3a617c523a9533, type: 3}
+  m_Name: MotionLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Alpenglow.MotionLibrary
+  entries:
+  - id: AlpineSkier
+    levels:
+    - {fileID: 3434073206987112865, guid: 4c592c9539ac74618bd0e23f2ccfd581, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.124}
+  - id: AlpineSkierJunior
+    levels:
+    - {fileID: 133079772643322753, guid: 54090a216d47047d49e3b77ff5f54b11, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.208}
+  - id: AlpineSkierSenior
+    levels:
+    - {fileID: 7173041617032630151, guid: 59f58d75e60fd4622aa8ac664fac3963, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.133}
+  - id: AlpineSkierTeen
+    levels:
+    - {fileID: 4735955261119020344, guid: 3e4b556e1ec7340e9987efc6246b74a9, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.146}
+  - id: AlpineSnowboarder
+    levels:
+    - {fileID: 4118325767803463366, guid: ea69301eb5064484d9e42d2ce638ed64, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.124}
+  - id: AlpineSnowboarderJunior
+    levels:
+    - {fileID: 1082480437668343581, guid: 14981a8cc36ca489bb9af3eb1dccfbec, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.208}
+  - id: AlpineSnowboarderSenior
+    levels:
+    - {fileID: 1927302060124553614, guid: 3d6fd8a4136f94c52ae657faa124e36d, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.133}
+  - id: AlpineSnowboarderTeen
+    levels:
+    - {fileID: 8893031618169778578, guid: ae055362a434c40bea5d5ec2f9cb3a7e, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.146}
+  - id: MarketBakery
+    levels:
+    - {fileID: 919132149155446097, guid: 267ef88e344b740f8b5f89e3fcb7fd7c, type: 3}
+    - {fileID: 919132149155446097, guid: 981fc46d253ea4d848206ad21d3cd901, type: 3}
+    - {fileID: 919132149155446097, guid: 5b8f1d219874741bebc030da05ca2bb4, type: 3}
+    - {fileID: 919132149155446097, guid: 38ed635ecf95d456eaa27ea22b66f4d2, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: MarketDeck
+    levels:
+    - {fileID: 919132149155446097, guid: 2bbe7317141f3470f94c9cfd7c8b424d, type: 3}
+    - {fileID: 919132149155446097, guid: 67a787d3d154548509c8549eeedf7574, type: 3}
+    - {fileID: 919132149155446097, guid: a1919dfa99e384ac49a2ff5b09f3fd87, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: MarketLights
+    levels:
+    - {fileID: 919132149155446097, guid: 897848c6707cc4ea4ac106a5fca26e1e, type: 3}
+    - {fileID: 919132149155446097, guid: acc54db9c491140a1a61e5e48cb9b808, type: 3}
+    - {fileID: 919132149155446097, guid: 014b14227d8834d5aadb324ccbef5706, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: MarketOrnaments
+    levels:
+    - {fileID: 919132149155446097, guid: 0282943d955354da99cf4d2f6ca429ff, type: 3}
+    - {fileID: 919132149155446097, guid: 38e9a123fd41e446e8789a7686c23f99, type: 3}
+    - {fileID: 919132149155446097, guid: f4bbecc836d4e4ec99d6c6165d3c364a, type: 3}
+    - {fileID: 919132149155446097, guid: 786e56cd08e3d4a6daac5ffc870843b1, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: MarketPunch
+    levels:
+    - {fileID: 919132149155446097, guid: e809aab95de9a4758a4ebce239c9884e, type: 3}
+    - {fileID: 919132149155446097, guid: 9d591918be6f448178f070172b62a1eb, type: 3}
+    - {fileID: 919132149155446097, guid: 27198ca50ca464ba5835a7285a38ae5d, type: 3}
+    - {fileID: 919132149155446097, guid: e32edadb38e5e44d28bb6708db47136d, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: MarketToys
+    levels:
+    - {fileID: 919132149155446097, guid: 3de30b287811c4d7584e748078aca8a4, type: 3}
+    - {fileID: 919132149155446097, guid: 017ce10d309cf49f896a57ea284291e8, type: 3}
+    - {fileID: 919132149155446097, guid: 8114c474599564243bea10a240d9143a, type: 3}
+    - {fileID: 919132149155446097, guid: b852501c77bf6405f8f6f0a7981d5164, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: PisteSignLeft
+    levels:
+    - {fileID: 919132149155446097, guid: 00806a278c0d747499b3a46face0145e, type: 3}
+    - {fileID: 919132149155446097, guid: 0e1c594a669c549fab37e268dc19c533, type: 3}
+    - {fileID: 919132149155446097, guid: 1b3361a0f113e4c44abc5beeb7455d1c, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: PisteSignRight
+    levels:
+    - {fileID: 919132149155446097, guid: ee778eedfb1d94a95b0bd5233a36d413, type: 3}
+    - {fileID: 919132149155446097, guid: df203d1e2e89a4c398f5f85d60540216, type: 3}
+    - {fileID: 919132149155446097, guid: 35170963a03974befa75ac4566b34e88, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: PisteSignStraight
+    levels:
+    - {fileID: 919132149155446097, guid: 641a86141b0f143d4857b0b8bfbace9d, type: 3}
+    - {fileID: 919132149155446097, guid: ccf22ac2901cd4ef8976c01af6a61f77, type: 3}
+    - {fileID: 919132149155446097, guid: cfb9b195503594f3c84f4cde5e85269f, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: SkiBusInterior
+    levels:
+    - {fileID: 919132149155446097, guid: 404e5b0c7bd484443ae60679a636e1aa, type: 3}
+    - {fileID: 919132149155446097, guid: 98d89a5b95c0140989b97044cb34aeb1, type: 3}
+    - {fileID: 919132149155446097, guid: a783c7d21c4294fd4a1475fc4c880d42, type: 3}
+    - {fileID: 919132149155446097, guid: d43b47d7198f94772903c1ff6029f8e7, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: SmartphoneCamera
+    levels:
+    - {fileID: 919132149155446097, guid: c798124dd33c945bba28cbd4ffd118a2, type: 3}
+    - {fileID: 919132149155446097, guid: 44bbdc13224214548b1df0cc47eb2b7a, type: 3}
+    - {fileID: 919132149155446097, guid: caa4321d3e96943368b17b68211dec31, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+  - id: SmartphoneMap
+    levels:
+    - {fileID: 919132149155446097, guid: 7749deddb354a4996b926d58f230acf9, type: 3}
+    - {fileID: 919132149155446097, guid: fc7781a2618b14319a6feac9bee89bfe, type: 3}
+    - {fileID: 919132149155446097, guid: f9f7316157cac47499d023575c557cbd, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}

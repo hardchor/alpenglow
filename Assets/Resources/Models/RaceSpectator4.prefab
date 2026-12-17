@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3218292583848869259
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7014831224674683458}
+  - component: {fileID: 5450906728762726288}
+  m_Layer: 0
+  m_Name: RaceSpectator4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7014831224674683458
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3218292583848869259}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 292726299822849975}
+  - {fileID: 6575130306737440820}
+  - {fileID: 9111155575091968282}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &5450906728762726288
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3218292583848869259}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: -0.52674997, y: 1.6722947, z: 0.016124785}
+  m_Size: 3.0800893
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.115
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7022483713901769523}
+  - screenRelativeHeight: 0.034
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4486896476096808112}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 9111155575091968283}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &253679845469821020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7014831224674683458}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+      propertyPath: m_Name
+      value: RaceSpectator4_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+--- !u!4 &292726299822849975 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+  m_PrefabInstance: {fileID: 253679845469821020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7022483713901769523 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2093716693561693329, guid: 97889a3d74385489cb87109efcad37ef, type: 3}
+  m_PrefabInstance: {fileID: 253679845469821020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6680306439317155807
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7014831224674683458}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+      propertyPath: m_Name
+      value: RaceSpectator4_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+--- !u!23 &4486896476096808112 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2093716693561693329, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+  m_PrefabInstance: {fileID: 6680306439317155807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6575130306737440820 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aac6f2de41b504d1ba3f19659192ba44, type: 3}
+  m_PrefabInstance: {fileID: 6680306439317155807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &9111155575091968281
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7014831224674683458}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+      propertyPath: m_Name
+      value: RaceSpectator4_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+--- !u!4 &9111155575091968282 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+  m_PrefabInstance: {fileID: 9111155575091968281}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &9111155575091968283 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2093716693561693329, guid: 1131611084fa84d12813c1b07d352bc5, type: 3}
+  m_PrefabInstance: {fileID: 9111155575091968281}
+  m_PrefabAsset: {fileID: 0}

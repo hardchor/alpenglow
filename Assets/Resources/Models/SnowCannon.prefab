@@ -1,0 +1,392 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4012354874381244997
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4392572799170152891}
+  - component: {fileID: 7098692886854385334}
+  m_Layer: 0
+  m_Name: SnowCannon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4392572799170152891
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4012354874381244997}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5585859143600234545}
+  - {fileID: 6616866391956765970}
+  - {fileID: 4286000005650129876}
+  - {fileID: 4223738120055495212}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &7098692886854385334
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4012354874381244997}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.7311547, z: 0.04639983}
+  m_Size: 3.4623098
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.18
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2915353009781843259}
+    - renderer: {fileID: 9142176206450246089}
+    - renderer: {fileID: 8857530097243818158}
+    - renderer: {fileID: 6962682168351733326}
+  - screenRelativeHeight: 0.077
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4477224248230606872}
+    - renderer: {fileID: 7532456693701778666}
+    - renderer: {fileID: 7834967128228353421}
+    - renderer: {fileID: 8572403068374117229}
+  - screenRelativeHeight: 0.03
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6812663219846932190}
+    - renderer: {fileID: 585911970860827180}
+    - renderer: {fileID: 869862915442559819}
+    - renderer: {fileID: 1611850567439414699}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4223738120055495213}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &4223738120055495211
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4392572799170152891}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+      propertyPath: m_Name
+      value: SnowCannon_LOD3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+--- !u!4 &4223738120055495212 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+  m_PrefabInstance: {fileID: 4223738120055495211}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &4223738120055495213 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7096307604044653281, guid: 4857b890647c84e67a3c824d644a0755, type: 3}
+  m_PrefabInstance: {fileID: 4223738120055495211}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4391105506708833343
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4392572799170152891}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+      propertyPath: m_Name
+      value: SnowCannon_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+--- !u!23 &585911970860827180 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3806039644549367315, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+  m_PrefabInstance: {fileID: 4391105506708833343}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &869862915442559819 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5700984802306879628, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+  m_PrefabInstance: {fileID: 4391105506708833343}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1611850567439414699 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3075438186275058068, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+  m_PrefabInstance: {fileID: 4391105506708833343}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4286000005650129876 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+  m_PrefabInstance: {fileID: 4391105506708833343}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6812663219846932190 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7096307604044653281, guid: f70281134559e47ed88fd8adc71ad5cc, type: 3}
+  m_PrefabInstance: {fileID: 4391105506708833343}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5336286406464866266
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4392572799170152891}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+      propertyPath: m_Name
+      value: SnowCannon_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+--- !u!23 &2915353009781843259 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7096307604044653281, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+  m_PrefabInstance: {fileID: 5336286406464866266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5585859143600234545 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+  m_PrefabInstance: {fileID: 5336286406464866266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6962682168351733326 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3075438186275058068, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+  m_PrefabInstance: {fileID: 5336286406464866266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8857530097243818158 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5700984802306879628, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+  m_PrefabInstance: {fileID: 5336286406464866266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &9142176206450246089 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3806039644549367315, guid: 292c4e9957a19482287f766c38d88d4f, type: 3}
+  m_PrefabInstance: {fileID: 5336286406464866266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6654470391747107577
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4392572799170152891}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+      propertyPath: m_Name
+      value: SnowCannon_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+--- !u!23 &4477224248230606872 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7096307604044653281, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+  m_PrefabInstance: {fileID: 6654470391747107577}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6616866391956765970 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+  m_PrefabInstance: {fileID: 6654470391747107577}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7532456693701778666 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3806039644549367315, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+  m_PrefabInstance: {fileID: 6654470391747107577}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7834967128228353421 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5700984802306879628, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+  m_PrefabInstance: {fileID: 6654470391747107577}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8572403068374117229 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3075438186275058068, guid: 98c879f6230f34bf9b5b23d2c9b0327e, type: 3}
+  m_PrefabInstance: {fileID: 6654470391747107577}
+  m_PrefabAsset: {fileID: 0}

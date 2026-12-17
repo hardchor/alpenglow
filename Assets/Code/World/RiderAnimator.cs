@@ -1,0 +1,226 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
+using static UnityEngine.Mathf;
+
+namespace Alpenglow
+{
+    // One manually evaluated Generic skeleton per visible rider. The clip library
+    // stays on the prefab, but only simulation time advances this mix.
+    internal sealed class RiderAnimator
+    {
+        enum Take { Glide, Tuck, CarveLeft, CarveRight, Snowplough, SideSlip, Brake, Skate,
+                    Fall, Recover, ChairBoard, ChairRide, ChairUnload, Dance, Count }
+        readonly PlayableGraph graph;
+        readonly AnimationMixerPlayable mixer;
+        readonly AnimationClipPlayable[] players=new AnimationClipPlayable[(int)Take.Count];
+        readonly float[] target=new float[(int)Take.Count], weights=new float[(int)Take.Count];
+        readonly float[] phases=new float[(int)Take.Count], lengths=new float[(int)Take.Count];
+        readonly Transform placement;
+        readonly Transform seat;
+        readonly RiderContact contact;
+        readonly RiderWalk walk;
+        readonly Vector3 offset;
+        readonly LODGroup group;
+        readonly bool board;
+        readonly float[] previousTarget=new float[(int)Take.Count];
+        float last;
+        public readonly string Id;
+        public int Level { get; private set; }=-1;
+        public Visitor Owner { get; private set; }
+        public string Action {get; private set;}
+        public float Phase {get; private set;}
+        public float Gap {get; private set;}
+        public Transform Root => placement;
+
+        public RiderAnimator(MotionLibrary.Entry source,Transform parent,bool board)
+        {
+            Id=source.id;
+            this.board=board;
+            offset=source.chairOffset;
+            placement=new GameObject(Id+" placement").transform;
+            placement.SetParent(parent,false);
+            var prefab=UnityEngine.Object.Instantiate(source.levels[0],placement,false);
+            var nodes=new Dictionary<string,Transform>();
+            foreach(var node in prefab.GetComponentsInChildren<Transform>()) nodes[node.name]=node;
+            seat=nodes["SeatContact"];
+            contact=new RiderContact(nodes,board);
+            walk=new RiderWalk(nodes,placement,board);
+            group=prefab.GetComponent<LODGroup>();
+            var animator=prefab.GetComponent<Animator>();
+            var clips=animator.runtimeAnimatorController.animationClips;
+            animator.runtimeAnimatorController=null;
+            animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+            animator.applyRootMotion=false;
+            graph=PlayableGraph.Create(Id);
+            graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            mixer=AnimationMixerPlayable.Create(graph,(int)Take.Count);
+            foreach(var clip in clips)
+            {
+                if(!Enum.TryParse<Take>(clip.name,out var take)) continue;
+                int index=(int)take;
+                lengths[index]=clip.length;
+                var sourceClip=players[index]=AnimationClipPlayable.Create(graph,clip);
+                sourceClip.SetSpeed(0);
+                graph.Connect(sourceClip,0,mixer,index);
+            }
+            AnimationPlayableOutput.Create(graph,Id,animator).SetSourcePlayable(mixer);
+            graph.Play();
+        }
+
+        public void Release()
+        {
+            Owner=null;
+            placement.gameObject.SetActive(false);
+        }
+        public void Dispose()
+        {
+            if(graph.IsValid()) graph.Destroy();
+        }
+
+        void Set(Take take,float weight,float phase)
+        {
+            int i=(int)take;
+            target[i]=weight;
+            phases[i]=Clamp01(phase);
+        }
+        void Loop(Take take,float weight,float clock)
+            => Set(take,weight,Repeat(clock/lengths[(int)take],1));
+
+        void Ski(Visitor p,float clock,float blend)
+        {
+            float bank=p.previous && p.lastMode==Activity.Ski?Lerp(p.lastBank,p.bank,blend):p.bank;
+            // Each directional take follows sin(pi*t)^1.48. Sample the turn
+            // from lateral load, not a repeating left-right metronome.
+            float load=Clamp01(Abs(bank)*(p.skill==0?.74f:p.skill==1?.92f:1.04f));
+            float brake=SmoothStep(0,1,(p.braking-.26f)/.72f);
+            float slip=board && p.skill==0?SmoothStep(0,1,(5.5f-p.speed)/3.2f)*.86f:0;
+            float wedge=board?slip:p.Wedge;
+            float stop=brake*(1-wedge);
+            float skate=Clamp01(p.push)*(1-brake)*(1-load);
+            float free=(1-stop)*(1-skate);
+            float carve=SmoothStep(0,1,load/.145f);
+            Set(Take.Brake,stop,brake);
+            Set(Take.Skate,(1-stop)*skate,Repeat(p.phase/(2*PI),1));
+            if(wedge>0) Loop(board?Take.SideSlip:Take.Snowplough,free*wedge,clock);
+            free*=1-wedge;
+            Set(bank<0?Take.CarveLeft:Take.CarveRight,free*carve,Asin(Pow(load,1/1.48f))/PI);
+            free*=1-carve;
+            Loop(Take.Tuck,free*Clamp01(p.tuck),clock);
+            Loop(Take.Glide,free*(1-Clamp01(p.tuck)),clock);
+        }
+
+        void Evaluate(bool reset,float time,bool direct)
+        {
+            float dt=time-last;
+            last=time;
+            // A paused frame must preserve an unfinished blend, including when
+            // the player zooms. Allow a new pose when scrubbing a frozen scene.
+            bool seek=false;
+            for(int i=0;i<target.Length;i++)
+            {
+                if(dt==0 && previousTarget[i]!=target[i]) seek=true;
+                previousTarget[i]=target[i];
+            }
+            float t=reset || seek || dt<0 || dt>.32f || direct?1:1-Exp(-dt*23);
+            int best=0;
+            for(int i=0;i<weights.Length;i++)
+            {
+                if(target[i]==0 && weights[i]==0) continue;
+                float w=Lerp(weights[i],target[i],t);
+                if(w<.0001f) w=0;
+                weights[i]=w;
+                if(w>weights[best]) best=i;
+                mixer.SetInputWeight(i,w);
+                if(w>0) players[i].SetTime(phases[i]*lengths[i]);
+            }
+            Action=names[best];
+            Phase=phases[best];
+            graph.Evaluate(0);
+        }
+        static readonly string[] names=Enum.GetNames(typeof(Take));
+
+        public static bool OnFoot(Visitor p) => p.mode==Activity.Party || !p.onSnow && (
+            p.mode is Activity.ToParty or Activity.Leave or Activity.Visit or Activity.Approach or
+                Activity.Crossing or Activity.Rejoin || p.mode==Activity.Rest && p.stay<=0);
+
+        public void Show(Season g,Visitor p,float blend,float time,float beat,Vector3 position,Quaternion rotation,
+            float projected,Lift chair,float distance,Building plaza,bool snow,Jump jump)
+        {
+            bool reset=Owner!=p;
+            if(reset)
+            {
+                placement.gameObject.SetActive(true);
+                Owner=p;
+            }
+            int level=projected>(!reset && Level==0?.173f:.202f)?0:
+                projected>(!reset && Level<=1?.058f:.073f)?1:2;
+            if(level!=Level) group.ForceLOD(Level=level);
+            Array.Clear(target,0,target.Length);
+            float clock=time+p.id*.331f;
+            float seated=0;
+            bool walking=OnFoot(p);
+            bool fallen=p.mode==Activity.Fall || p.mode==Activity.Stranded && p.injured;
+            if(chair!=null)
+            {
+                var cable=chair.cable;
+                float near=Min(distance,cable.span-distance);
+                bool up=distance<cable.span*.5f;
+                position=cable.PassengerAt(p.seat,distance,out seated);
+                rotation=Quaternion.LookRotation(Valley.Flat(cable.Uphill));
+                if(!up) position+=Valley.Flat(cable.Uphill)*.68f;
+                float t=Clamp01(near/2.26f);
+                float ride=SmoothStep(0,1,(near-2.26f)/.78f);
+                Set(up?Take.ChairBoard:Take.ChairUnload,1-ride,up?t:1-t);
+                Loop(Take.ChairRide,ride,clock);
+            }
+            else if(walking) Set(Take.Dance,1,Repeat(beat*.25f+(p.id%7)*.143f,1));
+            else if(fallen)
+            {
+                float age=Max(0,p.time-(1-blend)*Season.Dt);
+                float rise=Min(1.26f,p.recovery*.48f);
+                if(p.mode==Activity.Fall && rise>0 && age>p.recovery-rise)
+                    Set(Take.Recover,1,1-(p.recovery-age)/rise);
+                else Set(Take.Fall,1,age/Min(.91f,Max(.4f,p.recovery*.48f)));
+            }
+            else if(p.mode==Activity.Ski) Ski(p,clock,blend);
+            else
+            {
+                float skate=SmoothStep(0,1,p.speed/2.6f)*(p.mode==Activity.Unload?.18f:1);
+                float check=.47f*Season.CheckBindings(p,time)*(1-skate);
+                Loop(Take.Glide,1-skate-check,clock);
+                Loop(Take.Tuck,check,clock);
+                Loop(Take.Skate,skate,clock);
+            }
+            // A guest can reverse direction at a rack in a single simulation tick.
+            if(walking && p.previous && !reset && weights[(int)Take.Dance]>0 && time>=last)
+                rotation=Quaternion.RotateTowards(placement.rotation,rotation,540*(time-last));
+            placement.SetPositionAndRotation(position,rotation);
+            float elapsed=reset || !p.previous || p.lastMode!=Activity.Ski ? -1 : time-last;
+            Evaluate(reset,time,chair!=null || walking || weights[(int)Take.Dance]>0);
+            Gap=0;
+            if(walking)
+            {
+                walk.Pose(g,p,blend);
+                if(!p.Dancing) Action=p.Parked?"Walk":"Carry";
+                return;
+            }
+            if(chair!=null)
+            {
+                var cable=chair.cable;
+                var targetSeat=cable.Carrier(distance,out _)+rotation*(Season.ChairAnchor(cable.seats,p.seat)+offset);
+                placement.position+=(targetSeat-seat.position)*seated;
+                if(seated>=.9999f) Gap=Vector3.Distance(targetSeat,seat.position);
+            }
+            else if(snow)
+            {
+                Gap=contact.Ground(placement,g.snow,plaza,fallen,weights[(int)Take.Skate],jump.flying);
+                if(p.mode==Activity.Ski) walk.Balance(p,jump,g.snow,blend,elapsed,contact.SkiOffsets);
+            }
+            contact.Attach(board?weights[(int)Take.Skate]+weights[(int)Take.ChairBoard]+
+                weights[(int)Take.ChairRide]+weights[(int)Take.ChairUnload]:0,snow && !fallen && !jump.flying?g.snow:null);
+        }
+    }
+}

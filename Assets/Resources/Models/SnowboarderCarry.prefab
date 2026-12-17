@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4640166152761868764
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7570739642423381251}
+  - component: {fileID: 641040390703298935}
+  m_Layer: 0
+  m_Name: SnowboarderCarry
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7570739642423381251
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4640166152761868764}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3431598407100858171}
+  - {fileID: 9118614530810408878}
+  - {fileID: 1089923559281101304}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &641040390703298935
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4640166152761868764}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.4158747, z: 0.14761978}
+  m_Size: 2.5350294
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.115
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7720167952389667919}
+  - screenRelativeHeight: 0.034
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4194862066226162906}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5448468223047961228}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &624477312703458835
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7570739642423381251}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+      propertyPath: m_Name
+      value: SnowboarderCarry_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+--- !u!4 &1089923559281101304 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+  m_PrefabInstance: {fileID: 624477312703458835}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5448468223047961228 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -4380227594184956769, guid: 18a01e2dbb6d640b0b9231987ec5fab4, type: 3}
+  m_PrefabInstance: {fileID: 624477312703458835}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2888432356077050064
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7570739642423381251}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+      propertyPath: m_Name
+      value: SnowboarderCarry_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+--- !u!4 &3431598407100858171 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+  m_PrefabInstance: {fileID: 2888432356077050064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7720167952389667919 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -4380227594184956769, guid: 222fe2f42a1a546318cfbf9c795f6e98, type: 3}
+  m_PrefabInstance: {fileID: 2888432356077050064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8719367894172305477
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7570739642423381251}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+      propertyPath: m_Name
+      value: SnowboarderCarry_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+--- !u!23 &4194862066226162906 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -4380227594184956769, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+  m_PrefabInstance: {fileID: 8719367894172305477}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9118614530810408878 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5d5a8ed350d6b42f6ae2f15e98b0fa5d, type: 3}
+  m_PrefabInstance: {fileID: 8719367894172305477}
+  m_PrefabAsset: {fileID: 0}

@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2305860754934354494
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5059444135805418647}
+  - component: {fileID: 845798012770890276}
+  m_Layer: 0
+  m_Name: SunTerrace_V1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5059444135805418647
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2305860754934354494}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2752526499545606810}
+  - {fileID: 2953739336210489489}
+  - {fileID: 163270713019511213}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &845798012770890276
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2305860754934354494}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.8049996, z: -0.00000023841858}
+  m_Size: 4.24
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.115
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5913352182912920837}
+  - screenRelativeHeight: 0.034
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6692147254278579982}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8531664767571293746}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &418470433159763526
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5059444135805418647}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+      propertyPath: m_Name
+      value: SunTerrace_V1_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+--- !u!4 &163270713019511213 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+  m_PrefabInstance: {fileID: 418470433159763526}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8531664767571293746 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -889395767311032204, guid: 3522cf665b7cd45b5971e3e163d8b74c, type: 3}
+  m_PrefabInstance: {fileID: 418470433159763526}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2429772512138005873
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5059444135805418647}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+      propertyPath: m_Name
+      value: SunTerrace_V1_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+--- !u!4 &2752526499545606810 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+  m_PrefabInstance: {fileID: 2429772512138005873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5913352182912920837 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -889395767311032204, guid: f8f1cdbf429824a058638128b19236bc, type: 3}
+  m_PrefabInstance: {fileID: 2429772512138005873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3420329142125709178
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5059444135805418647}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+      propertyPath: m_Name
+      value: SunTerrace_V1_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+--- !u!4 &2953739336210489489 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+  m_PrefabInstance: {fileID: 3420329142125709178}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6692147254278579982 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -889395767311032204, guid: adcb2df28494d4e3997c920f4581a5f3, type: 3}
+  m_PrefabInstance: {fileID: 3420329142125709178}
+  m_PrefabAsset: {fileID: 0}

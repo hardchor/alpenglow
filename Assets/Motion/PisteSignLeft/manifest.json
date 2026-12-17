@@ -1,0 +1,86 @@
+{
+  "id": "PisteSignLeft",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Wayfinding",
+  "pivots": {},
+  "sockets": {
+    "Ground": [
+      0,
+      0,
+      0
+    ],
+    "Face": [
+      0,
+      2.52,
+      -0.163
+    ],
+    "ArrowTip": [
+      0.923,
+      2.52,
+      -0.162
+    ],
+    "RouteBadge": [
+      -0.827,
+      2.52,
+      -0.165
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "face": "-Z",
+  "approach": "+Z",
+  "direction": "Left",
+  "bounds": [
+    [
+      -1.232,
+      0.0,
+      -0.1635
+    ],
+    [
+      1.232,
+      3.1315,
+      0.333
+    ]
+  ],
+  "textureSize": 256,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 2326,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/PisteSignLeft_LOD0.glb",
+      "unity": "Unity/PisteSignLeft_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 322,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/PisteSignLeft_LOD1.glb",
+      "unity": "Unity/PisteSignLeft_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 128,
+      "meshes": 1,
+      "webTextureSize": 64,
+      "web": "Web/PisteSignLeft_LOD2.glb",
+      "unity": "Unity/PisteSignLeft_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/PisteSignLeft.blend": "3758545bf9a5dad7f8db07fb12131aeb4e87c38fcba17700c9d0cdfe5bf57d53",
+    "Exports/Unity/Textures/PisteSignLeft_BaseColor.png": "50118629854acfd73a8dcc7a1480a6cc3776a3652a31d2200e45155434d46eca",
+    "Exports/Unity/Textures/PisteSignLeft_Emission.png": "5f04e853452d52f4bbb355f7cea6a7b1759be6e8e48544170d9949eb9d0310be",
+    "Exports/Unity/Textures/PisteSignLeft_MetalSmooth.png": "d31e4482560b238be50b27d5bbb3f186ea95a4e7d593afcbf55bb82dfaea87cb",
+    "Exports/Unity/Textures/PisteSignLeft_Normal.png": "de91be4498c589142974713d2c7e4911de1670dc161aeeca313da46d5d4ba402",
+    "Exports/Unity/Textures/PisteSignLeft_Occlusion.png": "93356a0ef397153b79968cf123f2b515dabf61bbcf85fc5020cbb17b7e17e04e",
+    "Exports/Web/PisteSignLeft_LOD0.glb": "6037f54ac99fa0a4155bb0688c4e5bd17c6f91599d381fdd056095d4f124a7ba",
+    "Exports/Unity/PisteSignLeft_LOD0.fbx": "bb32feea5fe257c27844f8dfdb08b5bf34e3146aac4595e50302e556c9719c3e",
+    "Exports/Web/PisteSignLeft_LOD1.glb": "6ddf32aed2766c8819bf8ffeebd6ebed71e9037063f05eccff655507f228148f",
+    "Exports/Unity/PisteSignLeft_LOD1.fbx": "eea3f7f21201e67a2ea1d18136006c42552a377a75b4a908bf43d2686723c89a",
+    "Exports/Web/PisteSignLeft_LOD2.glb": "5d18a043e11c0ed037c946526725aaa768f631e9b5ca91f47dc3d0c8d56cd118",
+    "Exports/Unity/PisteSignLeft_LOD2.fbx": "477256f1d44b7028b7e2beb822538b9d6e5250bd550412824ee6b2a7d396606e"
+  }
+}

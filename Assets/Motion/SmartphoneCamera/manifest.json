@@ -1,0 +1,93 @@
+{
+  "id": "SmartphoneCamera",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Handhelds",
+  "pivots": {},
+  "sockets": {
+    "Grip": [
+      0,
+      0,
+      0
+    ],
+    "Screen": [
+      0,
+      0,
+      0.0056
+    ],
+    "RearLens": [
+      0.021,
+      0.055,
+      -0.0079
+    ],
+    "FrontLens": [
+      0,
+      0.067,
+      0.0056
+    ],
+    "Shutter": [
+      0.0384,
+      0.01,
+      0
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "face": "+Z",
+  "screenMetres": [
+    0.068,
+    0.144
+  ],
+  "bounds": [
+    [
+      -0.0389,
+      -0.07635,
+      -0.008271
+    ],
+    [
+      0.0389,
+      0.076,
+      0.00663
+    ]
+  ],
+  "textureSize": 256,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 3528,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/SmartphoneCamera_LOD0.glb",
+      "unity": "Unity/SmartphoneCamera_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 574,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/SmartphoneCamera_LOD1.glb",
+      "unity": "Unity/SmartphoneCamera_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 300,
+      "meshes": 1,
+      "webTextureSize": 64,
+      "web": "Web/SmartphoneCamera_LOD2.glb",
+      "unity": "Unity/SmartphoneCamera_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/SmartphoneCamera.blend": "2df12a5d9825c733aed75b33dcf6852a06a77736811819caca3de20b3b16aaf7",
+    "Exports/Unity/Textures/SmartphoneCamera_BaseColor.png": "dde7bdcb2dda345ba95a35333f8fc670dfd3adcb068bb2a95646388b6e41ae55",
+    "Exports/Unity/Textures/SmartphoneCamera_Emission.png": "aa6b3738c638e6bd3002d1ac06ec2b2a73da0a8a1393ff5315baaef7f800a519",
+    "Exports/Unity/Textures/SmartphoneCamera_MetalSmooth.png": "10f30d719204a2d14ec928db88bf1f27e95f435153f8d55c171446a155db2301",
+    "Exports/Unity/Textures/SmartphoneCamera_Normal.png": "f073989bd19c0144e3d5d1848974aedff77c556269aa80cc7053fec2c9cce106",
+    "Exports/Unity/Textures/SmartphoneCamera_Occlusion.png": "7391c139e86133fcad96ff2a9742f28a1e4700566ae947edcf0ec2133b16b5d8",
+    "Exports/Web/SmartphoneCamera_LOD0.glb": "bb5a7d5ccbbd777e2b42a77857c3e73692aa89986e83092a547b5d91a2a8e955",
+    "Exports/Unity/SmartphoneCamera_LOD0.fbx": "9558516f7fd2dd1c7c508a43277d7a23deaf3a15ed453743f83208476d882f76",
+    "Exports/Web/SmartphoneCamera_LOD1.glb": "caf5ae619f253ab38c2b09be5bfeb88a61dd34375f82a038c6d925323c9f1e44",
+    "Exports/Unity/SmartphoneCamera_LOD1.fbx": "38819bbf2379947fa29eb787991f960565fe9e7d165ad8496cf2af645c568d46",
+    "Exports/Web/SmartphoneCamera_LOD2.glb": "e2c55976b5199dd5bdb08d114949084626087585c1090abf21daf8ea18b8fd00",
+    "Exports/Unity/SmartphoneCamera_LOD2.fbx": "3b29f1a9e1af6ed436a476517642e1a9b05806b94ce2e00342117d19927c2458"
+  }
+}

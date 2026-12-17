@@ -1,0 +1,148 @@
+{
+  "id": "MarketBakery",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Christmas market",
+  "pivots": {
+    "LowerShutter": [
+      0,
+      0.786,
+      1.468
+    ],
+    "UpperShutter": [
+      0,
+      2.466,
+      1.468
+    ]
+  },
+  "sockets": {
+    "Counter": [
+      0,
+      1.066,
+      1.104
+    ],
+    "Vendor": [
+      0,
+      0,
+      -0.06
+    ],
+    "Customer": [
+      -0.61,
+      0,
+      2.43
+    ],
+    "CanopyLight": [
+      0,
+      2.15,
+      1.27
+    ],
+    "StreetLight": [
+      0,
+      2.35,
+      2.67
+    ],
+    "Eave_L": [
+      -2.42,
+      2.365,
+      1.68
+    ],
+    "Eave_R": [
+      2.42,
+      2.365,
+      1.68
+    ],
+    "Star": [
+      0,
+      3.306,
+      1.68
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "text": "BACKSTUBE",
+  "merchandise": "Pretzels, iced stars and gingerbread",
+  "deck": [
+    -3,
+    0,
+    -1.92
+  ],
+  "lastMovingLevel": 2,
+  "motion": {
+    "LowerShutter": {
+      "translation": [
+        0,
+        0.56,
+        0
+      ]
+    },
+    "UpperShutter": {
+      "translation": [
+        0,
+        -0.56,
+        0
+      ]
+    }
+  },
+  "bounds": [
+    [
+      -2.806798,
+      -0.0045,
+      -1.7595
+    ],
+    [
+      2.806798,
+      3.975,
+      2.1432
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 30828,
+      "meshes": 3,
+      "webTextureSize": 512,
+      "web": "Web/MarketBakery_LOD0.glb",
+      "unity": "Unity/MarketBakery_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 3850,
+      "meshes": 3,
+      "webTextureSize": 256,
+      "web": "Web/MarketBakery_LOD1.glb",
+      "unity": "Unity/MarketBakery_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1143,
+      "meshes": 3,
+      "webTextureSize": 128,
+      "web": "Web/MarketBakery_LOD2.glb",
+      "unity": "Unity/MarketBakery_LOD2.fbx"
+    },
+    {
+      "lod": 3,
+      "triangles": 491,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/MarketBakery_LOD3.glb",
+      "unity": "Unity/MarketBakery_LOD3.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/MarketBakery.blend": "317ad41efa91a8e396fb39a7027af9f1cef43172f9bae647f06f8a8e045b5471",
+    "Exports/Unity/Textures/MarketBakery_BaseColor.png": "6a2a7115ac948adc2c6a0e456a2da75699de354424771a3c587a6d82647b1d70",
+    "Exports/Unity/Textures/MarketBakery_Emission.png": "9b4868953619c918f702a23da80505c0352a569e35413790b383818ef99b1477",
+    "Exports/Unity/Textures/MarketBakery_MetalSmooth.png": "b9cb723de785585e33689af5302bf04a4fa60cac3c48f806b160d822af98d73d",
+    "Exports/Unity/Textures/MarketBakery_Normal.png": "f62a4ee4faea9bcf517d7785d6d8f6027a85b4ddb45c2d562c477afd76e8b790",
+    "Exports/Unity/Textures/MarketBakery_Occlusion.png": "e396bedc9d2d1750b97db72a8dcb4dab432321a043c1700e9bdbede192791034",
+    "Exports/Web/MarketBakery_LOD0.glb": "4a7be92fb366731935eb33ea4cb3d0002d2c4b96dcc568f497bdd9d0b3da26fb",
+    "Exports/Unity/MarketBakery_LOD0.fbx": "bc2b8fefd59123d2d43d727be0c073bc4321b897730d80f392f76f8831bd6013",
+    "Exports/Web/MarketBakery_LOD1.glb": "42b69c80d34a2dbb48e394a74f75f4ed76cd7373af4e2277b4dd71dfbe156bf5",
+    "Exports/Unity/MarketBakery_LOD1.fbx": "e49cee70b1ad6c557d0b0d776f5b312499f79ca95b74345fbae1172b7478e3a5",
+    "Exports/Web/MarketBakery_LOD2.glb": "92a2c4fe20a729a7aac514aff528b0970e460769aeef94517bcad517d8cee238",
+    "Exports/Unity/MarketBakery_LOD2.fbx": "189236bd9306c4b89ab95234d4b127fe241f8eb4b9edf0ed71f881132c60d4e2",
+    "Exports/Web/MarketBakery_LOD3.glb": "6e144bf33063b31412d38fc347a7c50cf297d70180616f7f95a7fe6c43963026",
+    "Exports/Unity/MarketBakery_LOD3.fbx": "eccd5c6d6f5577b94f5f01861211e41b0821176d136b4da7f6a0aac4c49e3dc7"
+  }
+}

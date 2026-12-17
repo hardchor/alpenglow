@@ -1,0 +1,177 @@
+{
+  "id": "SkiBusInterior",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Transit",
+  "pivots": {
+    "Carriage": [
+      -0.79,
+      1.61,
+      3.5180000000000002
+    ],
+    "FoldSeat": [
+      -0.79,
+      1.61,
+      3.5180000000000002
+    ]
+  },
+  "sockets": {
+    "Seat1": [
+      -0.79,
+      1.61,
+      3.7
+    ],
+    "Seat2": [
+      0.79,
+      1.61,
+      3.7
+    ],
+    "Seat3": [
+      -0.79,
+      1.61,
+      2.2800000000000002
+    ],
+    "Seat4": [
+      0.79,
+      1.61,
+      2.2800000000000002
+    ],
+    "Seat5": [
+      -0.79,
+      1.61,
+      0.8600000000000003
+    ],
+    "Seat6": [
+      0.79,
+      1.61,
+      0.8600000000000003
+    ],
+    "Seat7": [
+      -0.79,
+      1.61,
+      -0.5599999999999996
+    ],
+    "Seat8": [
+      0.79,
+      1.61,
+      -0.5599999999999996
+    ],
+    "Seat9": [
+      -0.79,
+      1.61,
+      -1.9799999999999995
+    ],
+    "Seat10": [
+      0.79,
+      1.61,
+      -1.9799999999999995
+    ],
+    "Seat11": [
+      -0.79,
+      1.61,
+      -3.3999999999999995
+    ],
+    "Seat12": [
+      0.79,
+      1.61,
+      -3.3999999999999995
+    ],
+    "Floor": [
+      0,
+      1.189,
+      0
+    ],
+    "DoorClearance": [
+      -1.355,
+      1.189,
+      3.63
+    ],
+    "FoldingContact": [
+      -0.79,
+      1.61,
+      3.7
+    ]
+  },
+  "parents": {
+    "FoldSeat": "Carriage",
+    "FoldingContact": "FoldSeat"
+  },
+  "clips": {},
+  "fits": "Vehicles/SkiBus/High",
+  "motion": {
+    "Carriage": {
+      "translation": [
+        0,
+        0,
+        -0.557
+      ]
+    },
+    "FoldSeat": {
+      "axis": "X",
+      "radians": -1.5707963267948966
+    }
+  },
+  "lastMovingLevel": 2,
+  "bounds": [
+    [
+      -1.385,
+      1.119,
+      -4.76
+    ],
+    [
+      1.385,
+      2.863,
+      4.76
+    ]
+  ],
+  "textureSize": 256,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 38693,
+      "meshes": 3,
+      "webTextureSize": 256,
+      "web": "Web/SkiBusInterior_LOD0.glb",
+      "unity": "Unity/SkiBusInterior_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 3948,
+      "meshes": 3,
+      "webTextureSize": 128,
+      "web": "Web/SkiBusInterior_LOD1.glb",
+      "unity": "Unity/SkiBusInterior_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1652,
+      "meshes": 3,
+      "webTextureSize": 64,
+      "web": "Web/SkiBusInterior_LOD2.glb",
+      "unity": "Unity/SkiBusInterior_LOD2.fbx"
+    },
+    {
+      "lod": 3,
+      "triangles": 624,
+      "meshes": 1,
+      "webTextureSize": 64,
+      "web": "Web/SkiBusInterior_LOD3.glb",
+      "unity": "Unity/SkiBusInterior_LOD3.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/SkiBusInterior.blend": "39bd31f535d4c57cdf2d68c63f946acd6827ed6235deff91f970e239d2a22ad9",
+    "Exports/Unity/Textures/SkiBusInterior_BaseColor.png": "36bc4da68492d32bb517c52a74f6a4911766003774f22488c3aaa80264b30f04",
+    "Exports/Unity/Textures/SkiBusInterior_Emission.png": "4745ed7216ab5c8dcf78fd9dd624ee28bd28cbdbba9aeb3a7cae2912afef7b4e",
+    "Exports/Unity/Textures/SkiBusInterior_MetalSmooth.png": "b050d7f0d280cbaf569a403f4a3e3bb09f38ae7ab91bf7cc0b3f7be577467668",
+    "Exports/Unity/Textures/SkiBusInterior_Normal.png": "3684fd03b23547b3d72090575b8106b3c4bc98e605d7ef5b5b308f0fb74d32f8",
+    "Exports/Unity/Textures/SkiBusInterior_Occlusion.png": "d5301e27f583e84d6eb2b2ffc14c02b4e56907a19c862fffa1578e9f35cfffcb",
+    "Exports/Web/SkiBusInterior_LOD0.glb": "109e6bc6a97b0af08e739bd83b2bc43863a9c5b8f6b4875e5e1af180dc5d8fa6",
+    "Exports/Unity/SkiBusInterior_LOD0.fbx": "c3ef63d768f1083b5c498a378418a249b83ef06f7b69bb08851b46898571a2ce",
+    "Exports/Web/SkiBusInterior_LOD1.glb": "f1c52869e636c8701b7689980a25d6bc39dafef3580e506557c64e89b581355f",
+    "Exports/Unity/SkiBusInterior_LOD1.fbx": "d39c5bc8b7d55ea757dcfedafb5ad727e0da5580a3e8d9b2303b20321730944a",
+    "Exports/Web/SkiBusInterior_LOD2.glb": "09c6eda1a9326ae7c6902ead951902f48eff2175d940573e317b007421728df5",
+    "Exports/Unity/SkiBusInterior_LOD2.fbx": "d03b0b5f242716f442086df08defd4d1a6389b2fde83e8efb26a8a487909606b",
+    "Exports/Web/SkiBusInterior_LOD3.glb": "544620d9f705c3ac12b4195610f9ff871da0335f5825a1c61b44230e954494a8",
+    "Exports/Unity/SkiBusInterior_LOD3.fbx": "84a9143112b05d544381c94b09fec07bdeb26529bcd3d574e1521412119ce2dc"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "MarketPunch",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Christmas market",
+  "pivots": {
+    "LowerShutter": [
+      0,
+      0.786,
+      1.468
+    ],
+    "UpperShutter": [
+      0,
+      2.466,
+      1.468
+    ]
+  },
+  "sockets": {
+    "Counter": [
+      0,
+      1.066,
+      1.104
+    ],
+    "Vendor": [
+      0,
+      0,
+      -0.06
+    ],
+    "Customer": [
+      -0.61,
+      0,
+      2.43
+    ],
+    "CanopyLight": [
+      0,
+      2.15,
+      1.27
+    ],
+    "StreetLight": [
+      0,
+      2.35,
+      2.67
+    ],
+    "Eave_L": [
+      -2.42,
+      2.365,
+      1.68
+    ],
+    "Eave_R": [
+      2.42,
+      2.365,
+      1.68
+    ],
+    "Star": [
+      0,
+      3.306,
+      1.68
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "text": "PUNSCH",
+  "merchandise": "Copper urns, hot punch and citrus",
+  "deck": [
+    -9,
+    0,
+    -1.92
+  ],
+  "lastMovingLevel": 2,
+  "motion": {
+    "LowerShutter": {
+      "translation": [
+        0,
+        0.56,
+        0
+      ]
+    },
+    "UpperShutter": {
+      "translation": [
+        0,
+        -0.56,
+        0
+      ]
+    }
+  },
+  "bounds": [
+    [
+      -2.806798,
+      -0.0045,
+      -1.7595
+    ],
+    [
+      2.806798,
+      3.975,
+      2.1432
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 30694,
+      "meshes": 3,
+      "webTextureSize": 512,
+      "web": "Web/MarketPunch_LOD0.glb",
+      "unity": "Unity/MarketPunch_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 3682,
+      "meshes": 3,
+      "webTextureSize": 256,
+      "web": "Web/MarketPunch_LOD1.glb",
+      "unity": "Unity/MarketPunch_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1243,
+      "meshes": 3,
+      "webTextureSize": 128,
+      "web": "Web/MarketPunch_LOD2.glb",
+      "unity": "Unity/MarketPunch_LOD2.fbx"
+    },
+    {
+      "lod": 3,
+      "triangles": 581,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/MarketPunch_LOD3.glb",
+      "unity": "Unity/MarketPunch_LOD3.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/MarketPunch.blend": "25cf7b1747adee46841ae0f59407a7acee75058b6ab162f00c6662cb6143c7d3",
+    "Exports/Unity/Textures/MarketPunch_BaseColor.png": "b25a2075fb0e9aebdff24b1e0a8043b6b142207b4cae3e9dd91161d2ab9b5039",
+    "Exports/Unity/Textures/MarketPunch_Emission.png": "9b4868953619c918f702a23da80505c0352a569e35413790b383818ef99b1477",
+    "Exports/Unity/Textures/MarketPunch_MetalSmooth.png": "b9fa62960f94a4df8fdd2f25cab67b6659d3441da391500fe35cfc2eff37e075",
+    "Exports/Unity/Textures/MarketPunch_Normal.png": "48c1c7b1c5a92eaeab3c0fc072beb58b4a77117eb2b6f7b6f718057cab872c0d",
+    "Exports/Unity/Textures/MarketPunch_Occlusion.png": "585e2730b00486857b036ce651092945ecc80668d42a4ee2c3a3762883402477",
+    "Exports/Web/MarketPunch_LOD0.glb": "7b5a6d3eccbdb678254eb9caee24028d26be6bfb14544220dba75392a6609de9",
+    "Exports/Unity/MarketPunch_LOD0.fbx": "ff6aa3ce8911e30e0769311bd0a62a22b9ae11da5aac11847e24dfca3463ac66",
+    "Exports/Web/MarketPunch_LOD1.glb": "b8412f1d9d44720a3a8f98a4b43a70bc0957a54edb642e3d6c17bfb75f2838ca",
+    "Exports/Unity/MarketPunch_LOD1.fbx": "bb6540a2a8c631b59e242819a6cb1b10edbcdeb1ef22f3456b739fc75c054a8f",
+    "Exports/Web/MarketPunch_LOD2.glb": "9fd3daba5c01405287dda37f1ef60917591f2959189714350ea9bbd131921544",
+    "Exports/Unity/MarketPunch_LOD2.fbx": "f2cc69b1230d0d9a51fa43f50ea7a4313751a1d9e189010af9d8b90fd6700d49",
+    "Exports/Web/MarketPunch_LOD3.glb": "88ed2981dd14e7f36627a38352e0757b16c823faa3adf265c5a76feb72c97a47",
+    "Exports/Unity/MarketPunch_LOD3.fbx": "81b3fca9daf6d4b6485e8ac03abf25d84a18afbd141bd4d32e62afd0558e34cf"
+  }
+}

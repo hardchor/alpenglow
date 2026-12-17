@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3312030680195520356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3882008322940203424}
+  - component: {fileID: 7460758619594788621}
+  m_Layer: 0
+  m_Name: PedestrianBridge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3882008322940203424
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3312030680195520356}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8317064072314521550}
+  - {fileID: 553671216133183708}
+  - {fileID: 8643205271289079505}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &7460758619594788621
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3312030680195520356}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 3.3600001, z: 3.5}
+  m_Size: 70.999985
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.115
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 809046248330679623}
+  - screenRelativeHeight: 0.034
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 9221511639107258965}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1127236455318189144}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &10608590180548407
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3882008322940203424}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+      propertyPath: m_Name
+      value: PedestrianBridge_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+--- !u!4 &553671216133183708 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+  m_PrefabInstance: {fileID: 10608590180548407}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &9221511639107258965 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -9900490102327966, guid: c7a7341ed1a614cfe8ce3d0713e4f6cd, type: 3}
+  m_PrefabInstance: {fileID: 10608590180548407}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8104346396788080954
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3882008322940203424}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+      propertyPath: m_Name
+      value: PedestrianBridge_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+--- !u!23 &1127236455318189144 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -9900490102327966, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+  m_PrefabInstance: {fileID: 8104346396788080954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8643205271289079505 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a286fae19ebfd474ca3e71c016259f6d, type: 3}
+  m_PrefabInstance: {fileID: 8104346396788080954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8423592536836530213
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3882008322940203424}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+      propertyPath: m_Name
+      value: PedestrianBridge_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+--- !u!23 &809046248330679623 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -9900490102327966, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+  m_PrefabInstance: {fileID: 8423592536836530213}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8317064072314521550 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ae440ca19de4044d7a51a5b40759bcd5, type: 3}
+  m_PrefabInstance: {fileID: 8423592536836530213}
+  m_PrefabAsset: {fileID: 0}

@@ -1,0 +1,148 @@
+{
+  "id": "MarketToys",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Christmas market",
+  "pivots": {
+    "LowerShutter": [
+      0,
+      0.786,
+      1.468
+    ],
+    "UpperShutter": [
+      0,
+      2.466,
+      1.468
+    ]
+  },
+  "sockets": {
+    "Counter": [
+      0,
+      1.066,
+      1.104
+    ],
+    "Vendor": [
+      0,
+      0,
+      -0.06
+    ],
+    "Customer": [
+      -0.61,
+      0,
+      2.43
+    ],
+    "CanopyLight": [
+      0,
+      2.15,
+      1.27
+    ],
+    "StreetLight": [
+      0,
+      2.35,
+      2.67
+    ],
+    "Eave_L": [
+      -2.42,
+      2.365,
+      1.68
+    ],
+    "Eave_R": [
+      2.42,
+      2.365,
+      1.68
+    ],
+    "Star": [
+      0,
+      3.306,
+      1.68
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "text": "SPIELZEUG",
+  "merchandise": "Train, nutcrackers and parcels",
+  "deck": [
+    3,
+    0,
+    -1.92
+  ],
+  "lastMovingLevel": 2,
+  "motion": {
+    "LowerShutter": {
+      "translation": [
+        0,
+        0.56,
+        0
+      ]
+    },
+    "UpperShutter": {
+      "translation": [
+        0,
+        -0.56,
+        0
+      ]
+    }
+  },
+  "bounds": [
+    [
+      -2.806798,
+      -0.0045,
+      -1.7595
+    ],
+    [
+      2.806798,
+      3.975,
+      2.1432
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 33850,
+      "meshes": 3,
+      "webTextureSize": 512,
+      "web": "Web/MarketToys_LOD0.glb",
+      "unity": "Unity/MarketToys_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 3430,
+      "meshes": 3,
+      "webTextureSize": 256,
+      "web": "Web/MarketToys_LOD1.glb",
+      "unity": "Unity/MarketToys_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1189,
+      "meshes": 3,
+      "webTextureSize": 128,
+      "web": "Web/MarketToys_LOD2.glb",
+      "unity": "Unity/MarketToys_LOD2.fbx"
+    },
+    {
+      "lod": 3,
+      "triangles": 589,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/MarketToys_LOD3.glb",
+      "unity": "Unity/MarketToys_LOD3.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/MarketToys.blend": "3de0d2eb1be8e0d438e2f1cd1e1485608f64a7e22866394150b425be945d90f4",
+    "Exports/Unity/Textures/MarketToys_BaseColor.png": "2a6df8972c6e6793328c1853c9898b4901b7be52278c52948ec57df89dc6daf8",
+    "Exports/Unity/Textures/MarketToys_Emission.png": "9b4868953619c918f702a23da80505c0352a569e35413790b383818ef99b1477",
+    "Exports/Unity/Textures/MarketToys_MetalSmooth.png": "d0b4876af207aa6290c14952dfcae241c845eb2f8385b250d60ab2dedc4f58b8",
+    "Exports/Unity/Textures/MarketToys_Normal.png": "da773c731f5db1d0296d6d8435beaeec1b79efda3800db569b085ac78e89790f",
+    "Exports/Unity/Textures/MarketToys_Occlusion.png": "c25a2bb8d831832edec33a4fcf6ea666e45c07bc864d3f175a68a0acf626b44f",
+    "Exports/Web/MarketToys_LOD0.glb": "95811fdfbc4da9cacd54f2c79a1f2cc61f836a8c23c18ff5ed98207f29bc9808",
+    "Exports/Unity/MarketToys_LOD0.fbx": "549925a5e4d2b0b5c8188324cf0d2fb415769e2466612a8dbb2d704f831876ce",
+    "Exports/Web/MarketToys_LOD1.glb": "ea132fcc5fae4498358051337be2c47ea88a6b1431cbb86784aa55df4f78a524",
+    "Exports/Unity/MarketToys_LOD1.fbx": "f7b2d407763e6af0557a983cc05f10cb5e87a313ecf50426e46b3f30b06a09d5",
+    "Exports/Web/MarketToys_LOD2.glb": "26fd25091d1880e872084593978f24511ee9db2620cfa368e0778fca90ba7025",
+    "Exports/Unity/MarketToys_LOD2.fbx": "41f7be4b1cef1c5a07ca4d0543c8f829fa6650dd215171dff81ce00f2f8f1f1b",
+    "Exports/Web/MarketToys_LOD3.glb": "3915369a6dfe974bcc5b8290622890db7f74564bbdbde109265ecd2afa936e9b",
+    "Exports/Unity/MarketToys_LOD3.fbx": "1cc821d363f2e68e89fe63e8c3e931e9a524e4c09df1a7a9bf738e8b6966aead"
+  }
+}

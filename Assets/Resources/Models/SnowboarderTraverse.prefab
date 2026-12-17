@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2983849046904129793
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7015389943048930603}
+  - component: {fileID: 240684982789642013}
+  m_Layer: 0
+  m_Name: SnowboarderTraverse
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7015389943048930603
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2983849046904129793}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2116557569900630583}
+  - {fileID: 8003664056377116844}
+  - {fileID: 5703998165178723824}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &240684982789642013
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2983849046904129793}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.19676, y: 1.1409398, z: -0.00000011920929}
+  m_Size: 2.4092999
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.115
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3268706789580813953}
+  - screenRelativeHeight: 0.034
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6850529639046310938}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 9163680069699062086}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &1933518239265600988
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7015389943048930603}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+      propertyPath: m_Name
+      value: SnowboarderTraverse_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+--- !u!4 &2116557569900630583 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+  m_PrefabInstance: {fileID: 1933518239265600988}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3268706789580813953 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5221366205717871779, guid: 99e7a63e412b44f7082e7946f2d6d2a1, type: 3}
+  m_PrefabInstance: {fileID: 1933518239265600988}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5233769224593754651
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7015389943048930603}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+      propertyPath: m_Name
+      value: SnowboarderTraverse_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+--- !u!4 &5703998165178723824 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+  m_PrefabInstance: {fileID: 5233769224593754651}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &9163680069699062086 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5221366205717871779, guid: 9eeebe589797140889d998e24b6ef562, type: 3}
+  m_PrefabInstance: {fileID: 5233769224593754651}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7536777758850346823
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7015389943048930603}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+      propertyPath: m_Name
+      value: SnowboarderTraverse_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+--- !u!23 &6850529639046310938 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5221366205717871779, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+  m_PrefabInstance: {fileID: 7536777758850346823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8003664056377116844 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f2cd9d5d7c30d4a3c8c7508e881810b0, type: 3}
+  m_PrefabInstance: {fileID: 7536777758850346823}
+  m_PrefabAsset: {fileID: 0}

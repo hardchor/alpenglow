@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6151351532359475264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5567110200539593510}
+  - component: {fileID: 8257349267562648602}
+  m_Layer: 0
+  m_Name: PisteSportDisc
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5567110200539593510
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6151351532359475264}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8103137278767763452}
+  - {fileID: 5285992143176779908}
+  - {fileID: 8145955869577281461}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &8257349267562648602
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6151351532359475264}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.012664974, y: 1.0918097, z: -0.00000013411045}
+  m_Size: 2.1836195
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.115
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8781677124807031688}
+  - screenRelativeHeight: 0.034
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4679650561864809712}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8693872564965936065}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &5679360893850464111
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5567110200539593510}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+      propertyPath: m_Name
+      value: PisteSportDisc_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+--- !u!23 &4679650561864809712 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -8205468635693902945, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+  m_PrefabInstance: {fileID: 5679360893850464111}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5285992143176779908 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7830b9fe1e51645e8bf057e7cfe8385b, type: 3}
+  m_PrefabInstance: {fileID: 5679360893850464111}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8540661942083393630
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5567110200539593510}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+      propertyPath: m_Name
+      value: PisteSportDisc_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+--- !u!4 &8145955869577281461 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+  m_PrefabInstance: {fileID: 8540661942083393630}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8693872564965936065 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -8205468635693902945, guid: fa00ddddbaf5a4599b329a987210b568, type: 3}
+  m_PrefabInstance: {fileID: 8540661942083393630}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8646516634058549271
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5567110200539593510}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+      propertyPath: m_Name
+      value: PisteSportDisc_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+--- !u!4 &8103137278767763452 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+  m_PrefabInstance: {fileID: 8646516634058549271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8781677124807031688 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -8205468635693902945, guid: e9090a07a0d79456f9e630069b41a0a6, type: 3}
+  m_PrefabInstance: {fileID: 8646516634058549271}
+  m_PrefabAsset: {fileID: 0}

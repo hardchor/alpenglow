@@ -1,0 +1,108 @@
+{
+  "id": "MarketDeck",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Christmas market",
+  "pivots": {},
+  "sockets": {
+    "MarketPunch": [
+      -9,
+      0,
+      -1.92
+    ],
+    "MarketBakery": [
+      -3,
+      0,
+      -1.92
+    ],
+    "MarketToys": [
+      3,
+      0,
+      -1.92
+    ],
+    "MarketOrnaments": [
+      9,
+      0,
+      -1.92
+    ],
+    "Tree": [
+      0,
+      0,
+      1.32
+    ],
+    "Lights": [
+      0,
+      0,
+      0
+    ],
+    "Stairs": [
+      0,
+      0,
+      4.175
+    ],
+    "End_L": [
+      -11.7,
+      3.86,
+      3.7
+    ],
+    "End_R": [
+      11.7,
+      3.86,
+      3.7
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "bounds": [
+    [
+      -12.005,
+      -1.806,
+      -4.175
+    ],
+    [
+      12.005,
+      4.172,
+      5.315
+    ]
+  ],
+  "textureSize": 256,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 4746,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/MarketDeck_LOD0.glb",
+      "unity": "Unity/MarketDeck_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 1428,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/MarketDeck_LOD1.glb",
+      "unity": "Unity/MarketDeck_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 252,
+      "meshes": 1,
+      "webTextureSize": 64,
+      "web": "Web/MarketDeck_LOD2.glb",
+      "unity": "Unity/MarketDeck_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/MarketDeck.blend": "c0a0cb70313b07aca3a0dea206546d866813409250661162a6628c80e1f43df1",
+    "Exports/Unity/Textures/MarketDeck_BaseColor.png": "3f127839d21bc43ba6ba3f11ca434642dc7b3ae441b380ee7e400f2f8a16d3c5",
+    "Exports/Unity/Textures/MarketDeck_Emission.png": "bc5525c1aa7e54c82916e0fb770975600651d90a70834849342f67ed95777f7a",
+    "Exports/Unity/Textures/MarketDeck_MetalSmooth.png": "b034efd57a407166f20f88fa09af63310590fd2c76bf3f95e7c2d9f0ff5eedb8",
+    "Exports/Unity/Textures/MarketDeck_Normal.png": "502495c868ff17992df14290ea669ff5fe3fb13990d7182b8473be03491640f6",
+    "Exports/Unity/Textures/MarketDeck_Occlusion.png": "941bf931262d267be9f3abf3f6c9957ecc027ec4747c8a47729f41edf4ff3873",
+    "Exports/Web/MarketDeck_LOD0.glb": "8f8780fe4f39af199d6624eae1e79912e6f0e96b4d732233fd6f45150f01b2ec",
+    "Exports/Unity/MarketDeck_LOD0.fbx": "0f9646d4da007552e55ecf952b9dcd44f993a22b1f2fd923debe5745c81af425",
+    "Exports/Web/MarketDeck_LOD1.glb": "2e04af2cb18e9f12c34ff804595f496dd6e786741cc5219d08b601635935b70f",
+    "Exports/Unity/MarketDeck_LOD1.fbx": "879bb96b3a74d60bb16de7fac1c83496fcedc075acb6e8c5cd6c1e9f22824fe4",
+    "Exports/Web/MarketDeck_LOD2.glb": "d499f105356c1f09bee4f4eabaac5e772edaf75bd2233e158adc390225bfbbde",
+    "Exports/Unity/MarketDeck_LOD2.fbx": "be61049790f58ca1a6230b5a2fd8f9e5257b6f7d57dcf88eb79922fa018bfb0e"
+  }
+}

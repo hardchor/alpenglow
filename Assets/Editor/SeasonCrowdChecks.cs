@@ -1,0 +1,98 @@
+using Unity.Collections;
+using UnityEditor;
+using UnityEngine;
+using static UnityEngine.Mathf;
+
+namespace Alpenglow
+{
+    public static partial class SeasonChecks
+    {
+        // Measure the imported mesh, excluding the raised mugs, hands, flags
+        // and carried skis. Bounds of the whole object include these props.
+        static void CrowdSizes()
+        {
+            var game=Resort();
+            for(int lod=0;lod<3;lod++)
+            {
+                void Height(string id,float scale,float centre=0,float width=.21f,float target=1.77f,float sole=0)
+                {
+                    var asset=AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Characters/{id}/{id}_LOD{lod}.fbx");
+                    var filter=asset.GetComponentInChildren<MeshFilter>();
+                    var mesh=filter.sharedMesh;
+                    var local=filter.transform.localToWorldMatrix;
+                    using var data=MeshUtility.AcquireReadOnlyMeshData(mesh);
+                    using var points=new NativeArray<Vector3>(mesh.vertexCount,Allocator.Temp);
+                    data[0].GetVertices(points);
+                    float foot=float.PositiveInfinity,top=float.NegativeInfinity;
+                    foreach(var vertex in points)
+                    {
+                        var pt=local.MultiplyPoint3x4(vertex);
+                        foot=Min(foot,pt.y);
+                        if(Abs(pt.x-centre)<width) top=Max(top,pt.y);
+                    }
+                    float height=(top-foot)*scale;
+                    Check(Abs(foot-sole)<.006f,$"{id} LOD{lod} boot plane {foot:F3}");
+                    Check(Abs(height-target)<.09f,$"{id} LOD{lod} height {height:F3} m");
+                }
+                for(int i=0;i<game.clubs.Length;i++)
+                {
+                    var club=game.clubs[i];
+                    var stand=CrowdFit.Regulars(v,club);
+                    Check(Abs(stand.m13-game.Rack(i,0).y)<.003f,"regulars stand on the rack deck");
+                    foreach(int side in new[]{-1,1})
+                        Height("Regulars"+(i+1),stand.lossyScale.y,side*.92f,.33f);
+                }
+                Height("Villager",CrowdFit.Walker(false));
+                Height("VillageChild",CrowdFit.Walker(true),target:1.26f);
+                foreach(string id in new[]{"Singer","Guitarist","Drummer"}) Height(id,CrowdFit.Musician);
+                for(int i=0;i<6;i++)
+                {
+                    var (scale,sole)=CrowdFit.Spectator(i);
+                    Height("RaceSpectator"+(i==0?"":i.ToString()),scale,width:.16f,sole:sole);
+                }
+                for(int i=1;i<=3;i++) Height("Dancer"+i,CrowdFit.Dancer);
+                foreach(string sport in new[]{"Skier","Snowboarder"})
+                {
+                    foreach(string pose in new[]{"Carry","Queue","Goggles","Wave"})
+                        Height(sport+pose,CrowdFit.Rider,sole:CrowdFit.Boot);
+                    LunchGear(sport+"Lunch",lod);
+                }
+            }
+            Debug.Log("PASS crowd heights, boot planes and parked lunch gear across three detail levels");
+        }
+
+        static void LunchGear(string id,int lod)
+        {
+            var asset=AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Characters/{id}/{id}_LOD{lod}.fbx");
+            var filter=asset.GetComponentInChildren<MeshFilter>();
+            var mesh=filter.sharedMesh;
+            var local=filter.transform.localToWorldMatrix;
+            using var data=MeshUtility.AcquireReadOnlyMeshData(mesh);
+            using var points=new NativeArray<Vector3>(mesh.vertexCount,Allocator.Temp);
+            using var shifts=new NativeArray<Vector4>(mesh.vertexCount,Allocator.Temp);
+            data[0].GetVertices(points);
+            data[0].GetUVs(4,shifts);
+            foreach(float size in new[]{1f,.72f})
+            {
+                float bottom=float.PositiveInfinity,bodyDrop=0;
+                float nearest=float.PositiveInfinity,farthest=float.NegativeInfinity;
+                for(int i=0;i<points.Length;i++)
+                {
+                    var point=local.MultiplyPoint3x4(points[i]);
+                    var shift=shifts[i];
+                    float dy=shift.w==2?local.MultiplyVector(shift).y*CrowdFit.LunchDrop(size):0;
+                    if(Abs(point.x)<.6f) bodyDrop=Max(bodyDrop,Abs(dy));
+                    else
+                    {
+                        bottom=Min(bottom,Terraces.Bench+(point.y+dy)*size);
+                        nearest=Min(nearest,-point.z*size);
+                        farthest=Max(farthest,-point.z*size);
+                    }
+                }
+                Check(bodyDrop<.001f && Abs(bottom)<.003f,$"{id} LOD{lod}, size {size}, kit above floor {bottom:F3} m");
+                // Hip at 0.95 m from the table, bench edge at 1.162 m and deck edge at 1.695 m.
+                Check(nearest>.22f && farthest<.73f,$"{id} LOD{lod}, size {size}, kit behind bench {nearest:F3} to {farthest:F3} m");
+            }
+        }
+    }
+}

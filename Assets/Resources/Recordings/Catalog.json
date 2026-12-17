@@ -1,0 +1,376 @@
+{
+  "cues": [
+    {
+      "id": "ski-packed",
+      "mode": "loop",
+      "takes": [
+        "ski-packed"
+      ]
+    },
+    {
+      "id": "last-run-home",
+      "mode": "music",
+      "title": "Last Run Home",
+      "bpm": 120,
+      "takes": [
+        "last-run-home"
+      ]
+    },
+    {
+      "id": "ski-powder",
+      "mode": "loop",
+      "takes": [
+        "ski-powder",
+        "ski-powder-2"
+      ]
+    },
+    {
+      "id": "ski-ice",
+      "mode": "loop",
+      "takes": [
+        "ski-ice",
+        "ski-ice-2"
+      ]
+    },
+    {
+      "id": "ski-moguls",
+      "mode": "loop",
+      "takes": [
+        "ski-moguls",
+        "ski-moguls-2"
+      ]
+    },
+    {
+      "id": "board-packed",
+      "mode": "loop",
+      "takes": [
+        "board-packed",
+        "board-packed-2"
+      ]
+    },
+    {
+      "id": "board-powder",
+      "mode": "loop",
+      "takes": [
+        "board-powder",
+        "board-powder-2"
+      ]
+    },
+    {
+      "id": "board-ice",
+      "mode": "loop",
+      "takes": [
+        "board-ice",
+        "board-ice-2"
+      ]
+    },
+    {
+      "id": "ski-brake",
+      "mode": "shot",
+      "takes": [
+        "ski-brake",
+        "ski-brake-2"
+      ]
+    },
+    {
+      "id": "board-brake",
+      "mode": "shot",
+      "takes": [
+        "board-brake",
+        "board-brake-2"
+      ]
+    },
+    {
+      "id": "fall",
+      "mode": "shot",
+      "takes": [
+        "fall",
+        "fall-2"
+      ]
+    },
+    {
+      "id": "gear",
+      "mode": "shot",
+      "takes": [
+        "gear",
+        "gear-2"
+      ]
+    },
+    {
+      "id": "boots-snow",
+      "mode": "loop",
+      "takes": [
+        "boots-snow",
+        "boots-snow-2"
+      ]
+    },
+    {
+      "id": "boots-street",
+      "mode": "loop",
+      "takes": [
+        "boots-street",
+        "boots-street-2"
+      ]
+    },
+    {
+      "id": "boots-wood",
+      "mode": "loop",
+      "takes": [
+        "boots-wood",
+        "boots-wood-2"
+      ]
+    },
+    {
+      "id": "lift-queue",
+      "mode": "loop",
+      "takes": [
+        "lift-queue",
+        "lift-queue-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "mode": "loop",
+      "takes": [
+        "lesson",
+        "lesson-2"
+      ]
+    },
+    {
+      "id": "cheer",
+      "mode": "shot",
+      "takes": [
+        "cheer",
+        "cheer-2"
+      ]
+    },
+    {
+      "id": "dining",
+      "mode": "loop",
+      "takes": [
+        "dining",
+        "dining-2"
+      ]
+    },
+    {
+      "id": "terrace",
+      "mode": "loop",
+      "takes": [
+        "terrace",
+        "terrace-2"
+      ]
+    },
+    {
+      "id": "applause",
+      "mode": "shot",
+      "takes": [
+        "applause",
+        "applause-2"
+      ]
+    },
+    {
+      "id": "bells",
+      "mode": "shot",
+      "takes": [
+        "bells",
+        "bells-2"
+      ]
+    },
+    {
+      "id": "groom-idle",
+      "mode": "loop",
+      "takes": [
+        "groom-idle",
+        "groom-idle-2"
+      ]
+    },
+    {
+      "id": "groom-drive",
+      "mode": "loop",
+      "takes": [
+        "groom-drive",
+        "groom-drive-2"
+      ]
+    },
+    {
+      "id": "groom-tiller",
+      "mode": "loop",
+      "takes": [
+        "groom-tiller",
+        "groom-tiller-2"
+      ]
+    },
+    {
+      "id": "reverse",
+      "mode": "shot",
+      "takes": [
+        "reverse",
+        "reverse-2"
+      ]
+    },
+    {
+      "id": "lift-drive",
+      "mode": "loop",
+      "takes": [
+        "lift-drive",
+        "lift-drive-2"
+      ]
+    },
+    {
+      "id": "sheaves",
+      "mode": "shot",
+      "takes": [
+        "sheaves",
+        "sheaves-2"
+      ]
+    },
+    {
+      "id": "chair",
+      "mode": "shot",
+      "takes": [
+        "chair",
+        "chair-2"
+      ]
+    },
+    {
+      "id": "cabin",
+      "mode": "loop",
+      "takes": [
+        "cabin",
+        "cabin-2"
+      ]
+    },
+    {
+      "id": "gondola-door",
+      "mode": "shot",
+      "takes": [
+        "gondola-door",
+        "gondola-door-2"
+      ]
+    },
+    {
+      "id": "cannon",
+      "mode": "loop",
+      "takes": [
+        "cannon",
+        "cannon-2"
+      ]
+    },
+    {
+      "id": "bus-idle",
+      "mode": "loop",
+      "takes": [
+        "bus-idle",
+        "bus-idle-2"
+      ]
+    },
+    {
+      "id": "bus-drive",
+      "mode": "loop",
+      "takes": [
+        "bus-drive",
+        "bus-drive-2"
+      ]
+    },
+    {
+      "id": "bus-brake",
+      "mode": "shot",
+      "takes": [
+        "bus-brake",
+        "bus-brake-2"
+      ]
+    },
+    {
+      "id": "bus-door",
+      "mode": "shot",
+      "takes": [
+        "bus-door",
+        "bus-door-2"
+      ]
+    },
+    {
+      "id": "car",
+      "mode": "shot",
+      "takes": [
+        "car",
+        "car-2"
+      ]
+    },
+    {
+      "id": "forest",
+      "mode": "loop",
+      "takes": [
+        "forest",
+        "forest-2"
+      ]
+    },
+    {
+      "id": "cowbells",
+      "mode": "shot",
+      "takes": [
+        "cowbells",
+        "cowbells-2"
+      ]
+    },
+    {
+      "id": "slide-crack",
+      "mode": "shot",
+      "takes": [
+        "slide-crack",
+        "slide-crack-2"
+      ]
+    },
+    {
+      "id": "avalanche",
+      "mode": "shot",
+      "takes": [
+        "avalanche",
+        "avalanche-2"
+      ]
+    },
+    {
+      "id": "firework",
+      "mode": "shot",
+      "takes": [
+        "firework",
+        "firework-2"
+      ]
+    },
+    {
+      "id": "first-chair",
+      "mode": "music",
+      "title": "First Chair",
+      "bpm": 120,
+      "takes": [
+        "first-chair"
+      ]
+    },
+    {
+      "id": "northern-lights",
+      "mode": "music",
+      "title": "Northern Lights",
+      "bpm": 120,
+      "takes": [
+        "northern-lights"
+      ]
+    },
+    {
+      "id": "valley-two-step",
+      "mode": "music",
+      "title": "Valley Two-Step",
+      "bpm": 120,
+      "takes": [
+        "valley-two-step"
+      ]
+    },
+    {
+      "id": "last-bus",
+      "mode": "music",
+      "title": "Last Bus to Hinterglemm",
+      "bpm": 120,
+      "takes": [
+        "last-bus"
+      ]
+    }
+  ]
+}

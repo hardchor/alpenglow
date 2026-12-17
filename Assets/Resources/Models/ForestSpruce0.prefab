@@ -1,0 +1,338 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6526350344768898465
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5414335276997780132}
+  - component: {fileID: 5189010542969309940}
+  m_Layer: 0
+  m_Name: ForestSpruce0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5414335276997780132
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6526350344768898465}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2060859780289044187}
+  - {fileID: 1754364280183128688}
+  - {fileID: 2447299570331976487}
+  - {fileID: 7676526417597160678}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &5189010542969309940
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6526350344768898465}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.13070011, y: 5.973599, z: 0.0025491714}
+  m_Size: 11.947198
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.18
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5234318354756685487}
+  - screenRelativeHeight: 0.077
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5504925717431046660}
+  - screenRelativeHeight: 0.03
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8487913367666316115}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4518568208304114834}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &1950934332532717872
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5414335276997780132}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+      propertyPath: m_Name
+      value: ForestSpruce0_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+--- !u!4 &2060859780289044187 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+  m_PrefabInstance: {fileID: 1950934332532717872}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5234318354756685487 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6032313040721786783, guid: 15e5342c5492b4dd589cf7bd50b101c9, type: 3}
+  m_PrefabInstance: {fileID: 1950934332532717872}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2293027625403049371
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5414335276997780132}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+      propertyPath: m_Name
+      value: ForestSpruce0_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+--- !u!4 &1754364280183128688 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+  m_PrefabInstance: {fileID: 2293027625403049371}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5504925717431046660 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6032313040721786783, guid: 1beb5ce58cc604d578ba9a556db6bad7, type: 3}
+  m_PrefabInstance: {fileID: 2293027625403049371}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2773149209177089228
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5414335276997780132}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+      propertyPath: m_Name
+      value: ForestSpruce0_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+--- !u!4 &2447299570331976487 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+  m_PrefabInstance: {fileID: 2773149209177089228}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8487913367666316115 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6032313040721786783, guid: bda2debbf550f4787bbe6d1370a3dd21, type: 3}
+  m_PrefabInstance: {fileID: 2773149209177089228}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7854903817508928269
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5414335276997780132}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+      propertyPath: m_Name
+      value: ForestSpruce0_LOD3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+--- !u!23 &4518568208304114834 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6032313040721786783, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+  m_PrefabInstance: {fileID: 7854903817508928269}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7676526417597160678 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b838b3e36353a4e878a31bff391b4020, type: 3}
+  m_PrefabInstance: {fileID: 7854903817508928269}
+  m_PrefabAsset: {fileID: 0}

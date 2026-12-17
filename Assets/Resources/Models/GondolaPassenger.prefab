@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7403965305662533056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3594026276205369655}
+  - component: {fileID: 6186280985944053841}
+  m_Layer: 0
+  m_Name: GondolaPassenger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3594026276205369655
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7403965305662533056}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3041111126415069484}
+  - {fileID: 6077871797375686121}
+  - {fileID: 34258017351568349}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &6186280985944053841
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7403965305662533056}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0.7645898, z: 0.030874908}
+  m_Size: 1.2731798
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.115
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8393819200847541664}
+  - screenRelativeHeight: 0.034
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 725101879806849381}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6787295311201611601}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &572814777186675766
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3594026276205369655}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+      propertyPath: m_Name
+      value: GondolaPassenger_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+--- !u!4 &34258017351568349 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+  m_PrefabInstance: {fileID: 572814777186675766}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6787295311201611601 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6467834401468629863, guid: 75518632fbb9d4adaa0dc28ab3dfa1a8, type: 3}
+  m_PrefabInstance: {fileID: 572814777186675766}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3296224850246907591
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3594026276205369655}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+      propertyPath: m_Name
+      value: GondolaPassenger_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+--- !u!4 &3041111126415069484 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+  m_PrefabInstance: {fileID: 3296224850246907591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8393819200847541664 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6467834401468629863, guid: 567434ee3c86b4891bb51e9fb136067f, type: 3}
+  m_PrefabInstance: {fileID: 3296224850246907591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6039970657638035970
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3594026276205369655}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+      propertyPath: m_Name
+      value: GondolaPassenger_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+--- !u!23 &725101879806849381 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6467834401468629863, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+  m_PrefabInstance: {fileID: 6039970657638035970}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6077871797375686121 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2efbb123de3b04ba59cb76296850cf15, type: 3}
+  m_PrefabInstance: {fileID: 6039970657638035970}
+  m_PrefabAsset: {fileID: 0}

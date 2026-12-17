@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4084425922660615252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2507178630010728139}
+  - component: {fileID: 6953755304254958651}
+  m_Layer: 0
+  m_Name: SkierWave
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2507178630010728139
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4084425922660615252}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1953481640702074578}
+  - {fileID: 6204094441731533159}
+  - {fileID: 8748534213859022342}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &6953755304254958651
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4084425922660615252}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.003820002, y: 1.5520395, z: 0.13384484}
+  m_Size: 2.8073595
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.115
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8678024894909921164}
+  - screenRelativeHeight: 0.034
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3849451352001560633}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1881283216245686104}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &2059992547403905337
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2507178630010728139}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+      propertyPath: m_Name
+      value: SkierWave_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+--- !u!4 &1953481640702074578 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+  m_PrefabInstance: {fileID: 2059992547403905337}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8678024894909921164 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7275593679403486901, guid: 696afacacef4f4512ba684589cf54d16, type: 3}
+  m_PrefabInstance: {fileID: 2059992547403905337}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5878295356061470348
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2507178630010728139}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+      propertyPath: m_Name
+      value: SkierWave_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+--- !u!23 &3849451352001560633 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7275593679403486901, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+  m_PrefabInstance: {fileID: 5878295356061470348}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6204094441731533159 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 050228eb2f7a4448cacbf21fe5b78ed3, type: 3}
+  m_PrefabInstance: {fileID: 5878295356061470348}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &9143346253945795053
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2507178630010728139}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+      propertyPath: m_Name
+      value: SkierWave_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+--- !u!23 &1881283216245686104 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7275593679403486901, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+  m_PrefabInstance: {fileID: 9143346253945795053}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8748534213859022342 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4078028326cbe4ce4b08c9ef6a972ce3, type: 3}
+  m_PrefabInstance: {fileID: 9143346253945795053}
+  m_PrefabAsset: {fileID: 0}

@@ -1,0 +1,2 @@
+# Sparkle verifies the exact bytes of the signed update feed.
+Updates/appcast.xml -text

@@ -1,0 +1,947 @@
+{
+  "schema": 1,
+  "time": {
+    "ticksPerSecond": 30,
+    "ticksPerHour": 1400,
+    "hoursPerDay": 24,
+    "opening": "08:00",
+    "lastLift": "17:00",
+    "floodlights": "19:00",
+    "lastDance": "23:00",
+    "sunrise": "07:00"
+  },
+  "snow": {
+    "minCm": 16,
+    "maxCm": 125,
+    "gunCmHour": 5,
+    "gunMaxC": -2,
+    "gunRangeM": 68,
+    "meltCmHourPerDegree": 0.3333333333333333
+  },
+  "groomer": {
+    "combOffsetM": 5.07,
+    "tillerWidthM": 6.6
+  },
+  "trading": {
+    "currency": "EUR",
+    "openingCash": 32500,
+    "pass": 52,
+    "tripShare": 25,
+    "poolLimit": 3000,
+    "qualifyingTrips": 5,
+    "tariffs": [
+      {
+        "name": "Value",
+        "multiplier": 0.76,
+        "chance": 0.91,
+        "mood": 5
+      },
+      {
+        "name": "Regular",
+        "multiplier": 1,
+        "chance": 0.68,
+        "mood": 0
+      },
+      {
+        "name": "Premium",
+        "multiplier": 1.55,
+        "chance": 0.49,
+        "mood": -7
+      }
+    ],
+    "segments": [
+      "Families",
+      "Enthusiasts",
+      "Luxury",
+      "Friends",
+      "Day visitors"
+    ],
+    "hotelBeds": [
+      15,
+      20,
+      25
+    ],
+    "winterWages": {
+      "maintenance": 180,
+      "hosts": 135
+    }
+  },
+  "lights": {
+    "lightingFee": 310,
+    "twilightFare": 34,
+    "tickets": 16,
+    "bonus": 650,
+    "minCondition": 55
+  },
+  "products": [
+    {
+      "id": "chair",
+      "label": "Double chair",
+      "cost": 5600,
+      "daily": 177
+    },
+    {
+      "id": "quad",
+      "label": "Express quad",
+      "cost": 9400,
+      "daily": 242
+    },
+    {
+      "id": "gondola",
+      "label": "Gondola",
+      "cost": 15800,
+      "daily": 416
+    },
+    {
+      "id": "easy",
+      "label": "Easy run",
+      "cost": 620,
+      "daily": 42
+    },
+    {
+      "id": "sport",
+      "label": "Sport run",
+      "cost": 820,
+      "daily": 60
+    },
+    {
+      "id": "steep",
+      "label": "Expert run",
+      "cost": 950,
+      "daily": 68
+    },
+    {
+      "id": "cafe",
+      "label": "Mountain café",
+      "cost": 3650,
+      "daily": 125
+    },
+    {
+      "id": "plaza",
+      "label": "Mountain plaza",
+      "cost": 1450,
+      "daily": 45
+    },
+    {
+      "id": "restaurant",
+      "label": "Mountain restaurant",
+      "cost": 4950,
+      "daily": 168
+    },
+    {
+      "id": "lodge",
+      "label": "Chalet hotel",
+      "cost": 7800,
+      "daily": 236
+    },
+    {
+      "id": "school",
+      "label": "Ski school",
+      "cost": 5100,
+      "daily": 162
+    },
+    {
+      "id": "rental",
+      "label": "Ski rental",
+      "cost": 2900,
+      "daily": 94
+    },
+    {
+      "id": "bar",
+      "label": "Après-ski",
+      "cost": 4200,
+      "daily": 160
+    },
+    {
+      "id": "cannon",
+      "label": "Snow cannon",
+      "cost": 1800,
+      "daily": 116
+    },
+    {
+      "id": "pine",
+      "label": "Spruce",
+      "cost": 140,
+      "daily": 0
+    },
+    {
+      "id": "flag",
+      "label": "Race banner",
+      "cost": 95,
+      "daily": 0
+    },
+    {
+      "id": "bench",
+      "label": "Sun terrace",
+      "cost": 520,
+      "daily": 20
+    },
+    {
+      "id": "gate",
+      "label": "Ticket hall",
+      "cost": 0,
+      "daily": 120
+    }
+  ],
+  "goals": [
+    {
+      "label": "Open your first slope",
+      "prize": 1250,
+      "target": 1
+    },
+    {
+      "label": "Complete 20 descents",
+      "prize": 1750,
+      "target": 20
+    },
+    {
+      "label": "Serve three guests",
+      "prize": 1500,
+      "target": 3
+    },
+    {
+      "label": "Open a second lift",
+      "prize": 2600,
+      "target": 2
+    },
+    {
+      "label": "Staff a snowcat",
+      "prize": 2100,
+      "target": 1
+    },
+    {
+      "label": "Link both banks",
+      "prize": 2800,
+      "target": 2
+    },
+    {
+      "label": "Serve two villages",
+      "prize": 3600,
+      "target": 2
+    },
+    {
+      "label": "Teach the beginners",
+      "prize": 2400,
+      "target": 3
+    },
+    {
+      "label": "Finish 500 descents",
+      "prize": 4200,
+      "target": 500
+    },
+    {
+      "label": "Connect the valley",
+      "prize": 8500,
+      "target": 4
+    }
+  ],
+  "events": [
+    {
+      "id": "opening",
+      "name": "First tracks",
+      "prize": 1550,
+      "fee": 200,
+      "target": 24
+    },
+    {
+      "id": "tour",
+      "name": "Valley bus tour",
+      "prize": 2450,
+      "fee": 390,
+      "target": 12
+    },
+    {
+      "id": "school",
+      "name": "School outing",
+      "prize": 2500,
+      "fee": 420,
+      "target": 17
+    },
+    {
+      "id": "circuit",
+      "name": "Two mountains",
+      "prize": 3250,
+      "fee": 480,
+      "target": 18
+    },
+    {
+      "id": "lunch",
+      "name": "Kaiserschmarrn day",
+      "prize": 2800,
+      "fee": 480,
+      "target": 26
+    },
+    {
+      "id": "closing",
+      "name": "Closing ceremony",
+      "prize": 3700,
+      "fee": 650,
+      "target": 55
+    }
+  ],
+  "calendar": [
+    {
+      "fromDay": 1,
+      "name": "Christmas market",
+      "goal": "Meals and drinks",
+      "target": 24,
+      "fee": 220,
+      "prize": 1600
+    },
+    {
+      "fromDay": 8,
+      "name": "New Year lights",
+      "goal": "Late passes sold",
+      "target": 12,
+      "fee": 420,
+      "prize": 2800
+    },
+    {
+      "fromDay": 15,
+      "name": "International downhill",
+      "goal": "Race descents",
+      "target": 45,
+      "fee": 740,
+      "prize": 4200
+    },
+    {
+      "fromDay": 22,
+      "name": "Valley marathon",
+      "goal": "Two-village finishes",
+      "target": 3,
+      "fee": 900,
+      "prize": 6500
+    }
+  ],
+  "plans": [
+    {
+      "lift": "Kohlmais",
+      "piste": "Sun Meadow",
+      "grade": "easy",
+      "widthM": 30,
+      "cost": 11293,
+      "windLimitKmh": 53
+    },
+    {
+      "lift": "Schattberg",
+      "piste": "Eagle Dive",
+      "grade": "steep",
+      "widthM": 17,
+      "cost": 18146,
+      "windLimitKmh": 53
+    },
+    {
+      "lift": "Reiterkogel",
+      "piste": "Hochalm",
+      "grade": "sport",
+      "widthM": 24,
+      "cost": 18415,
+      "windLimitKmh": 53
+    },
+    {
+      "lift": "Untenberg",
+      "piste": "Bell Run",
+      "grade": "easy",
+      "widthM": 30,
+      "cost": 9679,
+      "windLimitKmh": 53
+    },
+    {
+      "lift": "Schönleiten",
+      "piste": "Blue Fox",
+      "grade": "sport",
+      "widthM": 24,
+      "cost": 16944,
+      "windLimitKmh": 53
+    },
+    {
+      "lift": "Zwölferkogel",
+      "piste": "Wild Twelve",
+      "grade": "steep",
+      "widthM": 17,
+      "cost": 22953,
+      "windLimitKmh": 64
+    },
+    {
+      "lift": "Lengau",
+      "piste": "Pine Hollow",
+      "grade": "sport",
+      "widthM": 24,
+      "cost": 11774,
+      "windLimitKmh": 53
+    },
+    {
+      "lift": "Bernkogel",
+      "piste": "Morning Star",
+      "grade": "sport",
+      "widthM": 24,
+      "cost": 23392,
+      "windLimitKmh": 64
+    }
+  ],
+  "fixture": {
+    "seed": 44,
+    "days": [
+      {
+        "day": 1,
+        "chapter": "Christmas",
+        "name": "Clear",
+        "cm": 0,
+        "demand": 1,
+        "daylightC": [
+          -6,
+          -6,
+          -6,
+          -6,
+          -6,
+          -6,
+          -6,
+          -6,
+          -6
+        ],
+        "nightC": -6,
+        "windKmh": 14
+      },
+      {
+        "day": 2,
+        "chapter": "Christmas",
+        "name": "Fresh snow",
+        "cm": 20,
+        "demand": 1.13,
+        "daylightC": [
+          -8,
+          -8,
+          -8,
+          -8,
+          -8,
+          -8,
+          -8,
+          -8,
+          -8
+        ],
+        "nightC": -8,
+        "windKmh": 14
+      },
+      {
+        "day": 3,
+        "chapter": "Christmas",
+        "name": "Warm front",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          7,
+          6,
+          4
+        ],
+        "nightC": 1,
+        "windKmh": 23
+      },
+      {
+        "day": 4,
+        "chapter": "Christmas",
+        "name": "Spring thaw",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          8,
+          7,
+          5
+        ],
+        "nightC": -4,
+        "windKmh": 16
+      },
+      {
+        "day": 5,
+        "chapter": "Christmas",
+        "name": "Warm front",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          7,
+          6,
+          4
+        ],
+        "nightC": 1,
+        "windKmh": 17
+      },
+      {
+        "day": 6,
+        "chapter": "Christmas",
+        "name": "Bluebird",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          1,
+          0,
+          -2
+        ],
+        "nightC": -4,
+        "windKmh": 25
+      },
+      {
+        "day": 7,
+        "chapter": "Christmas",
+        "name": "Bluebird",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          0,
+          -1,
+          -3
+        ],
+        "nightC": -5,
+        "windKmh": 30
+      },
+      {
+        "day": 8,
+        "chapter": "New Year",
+        "name": "Blustery",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          1,
+          0,
+          -2
+        ],
+        "nightC": -4,
+        "windKmh": 57
+      },
+      {
+        "day": 9,
+        "chapter": "New Year",
+        "name": "Bluebird",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          0,
+          -1,
+          -3
+        ],
+        "nightC": -5,
+        "windKmh": 22
+      },
+      {
+        "day": 10,
+        "chapter": "New Year",
+        "name": "Bluebird",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          -1,
+          -2,
+          -4
+        ],
+        "nightC": -6,
+        "windKmh": 13
+      },
+      {
+        "day": 11,
+        "chapter": "New Year",
+        "name": "Bluebird",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          0,
+          -1,
+          -3
+        ],
+        "nightC": -5,
+        "windKmh": 11
+      },
+      {
+        "day": 12,
+        "chapter": "New Year",
+        "name": "Blustery",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -2,
+          -3,
+          -5
+        ],
+        "nightC": -7,
+        "windKmh": 55
+      },
+      {
+        "day": 13,
+        "chapter": "New Year",
+        "name": "Bluebird",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -2,
+          -3,
+          -5
+        ],
+        "nightC": -7,
+        "windKmh": 36
+      },
+      {
+        "day": 14,
+        "chapter": "New Year",
+        "name": "Bluebird",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          -1,
+          -2,
+          -4
+        ],
+        "nightC": -6,
+        "windKmh": 28
+      },
+      {
+        "day": 15,
+        "chapter": "School break",
+        "name": "Snowfall",
+        "cm": 7,
+        "demand": 0.84,
+        "daylightC": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          0,
+          -1,
+          -3
+        ],
+        "nightC": -5,
+        "windKmh": 60
+      },
+      {
+        "day": 16,
+        "chapter": "School break",
+        "name": "Snowfall",
+        "cm": 6,
+        "demand": 0.84,
+        "daylightC": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          0,
+          -1,
+          -3
+        ],
+        "nightC": -5,
+        "windKmh": 57
+      },
+      {
+        "day": 17,
+        "chapter": "School break",
+        "name": "Snowfall",
+        "cm": 14,
+        "demand": 0.84,
+        "daylightC": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          0,
+          -1,
+          -3
+        ],
+        "nightC": -5,
+        "windKmh": 49
+      },
+      {
+        "day": 18,
+        "chapter": "School break",
+        "name": "Spring thaw",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          6,
+          5,
+          3
+        ],
+        "nightC": -2,
+        "windKmh": 26
+      },
+      {
+        "day": 19,
+        "chapter": "School break",
+        "name": "Spring thaw",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          3,
+          1
+        ],
+        "nightC": -4,
+        "windKmh": 26
+      },
+      {
+        "day": 20,
+        "chapter": "School break",
+        "name": "Spring thaw",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          5,
+          4,
+          2
+        ],
+        "nightC": -2,
+        "windKmh": 20
+      },
+      {
+        "day": 21,
+        "chapter": "School break",
+        "name": "Bluebird",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          1,
+          0,
+          -2
+        ],
+        "nightC": -4,
+        "windKmh": 37
+      },
+      {
+        "day": 22,
+        "chapter": "Spring skiing",
+        "name": "Spring thaw",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9,
+          8,
+          6
+        ],
+        "nightC": -3,
+        "windKmh": 38
+      },
+      {
+        "day": 23,
+        "chapter": "Spring skiing",
+        "name": "Spring thaw",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9,
+          8,
+          6
+        ],
+        "nightC": -3,
+        "windKmh": 28
+      },
+      {
+        "day": 24,
+        "chapter": "Spring skiing",
+        "name": "Spring thaw",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          8,
+          7,
+          5
+        ],
+        "nightC": -3,
+        "windKmh": 30
+      },
+      {
+        "day": 25,
+        "chapter": "Spring skiing",
+        "name": "Spring thaw",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9,
+          8,
+          6
+        ],
+        "nightC": -3,
+        "windKmh": 24
+      },
+      {
+        "day": 26,
+        "chapter": "Spring skiing",
+        "name": "Warm front",
+        "cm": 0,
+        "demand": 0.92,
+        "daylightC": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9,
+          8,
+          6
+        ],
+        "nightC": 1,
+        "windKmh": 20
+      },
+      {
+        "day": 27,
+        "chapter": "Spring skiing",
+        "name": "Blustery",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          0,
+          -1,
+          -3
+        ],
+        "nightC": -5,
+        "windKmh": 61
+      },
+      {
+        "day": 28,
+        "chapter": "Spring skiing",
+        "name": "Blustery",
+        "cm": 0,
+        "demand": 1.13,
+        "daylightC": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          0,
+          -1,
+          -3
+        ],
+        "nightC": -5,
+        "windKmh": 63
+      }
+    ]
+  }
+}

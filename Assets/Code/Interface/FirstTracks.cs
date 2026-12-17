@@ -1,0 +1,261 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using static UnityEngine.Mathf;
+
+namespace Alpenglow
+{
+    public sealed partial class OpeningDay
+    {
+        bool quickSki,paired,secondBoard=true,direct;
+        int freeRun,practiceSurface,practiceSky,freeView;
+        Camera otherView;
+
+        void OpenQuick()
+        {
+            if(personal) ChooseTrack(null);
+            var practice=Season.Playground(map);
+            bool unreadable=false;
+            if(practiceSlot.Exists)
+            {
+                try
+                {
+                    var prior=practiceSlot.Read(map);
+                    practice.s.soloStars=prior.s.soloStars;
+                    practice.s.teamStars=prior.s.teamStars;
+                    foreach(var run in practice.s.runs)
+                        run.records=prior.s.runs.Find(a=>a.plan==run.plan)?.records;
+                }
+                catch(Exception e)
+                {
+                    unreadable=true;
+                    Debug.LogWarning("Cannot read practice records. "+e.Message);
+                }
+            }
+            slot=practiceSlot;
+            Game=practice;
+            Title=continueFailed=false;
+            ResetView();
+            quickSki=Paused=true;
+            blockedRecords=unreadable;
+            Game.PracticeConditions(practiceSurface,practiceSky);
+            OpenFree();
+            CameraUpdate(true);
+        }
+
+        bool blockedRecords;
+        void OpenFree(Piste preferred=null)
+        {
+            var run=preferred??Game.s.runs.Find(r=>Game.FreeLeg(r).end>0);
+            freeRun=run?.id??0;
+            if(run!=null) Frame(run.path,false,true);
+            Open("Free");
+        }
+        void FreeMenu()
+        {
+            var runs=Game.s.runs.FindAll(r=>{ var l=Game.FreeLeg(r); return l.end-l.start>=14; });
+            if(runs.Count==0)
+            {
+                Note("Open a connected piste before skiing here.");
+                Act("Return to the valley",BackPanel);
+                return;
+            }
+            var run=runs.Find(r=>r.id==freeRun)??runs[0];
+            freeRun=run.id;
+            Tabs("players",paired?1:0,i=>paired=i==1,"Solo","Two players");
+            var leg=Game.Descent(run);
+            var head=Box(body,"block");
+            void Select(Piste r)
+            {
+                freeRun=r.id;
+                Frame(r.path,false,true);
+                resetScroll=needsHud=true;
+            }
+            var browse=Row(head);
+            Label(browse,run.name,"condensed drawer-title grow");
+            if(runs.Count>1)
+            {
+                int index=runs.IndexOf(run);
+                Button(browse,"‹",()=>Select(runs[(index+runs.Count-1)%runs.Count]),"piste-step","previous-piste");
+                Gap(browse);
+                Button(browse,"›",()=>Select(runs[(index+1)%runs.Count]),"piste-step","next-piste");
+            }
+            float drop=map.Height(run.path.Centre(leg.start))-map.Height(run.path.Centre(leg.end));
+            Label(head,$"{leg.end-leg.start:0} m     /     {drop:0} m drop     /     {run.width:0} m wide","mini");
+            int category=(raceBoard?1:0)+(direct?2:0)+(quickSki?4*practiceSurface:run.park?12:0);
+            var best=run.records?.Find(a=>a.category==category);
+            if(best!=null) Label(head,$"Best   {best.seconds:0.00} s     /     {best.points} pts","mint bold");
+            Act(paired?"Start together":"Start descent",StartFree,"primary large","free-start");
+            if(quickSki)
+            {
+                int bestStars=paired?Game.s.teamStars:Game.s.soloStars;
+                Line("Three Peaks challenge",bestStars>0?bestStars+" / "+(paired?18:9)+" stars":"Turns · Air · Speed",BeginPeaks,"positive","peaks");
+            }
+            Section(paired?"Player 1   /   WASD":"Equipment");
+            Tabs("free-kit",raceBoard?1:0,i=>raceBoard=i==1,"Skis","Snowboard");
+            if(paired)
+            {
+                Section("Player 2   /   Arrow keys");
+                Tabs("free-kit2",secondBoard?1:0,i=>secondBoard=i==1,"Skis","Snowboard");
+            }
+            Tabs("assist",direct?1:0,i=>direct=i==1,"Guided turns","Direct steering");
+            if(direct) Note("Explore up to 24 m beyond the piste. Ski 10 m in the glades and return cleanly for points. An obstacle costs 2 s.");
+            if(quickSki)
+            {
+                Section("Conditions");
+                void Conditions() => Game.PracticeConditions(practiceSurface,practiceSky);
+                Tabs("surface",practiceSurface,i=>{ practiceSurface=i; Conditions(); },"Groomed","Bumps","Ice","Park","Powder");
+                Tabs("sky",practiceSky,i=>{ practiceSky=i; Conditions(); },"Sun","Sunset","Snowfall");
+                if(blockedRecords) Note("Could not read the record book. This session will leave it untouched.");
+            }
+            else Note("Your resort pauses during the descent. Its snow and finances stay as they are.");
+            Section("Pistes   /   "+runs.Count);
+            foreach(var r in runs)
+            {
+                var l=Game.Descent(r);
+                Line(r.name,$"{l.end-l.start:0} m",()=>Select(r),
+                    r==run?"chosen":"","free-"+r.id);
+            }
+            Section("Controls");
+            Note(paired?"P1 uses WASD and left Shift. P2 uses arrows and right Shift. Two controllers work too.":
+                "Steer with A and D or the arrows. W tucks, S brakes. On a controller use the left stick and triggers.");
+            Note("Link left and right turns for up to 5× points. Hold Shift or the bottom face button as you leave a jump to spin. Short landings cost speed.");
+            Note("C changes camera. Space pauses. R restarts. Esc returns here.");
+            Act(quickSki?"Main menu":"Back to resort",()=>{if(quickSki) MainMenu(); else BackPanel();},"","free-back");
+        }
+        public void StartFree()
+        {
+            var run=Game.Trail(freeRun);
+            var session=Game.FreeSki(run,raceBoard,!direct,paired,secondBoard,quickSki?practiceSurface:run?.park==true?3:0);
+            if(session==null) { Notify("Choose an open piste"); return; }
+            if(Race==null) wasPaused=Paused;
+            Unfollow();
+            Open("RaceLive");
+            Race=session;
+            if(paired && freeView==1) freeView=0;
+            Paused=false; snapView=true; replay=-1; fastDay=0; pending=0;
+            needsHud=true;
+        }
+        void CycleCamera()
+        {
+            freeView=(freeView+1)%3;
+            if(paired && freeView==1) freeView=2;
+            snapView=needsHud=true;
+        }
+        void FreeInput(Keyboard k,Gamepad pad)
+        {
+            if(k?.vKey.wasPressedThisFrame==true) ToggleSound();
+            if(k?.escapeKey.wasPressedThisFrame==true || pad?.buttonEast.wasPressedThisFrame==true)
+            {
+                if(Race!=null) EndRace();
+                else MainMenu();
+                return;
+            }
+            bool enter=k?.enterKey.wasPressedThisFrame==true;
+            if(Race==null)
+            {
+                if(enter || pad?.buttonSouth.wasPressedThisFrame==true) StartFree();
+                return;
+            }
+            if(k?.rKey.wasPressedThisFrame==true || pad?.buttonNorth.wasPressedThisFrame==true || enter && Race.Complete)
+                StartFree();
+            else if(k?.cKey.wasPressedThisFrame==true || pad?.rightShoulder.wasPressedThisFrame==true) CycleCamera();
+            else if((!Race.Complete || replay>=0) && (k?.spaceKey.wasPressedThisFrame==true || pad?.startButton.wasPressedThisFrame==true)) Pause();
+        }
+
+        static Control DuoControl(bool two)
+        {
+            var k=Keyboard.current;
+            bool left=k!=null && (two?k.leftArrowKey:k.aKey).isPressed;
+            bool right=k!=null && (two?k.rightArrowKey:k.dKey).isPressed;
+            float steer=(right?1:0)-(left?1:0);
+            int i=two?1:0;
+            var pad=Gamepad.all.Count>i?Gamepad.all[i]:null;
+            if(pad!=null && !left && !right)
+                steer=pad.dpad.x.ReadValue()!=0?pad.dpad.x.ReadValue():pad.leftStick.ReadValue().x;
+            return new Control(two?-3:-1,steer,
+                k!=null && (two?k.upArrowKey:k.wKey).isPressed || pad?.rightTrigger.isPressed==true,
+                k!=null && (two?k.downArrowKey:k.sKey).isPressed || pad?.leftTrigger.isPressed==true,
+                k!=null && (two?k.rightShiftKey:k.leftShiftKey).isPressed || pad?.buttonSouth.isPressed==true);
+        }
+
+        void FreeHud()
+        {
+            var first=Race; var second=first.partner;
+            bool split=second!=null;
+            if(first.Complete && replay<0)
+            {
+                if(peaks!=null) { PeaksResult(first); return; }
+                var panel=Box(Box(Root,"overlay center"),"dialog capture");
+                body=panel;
+                Label(panel,first.course.run.name.ToUpperInvariant()+"     /     FREE SKI","eyebrow mint");
+                string result=first.timeout?"Time up":first.improved?"Personal best":"Finish";
+                if(split)
+                {
+                    float a=first.timeout?float.PositiveInfinity:first.Score,b=second.timeout?float.PositiveInfinity:second.Score;
+                    result=a==b?first.timeout?"Time up":"Dead heat":a<b?"P1 wins":"P2 wins";
+                }
+                Label(panel,result,"condensed huge");
+                void Summary(Slalom s,string name)
+                {
+                    string time=s.timeout?"Time up":$"{s.Score:0.00} s"+(s.penalty>0?$"  (+{s.penalty})":"");
+                    Section(name+s.rider.Gear+"    /    "+time);
+                    Stat($"{s.Form.turns} turns   {s.Form.jumps} jumps   {s.Form.spins} spins",$"{s.Form.points} pts","mint");
+                    Stat($"Peak  {s.peak*3.6f:0} km/h",$"Air   {s.Form.airtime:0.00} s");
+                }
+                Summary(first,split?"P1   ":"");
+                if(split)
+                {
+                    Summary(second,"P2   ");
+                    Stat("Team score",$"{first.Form.points+second.Form.points} pts","gold");
+                }
+                else if(first.BestTime>0) Stat("Fastest descent",$"{first.BestTime:0.00} s","gold");
+                Act("Watch replay",()=>{replay=0; Paused=false; snapView=needsHud=true;},"","free-replay");
+                Pair("Choose piste",EndRace,"Go again",StartFree,"primary");
+                return;
+            }
+            if(split) Box(Root,"split-seam");
+            void Instruments(Slalom run,bool two)
+            {
+                var half=Box(Root,"overlay");
+                if(split)
+                {
+                    half.style.width=Length.Percent(50);
+                    half.style.left=Length.Percent(two?50:0);
+                }
+                var head=Box(half,"ski-time dark tray");
+                Label(head,(split?two?"P2    /    ":"P1    /    ":first.course.run.name.ToUpperInvariant()+"    /    ")+
+                    (replay>=0?"REPLAY":run.rider.Gear.ToUpperInvariant()),"eyebrow "+(two?"gold":"mint"));
+                Live(head,()=>replay>=0?$"{Min(run.Elapsed,replay):0.0} s":$"{run.Score:0.0} s    {run.rider.speed*3.6f:0} km/h","clock condensed");
+                if(replay<0)
+                {
+                    if(peaks!=null) Label(head,peaks.Goal,"mini gold");
+                    Live(head,()=>$"{run.Form.points} pts    {run.Form.turns} turns    {run.Form.spins} spins","bold");
+                    var fill=Box(Box(head,"swatch"),"fill");
+                    reads.Add(()=>fill.style.width=Length.Percent(run.Progress*100));
+                }
+                var overlay=Box(half,"overlay center");
+                var cue=Live(overlay,()=>Paused?"Paused":replay>=0?"":run.finished?run.timeout?"Time up":"Finish":
+                    run.count>0?CeilToInt(run.count/30f).ToString():run.Elapsed<.58f?"Go!":
+                    run.flashUntil>run.Elapsed?run.flash:run.Form.glade>1?$"Glade   {run.Form.glade:0} m":"","ski-flash dark bold");
+                reads.Add(()=>cue.style.opacity=cue.text==""?0:1);
+                if(replay<0)
+                {
+                    var helper=Live(half,()=>peaks!=null && run.count>0?
+                        peaks.Heat==1?(two?"Hold right Shift to spin":"Hold Shift to spin"):peaks.Heat==2?"Tuck for speed":"Alternate left and right":two?"Arrows    /    Right Shift to spin":split?"WASD    /    Left Shift to spin":"A D   Turn      W   Tuck      S   Brake      Shift   Spin","ski-help dark bold");
+                    reads.Add(()=>helper.style.opacity=Paused || run.Elapsed<4?1:0);
+                }
+            }
+            Instruments(first,false);
+            if(split) Instruments(second,true);
+            var tools=Box(Box(Root,"ski-tools center"),"tray row dark capture");
+            Button(tools,freeView==0?"Chase   C":freeView==1?"Helmet   C":"Wide   C",CycleCamera,"invert","free-camera");
+            Gap(tools);
+            var pause=Button(tools,"Pause",Pause,"invert","free-pause");
+            reads.Add(()=>pause.text=Paused?"Resume":"Pause");
+            Gap(tools); Button(tools,"Retry",StartFree,"invert","free-retry");
+            Gap(tools); Button(tools,"Exit",EndRace,"invert","free-exit");
+        }
+    }
+}

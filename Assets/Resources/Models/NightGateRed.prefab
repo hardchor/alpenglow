@@ -1,0 +1,374 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2237980846562267374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8271087357890796477}
+  - component: {fileID: 2960280074207714663}
+  m_Layer: 0
+  m_Name: NightGateRed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8271087357890796477
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2237980846562267374}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3633933977042332054}
+  - {fileID: 1687929302056894074}
+  - {fileID: 4095602217038818655}
+  - {fileID: 716842244935179824}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2960280074207714663
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2237980846562267374}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 1.8624995, z: -0.00000020861626}
+  m_Size: 11.92
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.18
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2780114924767586671}
+    - renderer: {fileID: 8262097147542902393}
+    - renderer: {fileID: 8824253343462446755}
+  - screenRelativeHeight: 0.077
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 258423407611149955}
+    - renderer: {fileID: 6316919597351453077}
+    - renderer: {fileID: 6878371959800299855}
+  - screenRelativeHeight: 0.03
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3182955311211916710}
+    - renderer: {fileID: 8651430974235742896}
+    - renderer: {fileID: 8128672555668329066}
+  - screenRelativeHeight: 0.00035
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2091953091506527945}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &1042589104290118107
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8271087357890796477}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+      propertyPath: m_Name
+      value: NightGateRed_LOD3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+--- !u!4 &716842244935179824 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+  m_PrefabInstance: {fileID: 1042589104290118107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2091953091506527945 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7822725043512580334, guid: b31e8f13943564958a810ad95d43d1bb, type: 3}
+  m_PrefabInstance: {fileID: 1042589104290118107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1217664858085890449
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8271087357890796477}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+      propertyPath: m_Name
+      value: NightGateRed_LOD1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+--- !u!23 &258423407611149955 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7822725043512580334, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+  m_PrefabInstance: {fileID: 1217664858085890449}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1687929302056894074 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+  m_PrefabInstance: {fileID: 1217664858085890449}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6316919597351453077 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5137542140707592196, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+  m_PrefabInstance: {fileID: 1217664858085890449}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6878371959800299855 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5733893104223131870, guid: 97a0bfe1f5a614c44a49d92b2f8dc568, type: 3}
+  m_PrefabInstance: {fileID: 1217664858085890449}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3883486956170628733
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8271087357890796477}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+      propertyPath: m_Name
+      value: NightGateRed_LOD0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+--- !u!23 &2780114924767586671 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7822725043512580334, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+  m_PrefabInstance: {fileID: 3883486956170628733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3633933977042332054 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+  m_PrefabInstance: {fileID: 3883486956170628733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8262097147542902393 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5137542140707592196, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+  m_PrefabInstance: {fileID: 3883486956170628733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8824253343462446755 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5733893104223131870, guid: c607dafadfd284fe08bfa025fbe43a50, type: 3}
+  m_PrefabInstance: {fileID: 3883486956170628733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4565587864550361780
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8271087357890796477}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+      propertyPath: m_Name
+      value: NightGateRed_LOD2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+--- !u!23 &3182955311211916710 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7822725043512580334, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+  m_PrefabInstance: {fileID: 4565587864550361780}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4095602217038818655 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+  m_PrefabInstance: {fileID: 4565587864550361780}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8128672555668329066 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5733893104223131870, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+  m_PrefabInstance: {fileID: 4565587864550361780}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8651430974235742896 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5137542140707592196, guid: 649279801a0a24d99a3792ab84a64e3a, type: 3}
+  m_PrefabInstance: {fileID: 4565587864550361780}
+  m_PrefabAsset: {fileID: 0}

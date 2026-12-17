@@ -1,0 +1,148 @@
+{
+  "id": "MarketOrnaments",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Christmas market",
+  "pivots": {
+    "LowerShutter": [
+      0,
+      0.786,
+      1.468
+    ],
+    "UpperShutter": [
+      0,
+      2.466,
+      1.468
+    ]
+  },
+  "sockets": {
+    "Counter": [
+      0,
+      1.066,
+      1.104
+    ],
+    "Vendor": [
+      0,
+      0,
+      -0.06
+    ],
+    "Customer": [
+      -0.61,
+      0,
+      2.43
+    ],
+    "CanopyLight": [
+      0,
+      2.15,
+      1.27
+    ],
+    "StreetLight": [
+      0,
+      2.35,
+      2.67
+    ],
+    "Eave_L": [
+      -2.42,
+      2.365,
+      1.68
+    ],
+    "Eave_R": [
+      2.42,
+      2.365,
+      1.68
+    ],
+    "Star": [
+      0,
+      3.306,
+      1.68
+    ]
+  },
+  "parents": {},
+  "clips": {},
+  "text": "LICHTER",
+  "merchandise": "Lanterns, glass baubles and stars",
+  "deck": [
+    9,
+    0,
+    -1.92
+  ],
+  "lastMovingLevel": 2,
+  "motion": {
+    "LowerShutter": {
+      "translation": [
+        0,
+        0.56,
+        0
+      ]
+    },
+    "UpperShutter": {
+      "translation": [
+        0,
+        -0.56,
+        0
+      ]
+    }
+  },
+  "bounds": [
+    [
+      -2.806798,
+      -0.0045,
+      -1.7595
+    ],
+    [
+      2.806798,
+      3.975,
+      2.1432
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 32628,
+      "meshes": 3,
+      "webTextureSize": 512,
+      "web": "Web/MarketOrnaments_LOD0.glb",
+      "unity": "Unity/MarketOrnaments_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 3593,
+      "meshes": 3,
+      "webTextureSize": 256,
+      "web": "Web/MarketOrnaments_LOD1.glb",
+      "unity": "Unity/MarketOrnaments_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1168,
+      "meshes": 3,
+      "webTextureSize": 128,
+      "web": "Web/MarketOrnaments_LOD2.glb",
+      "unity": "Unity/MarketOrnaments_LOD2.fbx"
+    },
+    {
+      "lod": 3,
+      "triangles": 613,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/MarketOrnaments_LOD3.glb",
+      "unity": "Unity/MarketOrnaments_LOD3.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/MarketOrnaments.blend": "b55991d62ff8cb4c2eaf96cede6a42191502bf9aabfa2e0dc702d4790360aa80",
+    "Exports/Unity/Textures/MarketOrnaments_BaseColor.png": "fd3fd121279cd73615df9ef0483b9e9ee88820a3332e816d83fabdfabb561685",
+    "Exports/Unity/Textures/MarketOrnaments_Emission.png": "6641335e693ca4b8b42a7d436d949313616d85716a0e7237462956bd59c60f5c",
+    "Exports/Unity/Textures/MarketOrnaments_MetalSmooth.png": "366f7b88f8dedd8541d2387b485351704688f80b7248b2ebff7650d8be9edbce",
+    "Exports/Unity/Textures/MarketOrnaments_Normal.png": "a051db58658bd7f19d3e0bae026a9180ad5b7a84d820bcfd6489b765c2a6976c",
+    "Exports/Unity/Textures/MarketOrnaments_Occlusion.png": "f634ef61b26a6ad44616be128b8c9d4dffbc3d5e431ebcab10871d3c50b8f6ad",
+    "Exports/Web/MarketOrnaments_LOD0.glb": "307082e60517543baa137018b0ce67d03438b6e58fefcfceaad623468a52ab52",
+    "Exports/Unity/MarketOrnaments_LOD0.fbx": "087464d311682b807d99f3f407e02811a8c16443af1d0104fe6a50b8e5ae3cea",
+    "Exports/Web/MarketOrnaments_LOD1.glb": "577153196ed821eeb36751d354be360507703071f83c648ee8310742d691adc8",
+    "Exports/Unity/MarketOrnaments_LOD1.fbx": "8f23d58cb7fe211a936705a7d36ff2f224bbb6e461ef04eed02b19643a4bf6d7",
+    "Exports/Web/MarketOrnaments_LOD2.glb": "0669f525db4865acc7d8b1ccd10504c845d090380a1d71402a14dc94627f20a0",
+    "Exports/Unity/MarketOrnaments_LOD2.fbx": "5b150fb5cafebf31fd656ec7f7be190b5cc4d8e95cecdff73db43cdf79cdee64",
+    "Exports/Web/MarketOrnaments_LOD3.glb": "77a0aff9772f6b720c57c5e238f6b24d43a80b6b5a37cb6db91824c85c052de4",
+    "Exports/Unity/MarketOrnaments_LOD3.fbx": "4a34c3589611d9b0f4268e701be5ded0b4306fcd407120d06044e8272d4500cc"
+  }
+}
