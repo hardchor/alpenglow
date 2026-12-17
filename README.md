@@ -1,23 +1,50 @@
 # Alpenglow Season
 
-Run a ski resort in Austria’s Glemmtal. Inherit a chairlift, open pistes, teach a class or race a friend on the same Mac.
+Build a ski resort in Austria’s Glemmtal, then ski or snowboard down the pistes you designed.
 
-## Mac beta
+**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.71.0-beta.7100/Alpenglow-0.71.0-7100-arm64.zip)** · Apple Silicon · macOS 12+ · 208 MiB
 
-Requires Apple Silicon and macOS 12 or later. This beta uses an ad hoc Mac signature. Apple has not notarized it.
+[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.71.0-beta.7100) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
 
-1. Download the arm64 ZIP from [Releases](https://github.com/hardchor/alpenglow/releases). Check the SHA-256 checksum against the release notes.
-2. Unzip the file and move **Alpenglow Season** to Applications before launching it.
-3. If macOS only says it cannot verify the developer, check the source and checksum again. If you trust this copy, use [Apple’s per-app Open Anyway option](https://support.apple.com/en-us/102445) under System Settings → Privacy & Security. **Stop if macOS reports damage or malware.** Leave system security enabled.
-4. Choose **Mountain career** to build a resort or **Free ski** for a quick run. Press **?** for the field guide.
+![A snowboarder follows fresh tracks down to Saalbach, with the river and village below](.github/screenshots/saalbach.jpg)
 
-Select **Updates…** on the title screen to check manually. Sparkle asks whether it may check automatically on the second launch. Updates use a signed feed and a signed full download. Save your progress before restarting. Keep a backup of important saves during the beta.
+## Your first day
 
-For split screen, use WASD and left Shift for player one, arrow keys and right Shift for player two. Hold Shift at takeoff for a spin. Press C to change camera.
+In **Mountain career**, you inherit €11,500, the Sun Meadow piste and an old double chair running at 76% speed. Do you service the lift before the morning rush or open a ski school for beginners?
 
-## Build locally
+Follow a guest from the queue to the summit. Take over for the descent, then drive a snowcat after closing to smooth out the busiest stretch. Only the strip under the tiller gets groomed.
 
-Open this folder in Unity 6000.7.0f1. Install Mac build support, let Package Manager resolve the dependencies and open `Assets/Scenes/Glemmtal.unity`. Enter Play mode or run `sh Tools/build-mac.sh` with the Unity CLI installed. The command creates a local player in the sibling Main directory.
+| Last lift at Kohlmais | Split screen at sunset |
+|:---:|:---:|
+| [![The resort dashboard above the village, with the Christmas market open beside the river](.github/screenshots/last-lift.png)](.github/screenshots/last-lift.png) | [![A skier lands a 360 while a snowboarder races alongside on the other half of the screen](.github/screenshots/split-screen.png)](.github/screenshots/split-screen.png) |
+
+**Want to ski straight away?** Choose **Free ski → Wild Twelve → Park → Sunset**. Hold Shift as you leave a jump, then watch the replay at the finish. Two players can race on one keyboard.
+
+| On the piste | Solo or player one | Player two |
+|---|---|---|
+| Turn | A / D | ← / → |
+| Tuck / brake | W / S | ↑ / ↓ |
+| Spin at takeoff | Left Shift | Right Shift |
+
+Press **C** to change camera, **R** to retry or **Space** to pause. In the resort, press **?** for the field guide or **P** to take a postcard like the one above.
+
+## Install on Mac
+
+1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.71.0-beta.7100). Check its SHA-256 checksum against the release notes.
+2. Unzip it and move **Alpenglow Season** to Applications before opening it.
+
+> [!IMPORTANT]
+> Apple hasn’t notarized this beta. If macOS says it can’t verify the developer, confirm the source and checksum. If you trust the copy, follow [Apple’s Open Anyway instructions](https://support.apple.com/en-us/102445) for this app. **Stop if macOS reports damage or malware.** Leave system security enabled.
+
+On the title screen, choose **Visit Saalbach** to explore a working resort or **New sandbox** to lay out your first lift in an empty valley.
+
+Select **Updates…** to check manually. Sparkle asks about automatic checks on the second launch. It verifies the signed feed and full download. Back up important saves before updating.
+
+## Build from source
+
+1. Open this repository in **Unity 6000.7.0f1** with Mac build support installed.
+2. Let Package Manager resolve the dependencies. Open [Glemmtal.unity](Assets/Scenes/Glemmtal.unity) and enter Play mode.
+3. For a standalone player, install the Unity CLI and run `sh Tools/build-mac.sh` from the project root. The [build script](Tools/build-mac.sh) writes to the sibling `Main` directory.
 
 The source project includes the original synthesised score and a smaller set of sound effects. The distributed beta uses licensed recordings in the compiled player. Raw studio recordings and their generation records are excluded. Audio checks that require those recordings need the full sound library.
 
