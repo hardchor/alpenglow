@@ -36,7 +36,11 @@ Press **C** to change camera, **R** to retry or **Space** to pause. In the resor
 > [!IMPORTANT]
 > Apple hasn’t notarized this beta. If macOS says it can’t verify the developer, confirm the source and checksum. If you trust the copy, follow [Apple’s Open Anyway instructions](https://support.apple.com/en-us/102445) for this app. **Stop if macOS reports damage or malware.** Leave system security enabled.
 
-On the title screen, choose **Visit Saalbach** to explore a working resort or **New sandbox** to lay out your first lift in an empty valley.
+Choose **Saalbach** for a working resort or **Sandbox** for an empty valley. If a save exists, click the mode to resume or **New** to start over.
+
+Use the gear on the title screen or **Settings → Game** in a resort to turn off **Fullscreen**. Drag the window edges to resize it. Your Mac remembers the choice next time.
+
+Click the speaker or press **V** to mute everything. To silence only the narrator, turn off **Career narration** in settings. The voice plays briefly when you inherit the chairlift, follow a guest downhill and reach last lift.
 
 Select **Updates…** to check manually. Sparkle asks about automatic checks on the second launch. It verifies the signed feed and full download. Back up important saves before updating.
 
@@ -46,7 +50,7 @@ Select **Updates…** to check manually. Sparkle asks about automatic checks on 
 2. Let Package Manager resolve the dependencies. Open [Glemmtal.unity](Assets/Scenes/Glemmtal.unity) and enter Play mode.
 3. For a standalone player, install the Unity CLI and run `sh Tools/build-mac.sh` from the project root. The [build script](Tools/build-mac.sh) writes to the sibling `Main` directory.
 
-The source project includes the original synthesised score and a smaller set of sound effects. The distributed beta uses licensed recordings in the compiled player. Raw studio recordings and their generation records are excluded. Audio checks that require those recordings need the full sound library.
+The source project includes the original synthesised score and a smaller set of sound effects. The distributed beta uses licensed recordings in the compiled player. The source omits the studio recordings, including the narrator, and hides the narration switch. Audio checks that require those recordings need the full sound library.
 
 Local builds run without an updater. The native bridge requires a separate packaging step. Forks must use their own identifiers, feed URL and signing key. Never sign a fork for this project’s update channel.
 

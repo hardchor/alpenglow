@@ -226,9 +226,13 @@ namespace Alpenglow
             Click("watch-favourite"); yield return wait;
             Check(g.Following==pupil,"pupil found again");
             g.Speed(0);
-            for(int i=0;i<3300 && pupil.mode!=Activity.Ski;i++) game.Advance(1);
-            game.Advance(184);
-            Check(pupil.mode==Activity.Ski,"class on slope");
+            // The queue and chair ride vary with the frame when the class departs.
+            // Observe the tracked pupil actually skiing down the lesson piste.
+            int deadline=game.s.tick+3*Season.Hour;
+            while(game.s.tick<deadline && pupil.school>0 &&
+                  (pupil.mode!=Activity.Ski || pupil.metres<15)) game.Step();
+            Check(pupil.school>0 && pupil.mode==Activity.Ski && pupil.metres>=15,
+                $"class on slope (seed {game.s.winter.seed}, tick {game.s.tick}, {pupil.mode}, {pupil.metres:0.0} m)");
             yield return new WaitForSecondsRealtime(1);
             Picture("14-lesson"); yield return null;
             g.Open("Menu"); yield return wait;
@@ -278,10 +282,10 @@ namespace Alpenglow
             Click("style-1"); yield return wait;
             Click("speed8"); yield return new WaitForSecondsRealtime(.55f);
             Check(g.Game.s.opening && g.Game.s.people.Count>0 && g.Root.Q<Button>("career-guest")!=null &&
-                g.Root.Q<Button>("first-run")==null && g.Root.Q<Button>("open-gates")?.text=="Return to the mountain","live career actions after 8x start");
+                g.Root.Q<Button>("first-run")==null && g.Root.Q<Button>("open-gates")?.text=="Back to resort","live career actions after 8x start");
             Picture("18-open"); yield return null;
             g.Speed(0); yield return new WaitForSecondsRealtime(.4f);
-            Check(g.Root.Q<Button>("open-gates")?.text=="Resume the day","career recognises pause");
+            Check(g.Root.Q<Button>("open-gates")?.text=="Resume","career recognises pause");
         }
     }
 }

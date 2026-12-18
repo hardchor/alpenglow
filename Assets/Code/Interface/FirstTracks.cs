@@ -58,7 +58,7 @@ namespace Alpenglow
             if(runs.Count==0)
             {
                 Note("Open a connected piste before skiing here.");
-                Act("Return to the valley",BackPanel);
+                Act("Back to resort",BackPanel);
                 return;
             }
             var run=runs.Find(r=>r.id==freeRun)??runs[0];
@@ -100,7 +100,7 @@ namespace Alpenglow
                 Tabs("free-kit2",secondBoard?1:0,i=>secondBoard=i==1,"Skis","Snowboard");
             }
             Tabs("assist",direct?1:0,i=>direct=i==1,"Guided turns","Direct steering");
-            if(direct) Note("Explore up to 24 m beyond the piste. Ski 10 m in the glades and return cleanly for points. An obstacle costs 2 s.");
+            if(direct) Note("Glades extend 24 m. Ride 10 m and return for points. Hit a tree, lose 2 s.");
             if(quickSki)
             {
                 Section("Conditions");
@@ -109,7 +109,7 @@ namespace Alpenglow
                 Tabs("sky",practiceSky,i=>{ practiceSky=i; Conditions(); },"Sun","Sunset","Snowfall");
                 if(blockedRecords) Note("Could not read the record book. This session will leave it untouched.");
             }
-            else Note("Your resort pauses during the descent. Its snow and finances stay as they are.");
+            else Note("Resort paused. Snow and finances stay unchanged.");
             Section("Pistes   /   "+runs.Count);
             foreach(var r in runs)
             {
@@ -118,10 +118,10 @@ namespace Alpenglow
                     r==run?"chosen":"","free-"+r.id);
             }
             Section("Controls");
-            Note(paired?"P1 uses WASD and left Shift. P2 uses arrows and right Shift. Two controllers work too.":
-                "Steer with A and D or the arrows. W tucks, S brakes. On a controller use the left stick and triggers.");
-            Note("Link left and right turns for up to 5× points. Hold Shift or the bottom face button as you leave a jump to spin. Short landings cost speed.");
-            Note("C changes camera. Space pauses. R restarts. Esc returns here.");
+            Note(paired?"P1   WASD + left Shift     P2   Arrows + right Shift\nOr use two controllers.":
+                "A / D   Turn      W   Tuck      S   Brake\nOr use arrows, or a stick and triggers.");
+            Note("Link turns for up to 5×. Hold Shift or the bottom face button at takeoff to spin.");
+            Note("C   Camera     Space   Pause     R   Retry     Esc   Back");
             Act(quickSki?"Main menu":"Back to resort",()=>{if(quickSki) MainMenu(); else BackPanel();},"","free-back");
         }
         public void StartFree()

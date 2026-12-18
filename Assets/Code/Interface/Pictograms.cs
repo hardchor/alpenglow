@@ -20,6 +20,20 @@ namespace Alpenglow
         {
             var b=Button(parent,"",click,"dial capture",id);
             b.tooltip=label;
+            Label hint=null;
+            b.RegisterCallback<PointerEnterEvent>(_=>{
+                if(hint!=null || b.panel==null || Title && titleSettings) return;
+                hint=Label(Root,b.tooltip,"glyph-hint");
+                var bounds=Root.WorldToLocal(b.worldBound);
+                if(bounds.yMax+42>Root.layout.height) hint.style.bottom=Root.layout.height-bounds.yMin+6;
+                else hint.style.top=bounds.yMax+6;
+                if(bounds.center.x>Root.layout.width/2) hint.style.right=Max(4,Root.layout.width-bounds.xMax);
+                else hint.style.left=Max(4,bounds.xMin);
+            });
+            b.RegisterCallback<PointerLeaveEvent>(_=>{
+                hint?.RemoveFromHierarchy();
+                hint=null;
+            });
             Art(b,"i-"+icon,"glyph");
             return b;
         }
@@ -92,7 +106,7 @@ namespace Alpenglow
             var copy=Box(b,"grow");
             Label(copy,title,"bold");
             if(caption!=null) Label(copy,caption,"mini subtle");
-            Label(b,on?"On":"Off",on?"mini mint":"mini subtle");
+            b.tooltip=title+(on?" on":" off");
             Box(Box(b,on?"switch enabled":"switch"),"thumb");
         }
         void ToggleCompact()

@@ -47,26 +47,26 @@ namespace Alpenglow
             var s=Game.s;
             if(Game.net.trips.Count==0)
             {
-                Note("Open a lift and a return piste to bring skiers to the valley.");
-                Act("Choose a lift plan",()=>ChoosePlan(Selected),"primary large","first-plan");
+                Note("Guests need a lift and a return piste.");
+                Act("Lift plans",()=>ChoosePlan(Selected),"primary large","first-plan");
             }
             else
             {
                 if(s.people.Count>0)
                     Act("Follow a guest",()=>Follow(),"primary large","follow");
-                else Note("Follow a guest once the first skiers arrive.");
-                LinkPage(Game.CurrentTour==null?"Plan a ski tour":"Resume your ski tour","map","Tours");
-                MenuItem("Free ski","skis",()=>Browse(()=>OpenFree()),"to-Free","Solo or two players");
-                LinkPage("Race the slalom","flag","Race","G");
+                else Note("Waiting for the first guests.");
+                LinkPage(Game.CurrentTour==null?"Plan a tour":"Resume tour","map","Tours");
+                MenuItem("Free ski","skis",()=>Browse(()=>OpenFree()),"to-Free","1–2 players");
+                LinkPage("Slalom","flag","Race","G");
             }
             Section("Around the valley");
-            LinkPage("Camera & postcards","cam","Camera","P");
-            LinkPage("Après-ski & live music","bar","Nightlife");
-            LinkPage("Ride the ski bus","transit","Transit");
+            LinkPage("Postcards","cam","Camera","P");
+            LinkPage("Après-ski","bar","Nightlife");
+            LinkPage("Ski bus","transit","Transit");
             LinkPage(Visiting?"Visit & return":"Share & visit","share","Visits");
             Section("Night shift");
             MenuItem("Groom a piste","crew",()=>Browse(()=>{ Open("Crew"); crewTab=1; }),"to-Crew");
-            Note("Follow a working snowcat after 17:00 to take the controls.");
+            Note("Drive a working snowcat after 17:00.");
             LinkPage("Field guide","guide","Help","?");
         }
         void DirectoryPanel()
@@ -76,17 +76,17 @@ namespace Alpenglow
             LinkPage("Goals & Glemmtal Cup","cup","Goals");
             LinkPage("Winter calendar","calendar","Calendar","Day "+s.day);
             LinkPage("Resort radio","radio","Radio","I");
-            LinkPage("Weather forecast","sun","Weather",status:()=>Game.Temperature+"°C");
+            LinkPage("Forecast","sun","Weather",status:()=>Game.Temperature+"°C");
             LinkPage("Daily report","finance","Report");
             Section("Business");
-            LinkPage("Finance & day passes","money","Finance",status:()=>Money(s.cash));
+            LinkPage("Finance & passes","money","Finance",status:()=>Money(s.cash));
             LinkPage("Guests","people","Guests",status:()=>s.people.Count+" in resort");
             LinkPage("Bookings & staff","calendar","Bookings",status:()=>s.stays.next.Count+" tomorrow");
             LinkPage("Village life","village","Village");
             MenuItem("Favourites & ski school","star",()=>Browse(()=>Journal()),"to-Stories",status:()=>s.favourites.Count+" saved");
             LinkPage("Guest book","guide","Reviews");
             Section("Mountain");
-            LinkPage("Lifts, pistes & buildings","lifts","Facilities");
+            LinkPage("Facilities","lifts","Facilities");
             LinkPage("Grooming & patrol","crew","Crew",status:()=>Game.Teams==0?"No crew":Game.Busy+" / "+Game.Teams+" busy");
             LinkPage("Buses & bridges","transit","Transit");
             LinkPage("Valley map","map","Map");
@@ -113,22 +113,22 @@ namespace Alpenglow
                 }
                 else
                 {
-                    Note("Your career, sandbox and Saalbach each save separately every minute during play.");
+                    Note("Each valley autosaves every minute.");
                     Act("Save now",()=>Save(),"primary large","save-now");
                     Act("Save & return to title",()=>{ if(Save(false)) MainMenu(); },"","menu-title");
                     Section("Saved valleys");
                     Stat("Mountain career",()=>careerSlot.Exists?"Saved":"No save");
                     Stat("Sandbox",()=>regular.Exists?"Saved":"No save");
                     Stat("Saalbach",()=>sample.Exists?"Saved":"No save");
-                    Note("Return to the title to switch valleys or start again.");
                 }
                 LinkPage(Visiting?"Visit & results":"Share & visit","share","Visits");
                 return;
             }
+            DisplaySwitch();
             SoundMenu();
-            Section("On the mountain");
+            Section("Mountain");
             Switch("Map labels","map",showLabels,()=>{showLabels=!showLabels;StoreSettings();needsHud=true;},"labels");
-            Switch("Compact view","fit",compactView,ToggleCompact,"compact","Hide map, goal and camera tools");
+            Switch("Compact view","fit",compactView,ToggleCompact,"compact","Hide map, goals and camera tools");
             Switch("Fast nights","moon",autoNight,()=>{
                 autoNight=!autoNight; StoreSettings(); nightRate=0; needsHud=true;
             },"fast-night","8× from 23:00 to 07:00");

@@ -20,4 +20,5 @@
 *.tmp
 
 /Assets/Resources/Recordings/*.wav*
+/Assets/Resources/Recordings/Narrator*
 /ProjectSettings/PackageManager.policy

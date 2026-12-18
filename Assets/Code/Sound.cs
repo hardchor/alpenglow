@@ -12,7 +12,7 @@ namespace Alpenglow
     // with an independent audio clock so changing simulation speed never changes pitch.
     public sealed partial class OpeningDay
     {
-        AudioSource air,burner,song,feedback;
+        AudioSource air,burner,song,feedback,narrator;
         ResortRecordings recordings;
         AudioClip personal;
         float volume=.68f,music=.72f,nextMix;
@@ -39,6 +39,36 @@ namespace Alpenglow
             recordings=new ResortRecordings(transform);
             air=Source("Wind"); burner=Source("Burner");
             song=Source(); feedback=Source();
+            narrator=Source();
+            narrationAvailable=Resources.Load<AudioClip>("Recordings/Narrator/Inheritance")!=null;
+        }
+
+        [Flags] enum VoiceLine { Inheritance=1, Guest=2, Dusk=4 }
+        float nextLine;
+        float ambience=1;
+        void Narrate(VoiceLine line)
+        {
+            if(!narrationAvailable || !Game.InCareer || Visiting || Title || Race!=null || muted || !narration || volume<=0) return;
+            var career=Game.s.career;
+            if((career.narrationHeard & (int)line)!=0 || Time.unscaledTime<nextLine) return;
+            var clip=Resources.Load<AudioClip>("Recordings/Narrator/"+line);
+            // The public source build omits the studio recordings.
+            if(!clip) return;
+            career.narrationHeard|=(int)line;
+            nextLine=Time.unscaledTime+clip.length+10;
+            narrator.clip=clip;
+            narrator.volume=volume;
+            narrator.Play();
+            dirty=true;
+        }
+        void MixNarration(float level)
+        {
+            if(narrator.isPlaying && (Title || Visiting || Race!=null || level<=0 || !narration))
+                narrator.Stop();
+            if(level>0 && Following?.mode==Activity.Ski && !Paused && Game.InCareer && !Manual)
+                Narrate(VoiceLine.Guest);
+            narrator.volume=level;
+            ambience=MoveTowards(ambience,narrator.isPlaying ? .38f : 1f,narrator.isPlaying ? .16f : .05f);
         }
         partial void ShutdownSound()
         {
@@ -51,7 +81,7 @@ namespace Alpenglow
             nextMix=0;
             if(Title) { needsHud=true; return; }
             if(Page=="Menu") needsHud=true;
-            Notify(muted?"Mountain sounds muted":"Mountain sounds on");
+            Notify(muted?"Muted":"Sound on");
         }
         void Chime(string id,float level=.82f)
         {
@@ -111,7 +141,8 @@ namespace Alpenglow
             focused|=PreviewAudio;
 #endif
             float baseVolume=muted || !focused?0:volume;
-            float master=Paused?0:baseVolume;
+            MixNarration(baseVolume);
+            float master=Paused?0:baseVolume*ambience;
             feedback.volume=baseVolume;
             // Restart the mix on entry or departure, never when the
             // live Saalbach background loops under the same menu.
@@ -203,8 +234,9 @@ namespace Alpenglow
         string MusicDir => Path.Combine(Path.GetDirectoryName(regular.path),"Music");
         partial void SoundMenu()
         {
-            Section("Sound");
-            Switch("Game audio","sound",!muted,ToggleSound,"toggle-sound");
+            Section("Audio");
+            Switch("Sound","sound",!muted,ToggleSound,"toggle-sound");
+            NarrationSwitch();
             void Volume(string title,float start,Action<float> apply)
             {
                 var value=start;
@@ -235,7 +267,7 @@ namespace Alpenglow
                 Act(cue.title,()=>HouseTrack(index),name:"song-"+cue.id);
             }
             Section("Local music");
-            Note("Play your own MP3, WAV or Ogg Vorbis file for this visit. Put it in the Music folder and refresh. Your save keeps no music files or paths.");
+            Note("Add MP3, WAV or Ogg files to Music, then refresh. Playback lasts for this visit.");
             Pair("Open folder",()=>{
                 try {
                     Directory.CreateDirectory(MusicDir);

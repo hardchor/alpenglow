@@ -25,17 +25,17 @@ namespace Alpenglow
             if(album)
             {
                 if(Reviewing)
-                    Act(Following?.tour!=null?"Back to the tour":"Return to view",()=>Open(null),"primary","resume-view");
-                else Act("Find a new picture",()=>Open("Camera"),"positive");
+                    Act(Following?.tour!=null?"Back to tour":"Return to view",()=>Open(null),"primary","resume-view");
+                else Act("New postcard",()=>Open("Camera"),"positive");
                 if(Game.s.album==null || Game.s.album.Count==0)
                 {
-                    Note("Take your first picture with P.");
+                    Note("Press P for a photo.");
                     return;
                 }
                 foreach(var shot in Game.s.album)
                     Line(Caption(shot.id),"Day "+shot.day+"    "+shot.time,()=>ShowPrint(shot),
                         shot==viewing?"chosen":"");
-                Note("One print per assignment. A new picture replaces its previous print. Export a copy to keep both.");
+                Note("One print per assignment. Export before replacing a favourite.");
                 ShowFrame(viewing??Game.s.album[0]);
                 return;
             }
@@ -52,7 +52,7 @@ namespace Alpenglow
             }
             Section("Saalbach");
             Act("Group photo",()=>Finder("apres"),"positive");
-            Note("One extra print on the terraces. It has a separate spot in your album.");
+            Note("Terrace photos have their own album slot.");
         }
         void ShowPrint(Print shot)
         {

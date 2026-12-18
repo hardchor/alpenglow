@@ -113,7 +113,7 @@ namespace Alpenglow
                 if(Title)
                 {
                     if(k.vKey.wasPressedThisFrame) ToggleSound();
-                    if(k.enterKey.wasPressedThisFrame) Play(false,careerSlot.Exists,true);
+                    if(!titleSettings && k.enterKey.wasPressedThisFrame) Play(false,careerSlot.Exists,true);
                     return;
                 }
                 if(k.spaceKey.wasPressedThisFrame) Pause();
@@ -351,7 +351,7 @@ namespace Alpenglow
         bool IsTracking=>watch!=Watch.None || Following!=null;
         void Escape()
         {
-            if(Title) { if(Page!="Title") Open("Title"); return; }
+            if(Title) { titleSettings=false; needsHud=true; return; }
             if(Page=="Photo") { LeaveFinder(); return; }
             if(Race!=null) { EndRace(); return; }
             if(drawing!=null) { Open("Build"); return; }

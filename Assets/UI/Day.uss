@@ -66,17 +66,30 @@ Button:disabled { opacity: .64; }
 .mini { font-size: 12px; }
 .subtle { color: rgb(189,215,226); }
 .eyebrow { font-size: 11px; letter-spacing: 1.65px; -unity-font-definition: url("Fonts/ManropeBold.ttf"); }
-.hero { position: absolute; left: 5%; bottom: 8%; width: 433px; padding: 0 25px 24px; border-radius: 21px; overflow: hidden; }
+.hero { position: absolute; left: 5%; bottom: 8%; width: 410px; padding: 0 20px 20px; border-radius: 21px; overflow: hidden; }
 .summit, .skyline { background-image: url("../Resources/AlpineUI/ridge.png"); background-size: cover; background-position: right center; }
-.summit { margin-left: -25px; margin-right: -25px; padding: 21px 25px 5px; background-size: 100% 100%; }
+.summit { margin-left: -20px; margin-right: -20px; padding: 20px 22px 4px; margin-bottom: 10px; background-size: 100% 100%; }
 .sign { height: 43px; width: 43px; flex-shrink: 0; }
 .hero-name { font-size: 76px; height: 92px; letter-spacing: -1px; margin-left: -1px; }
-.hero-tag { font-size: 15px; margin: 9px 0 12px; color: var(--muted); }
-.hero Button { height: 49px; font-size: 16px; margin-top: 8px; }
-.hero .plain { height: 32px; font-size: 13px; margin-top: 9px; }
-.intro-actions { position: absolute; top: 4%; right: 3.8%; padding: 6px; border-radius: 14px; }
-.intro-actions Button { font-size: 15px; height: 40px; min-width: 108px; padding: 0 15px; }
-.intro-quit { margin-left: 5px; }
+.mode-row { margin-top: 7px; }
+.hero Button.start-choice { height: 51px; padding: 0 14px; }
+.start-choice .glyph { margin-right: 14px; -unity-background-image-tint-color: #9bd6f5; }
+.start-choice .bold { font-size: 17px; }
+.start-choice.primary .glyph, .start-choice.primary .chevron { -unity-background-image-tint-color: var(--ink); }
+.hero Button.has-save { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.hero Button.restart {
+    width: 63px; height: 51px; border-top-left-radius: 0; border-bottom-left-radius: 0;
+    border-left-width: 1px; border-left-color: var(--rim); font-size: 13px;
+}
+.hero Button.restart.primary { border-left-color: rgba(16,38,59,.25); }
+.intro-actions { position: absolute; top: 4%; right: 3.8%; padding: 5px; border-radius: 14px; }
+.intro-actions Button { height: 42px; width: 44px; margin: 0 1px; }
+.intro-actions Button.intro-updates { width: 100px; }
+.intro-actions Button.intro-quit { width: 66px; font-size: 15px; }
+.intro-settings { position: absolute; right: 3.8%; top: 4%; margin-top: 60px; padding: 18px; width: 286px; }
+.intro-settings .eyebrow { margin-bottom: 7px; }
+.mute-slash { position: absolute; width: 29px; height: 5px; rotate: 45deg; background-color: var(--gold); border-width: 1px; border-color: var(--ink); }
+.glyph-hint { position: absolute; padding: 5px 10px; font-size: 13px; border-radius: 6px; color: white; background-color: var(--ink); }
 .ski-time { position: absolute; top: 17px; left: 18px; min-width: 225px; }
 .ski-time .clock { font-size: 25px; height: 29px; }
 Button.piste-step { width: 38px; height: 35px; font-size: 24px; padding: 0; }
@@ -86,12 +99,6 @@ Button.piste-step { width: 38px; height: 35px; font-size: 24px; padding: 0; }
 .ski-flash { padding: 9px 16px; border-radius: 12px; font-size: 20px; color: var(--gold); margin-bottom: 30%; }
 .ski-help { position: absolute; bottom: 91px; left: 50%; translate: -50% 0; padding: 8px 13px; border-radius: 10px; }
 .split-seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background-color: #122335; }
-.hero Button.start-choice { height: 64px; padding: 0 15px; }
-.start-choice .start-icon { width: 40px; height: 40px; margin-right: 13px; }
-.start-choice .bold { font-size: 18px; }
-.start-choice .mini { font-size: 13px; }
-.start-choice.primary .chevron { -unity-background-image-tint-color: var(--ink); }
-.hero Button.plain { padding: 0 4px; }
 Button.menu-link .grow .mini { margin-top: 2px; }
 .intro-caption { position: absolute; right: 3.8%; bottom: 5%; padding: 11px 16px; border-radius: 11px; }
 Button.primary { background-color: var(--gold); color: var(--ink); }

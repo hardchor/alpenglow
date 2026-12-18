@@ -189,44 +189,57 @@ namespace Alpenglow
             var actions=Box(Root,"intro-actions row dark capture");
 #if UNITY_STANDALONE_OSX && !UNITY_EDITOR
             if(MacUpdates.Available)
-                Button(actions,"Updates…",MacUpdates.Check,"plain","title-updates").tooltip="Check for updates · "+Application.version;
+                Button(actions,"Updates…",MacUpdates.Check,"plain intro-updates","title-updates").tooltip="Check for updates · "+Application.version;
 #endif
-            var sound=Button(actions,muted?"Sound off":"Sound on",ToggleSound,
-                muted?"plain intro-sound":"positive intro-sound","title-sound");
-            sound.tooltip=muted?"Turn sound on (V)":"Mute sound (V)";
-            var quit=Button(actions,"Quit game",()=>Application.Quit(),"plain intro-quit","title-quit");
-            quit.tooltip="Quit Alpenglow";
+            var sound=Glyph(actions,"sound",muted?"Unmute (V)":"Mute (V)",ToggleSound,"title-sound");
+            if(muted) Box(sound,"mute-slash");
+            var gear=Glyph(actions,"settings","Settings",()=>{
+                titleSettings=!titleSettings;
+                needsHud=true;
+            },"title-settings");
+            gear.EnableInClassList("running",titleSettings);
+            Box(actions,"divider");
+            Button(actions,"Quit",()=>Application.Quit(),"plain intro-quit","title-quit");
+            if(titleSettings)
+            {
+                body=Box(Root,"intro-settings dark capture");
+                Label(body,"SETTINGS","eyebrow gold");
+                DisplaySwitch();
+                NarrationSwitch();
+                body=null;
+            }
             var card=Box(Root,"hero dark capture");
             var peak=Box(card,"summit");
             var logo=Box(peak,"row");
             Logo(logo); Gap(logo);
             Label(logo,"GLEMMTAL   /   AUSTRIA","eyebrow gold");
             Label(peak,"ALPENGLOW","hero-name condensed");
-            Label(card,"Your mountain. First chair to last light.","hero-tag");
-            void Feature(string id,string icon,string label,string detail,string tint,Action open)
+            void Mode(string id,string icon,string label,Action play,bool saved=false,string resetId=null,Action restart=null)
             {
-                var b=Button(card,"",open,"row start-choice "+tint,id);
-                Art(b,icon,"start-icon");
-                var copy=Box(b,"grow");
-                Label(copy,label,"bold");
-                Label(copy,detail,"mini");
-                Art(b,"i-next","chevron");
+                var row=Box(card,"row mode-row");
+                var b=Button(row,"",play,"row start-choice grow "+(id=="career"?"primary":"invert"),id);
+                Art(b,"i-"+icon,"glyph");
+                Label(b,label,"bold grow");
+                if(saved)
+                {
+                    b.AddToClassList("has-save");
+                    Label(b,"Resume","mini");
+                    Button(row,"New",restart,"restart "+(id=="career"?"primary":"invert"),resetId);
+                }
+                else
+                {
+                    if(id=="quick-ski") Label(b,"1–2 players","mini subtle");
+                    Art(b,"i-next","chevron");
+                }
             }
-            Feature("career","cup",careerSlot.Exists?"Continue career":"Mountain career",
-                careerSlot.Exists?"Return to your mountain":"Inherit a chairlift and grow a resort","primary",()=>Play(false,careerSlot.Exists,true));
-            Feature("quick-ski","mountain","Free ski","Solo or split-screen   /   Eight pistes","positive",OpenQuick);
-            var choices=Box(card,"row");
-            Button(choices,regular.Exists?"Continue sandbox":"New sandbox",()=>Play(false,regular.Exists),"grow invert",regular.Exists?"resume":"new");
-            Gap(choices);
-            Button(choices,sample.Exists?"Continue Saalbach":"Visit Saalbach",()=>Play(true,sample.Exists),"grow invert","visit");
-            Button(card,"The Sunrise Traverse",SunriseTrip,"invert","sunrise");
-            if(regular.Exists || sample.Exists || careerSlot.Exists)
-            {
-                var row=Box(card,"row center");
-                if(careerSlot.Exists) Button(row,"New career",()=>Ask("Begin a new career?","The current career moves to the backup slot on the next save.",()=>Play(false,false,true)),"plain grow","new-career");
-                if(regular.Exists) Button(row,"New sandbox",()=>Ask("Start a new season?","Your current season moves to the backup slot on the next save.",()=>Play()),"plain grow","new");
-                if(sample.Exists) Button(row,"Reset Saalbach",()=>Ask("Restart the visit?","The original sample will open with five lifts. Your own season stays untouched.",()=>Play(true)),"plain grow","new-sample");
-            }
+            Mode("career","cup","Mountain career",()=>Play(false,careerSlot.Exists,true),careerSlot.Exists,
+                "new-career",()=>Ask("Start a new career?","Your current career moves to the backup slot on the next save.",()=>Play(false,false,true)));
+            Mode("quick-ski","skis","Free ski",OpenQuick);
+            Mode(regular.Exists?"resume":"new","lifts","Sandbox",()=>Play(false,regular.Exists),regular.Exists,
+                "new",()=>Ask("Start a new sandbox?","Your current season moves to the backup slot on the next save.",()=>Play()));
+            Mode("visit","village","Saalbach",()=>Play(true,sample.Exists),sample.Exists,
+                "new-sample",()=>Ask("Restart Saalbach?","Reopen the original five-lift resort. Your sandbox stays untouched.",()=>Play(true)));
+            Mode("sunrise","sun","Sunrise Traverse",SunriseTrip);
             var info=Box(Root,"intro-caption row dark capture");
             Label(info,"SAALBACH    /    LIVE","eyebrow mint"); Gap(info); Gap(info);
             Live(info,()=>Game.Clock+"     "+Game.Temperature+"°C","bold");
