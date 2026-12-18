@@ -109,6 +109,10 @@ namespace Alpenglow
         }
         void ResetView()
         {
+            titleSettings=false;
+            narrator.Stop();
+            nextLine=0;
+            ambience=1;
             quickSki=false;
             peaks=null;
             ReleaseCap();
@@ -157,7 +161,11 @@ namespace Alpenglow
             {
                 Page=null;
                 SeeTown(Game.s.lifts.Count>0?map.District(Game.s.lifts[0].bottom.x):2);
-                if(career && game.InCareer) ShowCareer();
+                if(career && game.InCareer)
+                {
+                    ShowCareer();
+                    if(!restore) Narrate(VoiceLine.Inheritance);
+                }
                 else if(restore) Notify(source.Recovered?"Backup restored. Press Space to resume.":"Season restored. Press Space to resume.");
                 else Notify("Saalbach    Select a skier or press F to follow");
             }
@@ -317,6 +325,8 @@ namespace Alpenglow
                 int day=Game.s.day;
                 bool dark=Game.AfterHours;
                 Game.Step(control,machine);
+                if(!dark && Game.AfterHours && fastDay==0 && Game.InCareer && Game.s.lifts.Count>0)
+                    Narrate(VoiceLine.Dusk);
                 if(watch==Watch.Crew && dark!=Game.AfterHours)
                 {
                     Manual=false; machine=default;

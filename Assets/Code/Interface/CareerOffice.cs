@@ -41,9 +41,9 @@ namespace Alpenglow
                 var intro=Box(body,"block");
                 Label(intro,s.day==1?"SAALBACH    /    OPENING DAY":"WINTER "+g.WinterNumber,"eyebrow gold");
                 Label(intro,s.day==1?"The old double chair":"A new winter","big bold");
-                Label(intro,s.day==1?"You inherited Kohlmais, Sun Meadow and €11,500. The chair runs at 76% speed. A service, a café or a ski school?":"Your lifts and land carry over. Choose a specialty for this winter.","note");
-                Section("Pick your guests");
-                Note("Attract more of one group this winter. Meet their daily goal for four league points.");
+                Label(intro,s.day==1?"Kohlmais runs at 76% speed. With €11,500, will you fix the chair or open a café or ski school?":"Your lifts and land carry over. Choose a specialty for this winter.","note");
+                Section("Winter focus");
+                Note("Attract more of one group. Hit its daily target for 4 league points.");
                 string[] hints={"","lessons","red or black descents","lodge sales","drinks or late passes"};
                 string[] icons={"","people","flag","village","moon"};
                 for(int i=1;i<=4;i++)
@@ -67,12 +67,12 @@ namespace Alpenglow
                 Meter(()=>c.styleCount/(float)goal);
                 if(!g.AfterHours)
                 {
-                    string caption=!s.opening?"Open the gates":Paused?"Resume the day":"Return to the mountain";
+                    string caption=!s.opening?"Open the gates":Paused?"Resume":"Back to resort";
                     Act(caption,()=>{ Open(null); if(Paused) Speed(1); },"primary large","open-gates");
                 }
-                else Act("Review the night shift",()=>Open("Report"),"primary");
+                else Act("Night report",()=>Open("Report"),"primary");
                 if(!s.opening)
-                    Note("Build while paused or open now. Click the career ticket to come back.");
+                    Note("Build while paused. The career ticket brings you back.");
                 else if(s.people.Count>0)
                     Act("Follow a guest",()=>Follow(),"positive","career-guest");
                 if(s.day==1 && !s.opening && s.runs.Find(r=>r.plan==0) is Piste meadow && g.Descent(meadow).end>0)
@@ -92,7 +92,7 @@ namespace Alpenglow
                 CalendarLink();
                 if(g.CanBid) Note("A broadcast bid is open in the calendar until the end of day two this week.");
                 if(g.EventIndex==0 && !g.EntriesClosed && !g.Qualified() && g.net.trips.Count>0)
-                    Act("Find a café site for the market",()=>Browse(()=>AllSites("cafe")),"","career-cafe");
+                    Act("Market café site",()=>Browse(()=>AllSites("cafe")),"","career-cafe");
                 foreach(var lift in s.lifts)
                     if(lift.wear>=35)
                         Line(lift.name+" service",Money(g.ServicePrice(lift)),()=>Browse(()=>Inspect(lift.id)),"positive","maintain-"+lift.id);

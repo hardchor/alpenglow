@@ -16,6 +16,7 @@ namespace Alpenglow
     [Serializable] public sealed class Career
     {
         public bool active;
+        public int narrationHeard;
         public int style,rights,leased,rank,openDays,points,rivalPoints,styleCount;
         public int eventDay,eventToday,previousPoints,previousRival,previousStyle;
         public int initialGuests,styleDays,bid,broadcasts,summitDay;

@@ -63,23 +63,57 @@ namespace Alpenglow
                     quit.worldBound.xMax<=g.Root.worldBound.xMax && !quit.worldBound.Overlaps(toggle.worldBound),
                     "Sound and Quit are visible and separate");
                 Picture("menu-music"); yield return null;
+                Click("title-settings"); yield return wait;
+                Check(g.Root.Query<Button>(className:"start-choice").ToList().Count==5 &&
+                    !g.Root.Q("fullscreen").worldBound.Overlaps(g.Root.Q("career").worldBound),"Five modes clear of settings");
+                Picture("menu-options"); yield return null;
+                Click("fullscreen"); yield return wait;
+                Check(g.Root.Q("fullscreen").Q(className:"enabled")==null,"Windowed preference");
+                Click("fullscreen"); yield return wait;
+                Click("narration"); yield return wait;
+                Click("title-settings"); yield return wait;
                 Click("title-sound");
                 yield return wait;
                 float position=theme.time;
                 Check(position>0 && !Sources().Any(a=>a.isPlaying) &&
-                    g.Root.Q<Button>("title-sound").text=="Sound off","Mute the menu");
+                    g.Root.Q<Button>("title-sound").Q(className:"mute-slash")!=null,"Mute the menu");
                 Picture("menu-muted"); yield return null;
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.V));
                 yield return wait;
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState());
                 yield return wait;
                 Check(theme.isPlaying && theme.time>position && theme.time<position+1.5f &&
-                    g.Root.Q<Button>("title-sound").text=="Sound on","V resumes the title music");
+                    g.Root.Q<Button>("title-sound").Q(className:"mute-slash")==null,"V resumes the title music");
                 g.Game.s.tick=7*Season.Hour;
                 var demo=g.Game;
                 yield return wait;
                 Check(demo!=g.Game && theme.isPlaying && theme.time>position,"Title music survives demo restart");
                 File.AppendAllText(state,$"First Chair on title, sample peak {level:0.0000}, wind, mute, resume and demo rollover\n");
+                g.Play(career:true); yield return wait;
+                Check(!Playing("Inheritance"),"Narration off at launch");
+                g.Open("Menu"); yield return wait;
+                Picture("sound-settings"); yield return null;
+                Click("narration"); yield return wait;
+                g.Play(career:true); yield return wait;
+                Check(Playing("Inheritance") && g.Paused,"Opening line before unpausing career");
+                g.Open("Menu"); yield return wait;
+                Click("toggle-sound"); yield return wait;
+                Check(!Playing("Inheritance"),"Mute stops narration");
+                Click("toggle-sound"); yield return wait;
+                Check(!Playing("Inheritance"),"Unmute does not repeat line");
+                Check(g.Save(false),"Save narrated career");
+                g.Play(restore:true,career:true); yield return wait;
+                Check(!Playing("Inheritance") && g.Game.s.career.narrationHeard==1,"Reload remembers narration");
+                g.Game.ChooseStyle(1);
+                for(int i=0;i<Season.Hour*2 && !g.Game.s.people.Any(p=>p.mode==Activity.Ski);i++) g.Game.Step();
+                var skier=g.Game.s.people.First(p=>p.mode==Activity.Ski);
+                g.Follow(skier.id); g.Speed(1); yield return wait;
+                Check(Playing("Guest") && g.Game.s.career.narrationHeard==3,"First followed skier");
+                g.Play(restore:true,career:true); yield return wait;
+                g.Game.ChooseStyle(1);
+                g.Game.s.tick=Season.LastLift-1;
+                g.Speed(1); yield return wait;
+                Check(Playing("Dusk"),"Last lift");
                 g.Play(true);
                 g.Speed(0);
                 g.Open("Music");
@@ -175,7 +209,7 @@ namespace Alpenglow
                 g.Game.s.tick=Season.LastDance;
                 yield return wait;
                 Check(!song.isPlaying,"Curfew");
-                Check(Sources().Length<=28,"Bounded source count");
+                Check(Sources().Length<=29,"Bounded source count");
                 File.AppendAllText(state,$"{total} recordings, music peak {peak:0.000}, surfaces, set changes, V, tempo, pause, gondola, bus stop, local override, 23:00\n");
             }
             finally
