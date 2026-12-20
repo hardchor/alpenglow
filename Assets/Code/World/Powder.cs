@@ -48,7 +48,7 @@ namespace Alpenglow
             across=camera.transform.right;
             vertical=camera.transform.up;
             eye=camera.transform.position;
-            simTime=race!=null?Max(race.Elapsed,race.partner?.Elapsed??0):g.Seconds;
+            simTime=race!=null?Max(race.Elapsed+race.runOut,race.partner?.Elapsed??0):g.Seconds;
             powderTint=Color.Lerp(new Color(.98f,1,1),new Color(.44f,.56f,.9f),race?.night==true?1:g.Dusk);
             int count=Clamp(g.Weather.cm*68,0,1840);
             if(count==0) return;
@@ -174,6 +174,27 @@ namespace Alpenglow
         void Spray(Visitor p,Vector3 at,float landing)
         {
             if(EyeGap(at)>95*95 || pack?.At(p.pos)?.bare>.45f) return;
+            if(p.plume>.01f)
+            {
+                // A transverse edge throws snow downhill. The suspended fan
+                // outlives the last metre of travel and settles after the stop.
+                for(int i=0;i<80;i++)
+                {
+                    int seed=p.id*97+i;
+                    float age=Frac(simTime*1.88f+Noise(seed));
+                    float spread=(Noise(seed+47)-.5f)*(1.55f+age*3.4f);
+                    float reach=.12f+age*(.8f+2.35f*Noise(seed+31))*p.plume;
+                    var pt=p.pos+Right(p.heading)*spread+p.heading*(reach-spread*.34f);
+                    float height=.06f+age*(1-age)*(2+5*Noise(seed+17))*p.plume;
+                    var centre=new Vector3(pt.x,pack.Top(pt)+height,pt.y);
+                    float strength=(1-age)*p.plume;
+                    Particle(centre,.12f+age*.59f,strength,powderTint,i+1,age);
+                    // Short-lived crystals separate from the denser shaded snow.
+                    var fleck=centre+Vector3.up*(Noise(seed+81)*age*.54f);
+                    Puff(fleck,.014f+.032f*Noise(seed+24),strength);
+                }
+            }
+            if(p.skid>.6f) return;
             float force=Clamp01(Max(landing*.86f,Abs(p.bank)*1.24f+p.braking+.24f*p.Wedge)*p.speed/9);
             if(pack.PracticePowder) force=Clamp01(force*1.35f+.34f*Clamp01(p.speed/11));
             if(force<.048f) return;

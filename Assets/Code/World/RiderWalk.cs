@@ -111,7 +111,8 @@ namespace Alpenglow
                 carve=Sign(bank)*SmoothStep(0,1,Abs(bank))*SmoothStep(0,1,p.speed/10)*(1-p.braking);
                 if(p.technique==null) carve*=p.skill==1?.34f:.65f;
             }
-            if(tuckWeight==0 && carve==0 && rise<=0 && compression<.001f && !jump.flying && jump.landing<=0) return;
+            float skid=jump.flying?0:p.skid*SmoothStep(0,1,p.speed/4);
+            if(skid==0 && tuckWeight==0 && carve==0 && rise<=0 && compression<.001f && !jump.flying && jump.landing<=0) return;
             var pose=new JumpReaction(p,jump);
             float load=SmoothStep(0,1,p.speed/5)*(1-.4f*p.tuck)*(1-p.push);
             float travel=Min(.205f,rise*.39f)*load;
@@ -124,7 +125,7 @@ namespace Alpenglow
             }
             // Smooth the load across snow cells and touchdown. Pausing must
             // freeze the legs, even while the camera moves.
-            float target=Max(pose.compression,travel+Abs(carve)*.072f);
+            float target=Max(pose.compression,travel+Abs(carve)*.072f+.088f*skid);
             compression=elapsed<0?target:Lerp(compression,target,1-Exp(-elapsed*24));
             if(compression>0 || tuckWeight>0)
             {
@@ -151,6 +152,11 @@ namespace Alpenglow
                     neck.rotation=Quaternion.Inverse(lean)*neck.rotation;
                     TuckArm(left);
                     TuckArm(right);
+                }
+                if(skid>0)
+                {
+                    hips.position-=root.forward*(size*.108f*skid);
+                    spine.rotation=Quaternion.AngleAxis(-9*skid,root.right)*spine.rotation;
                 }
                 if(carve!=0)
                 {
@@ -315,7 +321,57 @@ namespace Alpenglow
             Pair(left); Pair(right);
         }
 
-        public void Pose(Season g,Visitor p,float blend,Dictionary<string,Transform> floor,float time,float elapsed)
+        void Dance(DanceStep step)
+        {
+            // Sink into the beat with the knees. Keep each boot at the
+            // imported step target, including the raised heel of a shuffle.
+            var a=left.foot.position;
+            var b=right.foot.position;
+            var bootA=left.foot.rotation;
+            var bootB=right.foot.rotation;
+            float bounce=step.energy*step.pulse;
+            hips.position-=root.up*(size*(.009f+.066f*bounce));
+            Reach(left.thigh,left.shin,left.foot.localPosition.y,a,root.forward-root.right*.15f,true);
+            Reach(right.thigh,right.shin,right.foot.localPosition.y,b,root.forward+root.right*.15f,true);
+            left.foot.rotation=bootA;
+            right.foot.rotation=bootB;
+            float sway=step.energy*step.sway;
+            chest.rotation=Quaternion.AngleAxis(9*sway,root.up)*Quaternion.AngleAxis(6*sway,root.forward)*chest.rotation;
+            neck.rotation=Quaternion.AngleAxis(9*bounce,root.right)*neck.rotation;
+            if(step.move==0 || step.accent<=0) return;
+            Arm(left);
+            Arm(right);
+
+            void Arm(Side arm)
+            {
+                float side=arm.sign;
+                float mix=step.accent;
+                Vector3 palm;
+                switch(step.move)
+                {
+                    case 1: // Clap in front of the chest.
+                        palm=new Vector3(side*(.068f+.26f*(1-step.pulse)),-.11f+.045f*sway,.42f);
+                        break;
+                    case 2: // One fist above the shoulder.
+                        if(side!=step.lead) return;
+                        palm=new Vector3(side*.31f+.09f*sway,.21f+.31f*step.pulse,.22f);
+                        break;
+                    case 3: // Both hands up, rock side to side.
+                        palm=new Vector3(side*.42f+.18f*sway,.4f+.095f*side*sway,.14f);
+                        break;
+                    default: // Alternate elbows on the backbeat.
+                        palm=new Vector3(side*(.35f+.1f*step.pulse),-.09f+.23f*side*sway,.3f-.14f*side*sway);
+                        break;
+                }
+                var goal=neck.position+root.rotation*(palm*size);
+                var target=Vector3.Lerp(arm.grip.position,goal,mix);
+                var bend=side*root.right*.85f-root.up*.58f-root.forward*.55f;
+                var hint=Vector3.Lerp((arm.elbow.position-arm.arm.position).normalized,bend,mix);
+                Reach(arm.arm,arm.elbow,arm.hand.localPosition.y+arm.grip.localPosition.y,target,hint,true);
+            }
+        }
+
+        public void Pose(Season g,Visitor p,float blend,Dictionary<string,Transform> floor,float time,float elapsed,float beat)
         {
             float mix=p.Dancing?SmoothStep(0,1,p.time/.42f):
                 p.rack==RackStep.ToRack?1-SmoothStep(0,1,p.rackTime/.34f):0;
@@ -324,6 +380,7 @@ namespace Alpenglow
                 // Both skeletons share the same local axes. Never copy limb lengths.
                 foreach(var joint in joints) joint.localRotation=floor[joint.name].localRotation;
                 hips.localPosition=floor["Hips"].localPosition*(spine.localPosition.y/floor["Spine"].localPosition.y);
+                Dance(new DanceStep(p,beat));
                 float bottom=Min(root.InverseTransformPoint(left.sole.position).y,root.InverseTransformPoint(right.sole.position).y);
                 hips.position-=root.up*bottom;
             }

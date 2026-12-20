@@ -14,18 +14,19 @@ namespace Alpenglow
 #if UNITY_EDITOR
         public Action<string,int> Report;
 #endif
+        public WorkOrder InsideCab {get;set;}
         public readonly struct Motion
         {
-            public readonly float wheels,open,clock,rock,lift,extension;
+            public readonly float wheels,open,clock,rock,lift,extension,grade;
             public readonly int platform;
             public readonly WorkOrder job;
             public readonly RaceFrame frame;
             public readonly AlpenglowStage drums;
             public readonly Vector4 pose,edges;
             public Motion(float wheels=0,float open=0,float clock=0,float rock=0,float lift=0,
-                float extension=0,int platform=0,WorkOrder job=null,Vector4 pose=default,RaceFrame frame=null,Vector4 edges=default,AlpenglowStage drums=null)
+                float extension=0,int platform=0,WorkOrder job=null,Vector4 pose=default,RaceFrame frame=null,Vector4 edges=default,AlpenglowStage drums=null,float grade=0)
             {
-                this.wheels=wheels; this.open=open; this.clock=clock; this.rock=rock;
+                this.grade=grade; this.wheels=wheels; this.open=open; this.clock=clock; this.rock=rock;
                 this.lift=lift; this.extension=extension; this.platform=platform; this.job=job; this.pose=pose; this.frame=frame; this.edges=edges; this.drums=drums;
             }
         }
@@ -34,6 +35,7 @@ namespace Alpenglow
             public Mesh mesh;
             public int sub;
             public Material material;
+            public bool glazing;
             public readonly List<Matrix4x4> transforms=new();
             public List<Vector4> gestures,coats,edges;
             List<float> covers;
@@ -57,7 +59,7 @@ namespace Alpenglow
             public void Submit(Camera view,MaterialPropertyBlock instances,Camera second)
             {
                 if(transforms.Count==0) return;
-                var render=new RenderParams(material) {camera=view,shadowCastingMode=ShadowCastingMode.On,
+                var render=new RenderParams(material) {camera=view,shadowCastingMode=glazing?ShadowCastingMode.Off:ShadowCastingMode.On,
                     receiveShadows=true,lightProbeUsage=LightProbeUsage.Off,reflectionProbeUsage=ReflectionProbeUsage.Off,
                     motionVectorMode=MotionVectorGenerationMode.Camera};
                 for(int i=0;i<transforms.Count;i+=500)
@@ -106,7 +108,7 @@ namespace Alpenglow
         enum Part
         {
             Fixed, Wheel, Sheave, Bull, Cabin, DoorA, DoorB, Rotor, Beacon, Tiller, Restraint, Yoke, Ski, Trailer,
-            Suspension, Hour, Minute, Pen, Tower, Canopy, Track, Paving, Tables, Rig, GatePole
+            Suspension, Hour, Minute, Pen, Tower, Canopy, Track, Paving, Tables, Rig, GatePole, Blade
         }
         sealed class Piece
         {
@@ -117,7 +119,7 @@ namespace Alpenglow
             public float front;
             public bool plaza,transparent;
             public byte[] groups;
-            public Batch batch;
+            public Batch batch,glass;
             static Matrix4x4 Around(Vector3 origin,Vector3 axis,float angle)
             {
                 var rot=Quaternion.AngleAxis(angle%360,axis);
@@ -135,7 +137,7 @@ namespace Alpenglow
                     case Part.Wheel:
                         return Around(pivot,Vector3.right,m.wheels)*local;
                     case Part.Sheave:
-                        return Matrix4x4.Translate(Vector3.up*m.extension)*Around(pivot,Vector3.right,
+                        return Matrix4x4.Translate(Vector3.up*(m.extension+pivot.z*m.grade))*Around(pivot,Vector3.right,
                             m.wheels*(pivot.x<0?1:-1))*local;
                     case Part.Bull: return Around(pivot,Vector3.up,m.wheels)*local;
                     case Part.Restraint:
@@ -159,6 +161,7 @@ namespace Alpenglow
                         return Around(pivot,Vector3.forward,pivot.z<7?-motion:motion)*local;
                     case Part.Rotor: return Around(pivot,new Vector3(0,.37f,.93f),m.wheels)*local;
                     case Part.Beacon: return Around(pivot,Vector3.up,m.clock*230)*local;
+                    case Part.Blade: return Matrix4x4.Translate(Vector3.up*(m.lift*.5f))*local;
                     case Part.Tiller: return Matrix4x4.Translate(Vector3.up*m.lift)*local;
                     case Part.Yoke: case Part.Trailer: case Part.Ski: return Around(pivot,Vector3.up,m.rock)*local;
                     default: return local;
@@ -227,7 +230,10 @@ namespace Alpenglow
             if(id=="BusPassenger") return 4;
             if(id=="GondolaPassenger") return 5;
             if(id.StartsWith("Car_",StringComparison.Ordinal) || id.StartsWith("SkiCar_",StringComparison.Ordinal)) return 6;
-            if(id.Contains("Spruce") || id.StartsWith("Village",StringComparison.Ordinal) ||
+            // Only trees bend. Mode 1 also collects snow, but has rigid walls and roofs.
+            if(id.StartsWith("ForestSpruce",StringComparison.Ordinal) ||
+                id is "GardenSpruce" or "ChristmasSpruce" or "PlantedSpruce") return 9;
+            if(id.StartsWith("Village",StringComparison.Ordinal) ||
                 id.Contains("_V") || id is "Church" or "TicketHall" or "Burgis" or "Pauls" or "Joshs") return 1;
             return 0;
         }
@@ -268,6 +274,7 @@ namespace Alpenglow
             if(name.StartsWith("Pole_") && RaceFrame.Fits(id)) return Part.GatePole;
             if(id=="Church" && name.StartsWith("Hour_")) return Part.Hour;
             if(id=="Church" && name.StartsWith("Minute_")) return Part.Minute;
+            if(id=="AG660" && name.StartsWith("Blade")) return Part.Blade;
             if(id=="AG660" && name.StartsWith("Track_")) return Part.Track;
             if(id=="BandStage" && name is "Cymbal_L" or "Cymbal_R" or "MirrorBall") return Part.Rig;
             if(id=="StageLights" && name.StartsWith("Spot_")) return Part.Rig;
@@ -345,6 +352,18 @@ namespace Alpenglow
                         batches.Add(batch);
                         var piece=new Piece{batch=batch,local=local,pivot=local.MultiplyPoint3x4(Vector3.zero),part=part,
                             transparent=batch.material.renderQueue>2500};
+                        if(id=="GondolaCarrier" && i<3 && part is Part.DoorA or Part.DoorB or Part.Cabin)
+                        {
+                            var glass=new Material(batch.material){name="Cabin glazing",renderQueue=3000};
+                            glass.SetFloat("_KitMode",8);
+                            glass.SetFloat("_WriteDepth",0);
+                            glass.SetFloat("_Src",(float)BlendMode.SrcAlpha);
+                            glass.SetFloat("_Dst",(float)BlendMode.OneMinusSrcAlpha);
+                            glass.SetMatrix("_KitToVehicle",local);
+                            variants.Add(glass);
+                            piece.glass=new Batch{mesh=mesh,sub=j,material=glass,glazing=true};
+                            batches.Add(piece.glass);
+                        }
                         if(part==Part.Rig) piece.pivotName=renderer.name.Substring(id.Length+1);
                         if(part==Part.Tables)
                         {
@@ -485,17 +504,22 @@ namespace Alpenglow
         {
             foreach(var piece in parts)
             {
+                if(InsideCab!=null && motion.job==InsideCab && piece.part!=Part.Blade) continue;
                 if(piece.transparent && cover<0) continue;
                 if(cut && piece.part==Part.Canopy) continue;
                 var batch=piece.batch;
                 bool building=piece.part==Part.Paving || piece.part==Part.Tables;
                 if(motion.frame!=null && piece.part!=Part.GatePole) batch=OnCourse(piece,motion.frame);
-                else if(!preview && (building || piece.part==Part.Pen || piece.part==Part.Tower && Abs(motion.extension)>.006f))
-                    batch=Fit(piece,pose,motion.extension);
+                else if(!preview && (building || piece.part==Part.Pen || piece.part==Part.Tower))
+                    batch=Fit(piece,pose,motion.extension,motion.grade);
                 else if(piece.part==Part.Track && lod<2 && motion.job!=null)
                     batch=Track(piece,motion.job,lod);
                 var matrix=piece.part==Part.Fixed?piece.local:piece.Animate(motion);
-                batch.Add(pose*matrix,piece.transparent?0:cover);
+                var transform=pose*matrix;
+                batch.Add(transform,piece.transparent?0:cover);
+                if(piece.glass!=null && ((eye-(Vector3)pose.GetColumn(3)).sqrMagnitude<66*66 ||
+                    Partner!=null && (partnerEye-(Vector3)pose.GetColumn(3)).sqrMagnitude<66*66))
+                    piece.glass.Add(transform,cover);
                 if(batch.coats!=null)
                 {
                     if(!colours.TryGetValue(color,out var coat))

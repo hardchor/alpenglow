@@ -101,7 +101,7 @@ namespace Alpenglow
                 Tabs("free-kit2",secondBoard?1:0,i=>secondBoard=i==1,"Skis","Snowboard");
             }
             Tabs("assist",direct?1:0,i=>direct=i==1,"Guided turns","Direct steering");
-            if(direct) Note("Glades extend 24 m. Ride 10 m and return for points. Hit a tree, lose 2 s.");
+            if(direct) Note("Release to hold your line. Turn back to rejoin the piste. Glades extend 24 m. Ride 10 m and return for points. A collision costs 2 s.");
             if(quickSki)
             {
                 Section("Conditions");
@@ -262,14 +262,39 @@ namespace Alpenglow
                 reads.Add(()=>cue.style.opacity=cue.text==""?0:1);
                 if(replay<0)
                 {
-                    var helper=Live(half,()=>peaks!=null && run.count>0?
-                        peaks.Heat==1?(two?"Hold right Shift to spin":"Hold Shift to spin"):peaks.Heat==2?"Tuck for speed":"Alternate left and right":two?"Arrows    /    Right Shift to spin":split?"WASD    /    Left Shift to spin":"A D   Turn      W   Tuck      S   Brake      Shift   Spin","ski-help dark bold");
-                    reads.Add(()=>helper.style.opacity=Paused || run.Elapsed<4?1:0);
+                    var helper=Box(half,"ski-help dark");
+                    void Key(string key,string action,string other=null)
+                    {
+                        var group=Box(helper,"row ski-command");
+                        Label(group,key,"ski-keycap bold");
+                        if(other!=null) Label(group,other,"ski-keycap bold");
+                        Label(group,action,"ski-verb");
+                    }
+                    if(peaks!=null)
+                    {
+                        var tip=Label(half,peaks.Heat switch {
+                            1=>two?"Hold right Shift at takeoff":"Hold Shift at takeoff",
+                            2=>"Tuck for speed",_=>"Alternate left and right"},"ski-goal dark bold");
+                        reads.Add(()=>tip.style.display=run.count>0?DisplayStyle.Flex:DisplayStyle.None);
+                    }
+                    if(split)
+                    {
+                        Key(two?"Arrows":"WASD","Ride");
+                        Key(two?"R Shift":"L Shift","Spin");
+                    }
+                    else
+                    {
+                        Key("A","Turn","D");
+                        Key("W","Tuck");
+                        Key("S","Brake");
+                        Key("Shift","Spin");
+                    }
+                    reads.Add(()=>helper.style.opacity=Paused?1:freeView==1?0:1-SmoothStep(0,1,(run.Elapsed-3.5f)/.65f));
                 }
             }
             Instruments(first,false);
             if(split) Instruments(second,true);
-            var tools=Box(Box(Root,"ski-tools center"),"tray row dark capture");
+            var tools=Box(Box(Root,freeView==1?"ski-tools helmet-tools":"ski-tools center"),"tray row dark capture");
             Button(tools,freeView==0?"Chase   C":freeView==1?"Helmet   C":"Wide   C",CycleCamera,"invert","free-camera");
             Gap(tools);
             var pause=Button(tools,"Pause",Pause,"invert","free-pause");

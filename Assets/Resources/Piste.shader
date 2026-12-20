@@ -8,6 +8,8 @@ Shader "Alpenglow/Piste"
             Tags { "LightMode"="UniversalForward" }
             // A slope bias pushes the piste over painted lines and ski edges.
             Offset 0,-1
+            // Draw after the mountain. Keep depth writes for skis and tracks.
+            Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
             Cull Off
             HLSLPROGRAM
             #pragma vertex vert
@@ -33,7 +35,7 @@ Shader "Alpenglow/Piste"
                 // camera can no longer resolve a pair of neighbouring grooves.
                 float ridges=(1-smoothstep(.023,.055,width))*i.state.x*(1-_DeepSnow);
                 float ripple=cos(i.lane.x*62.83185)*ridges;
-                half3 powder=lerp(half3(.70,.825,.963),half3(.982,1,1),i.state.x);
+                half3 powder=lerp(half3(.70,.825,.963),half3(.837,.932,1),i.state.x);
                 half3 c=lerp(powder,half3(.31,.59,.79),i.state.y*.89);
                 float pixel=max(length(ddx(i.world.xz)),length(ddy(i.world.xz)));
                 float grain=lerp(alpineNoise(i.world.xz*4.2),.5,smoothstep(.07,.32,pixel));
@@ -60,7 +62,14 @@ Shader "Alpenglow/Piste"
                 half shine=.082*pow(gloss,16)+i.state.y*.52*pow(gloss,74);
                 half3 direct=snowSun(i.world,n);
                 c=c*(snowAmbient(n)+direct+localLight(i.world))+direct*shine*(1-edge);
-                return half4(aerial(c,i.world),1);
+                // Bring the actual wind-sculpted snow, shadows and rock back
+                // through the grooming. Break up both margins in world space.
+                float drift=alpineNoise(i.world.xz*.19);
+                float shoulder=3.9+1.9*(drift-.5)+.72*(pack-.5)+.23*(grain-.5);
+                // Clear the last triangle even on a diagonal (0.75 m grid
+                // with a 0.45 m apron beyond the survey line).
+                float cover=smoothstep(.62,shoulder,i.lane.y);
+                return half4(aerial(c,i.world),cover*(1-.55*_DeepSnow));
             }
             ENDHLSL
         }

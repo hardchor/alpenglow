@@ -5,8 +5,39 @@ namespace Alpenglow
 {
     public static partial class SeasonChecks
     {
+        static void CheckSnowMargins()
+        {
+            var snow=new Snowpack(v);
+            Piste Strip(int id,Vector2 axis)=>new Piste {
+                id=id,width=18,path=Route.Draw(v,new[]{-axis*45,axis*45},"easy",18)
+            };
+            var main=Strip(1,Vector2.up);
+            var branch=Strip(2,Vector2.right);
+            var runs=new System.Collections.Generic.List<Piste>{main};
+            snow.LayOut(runs);
+            var edge=snow.At(new Vector2(9,0));
+            var shoulder=snow.At(new Vector2(6,0));
+            Check(edge.inset<.001f && Abs(shoulder.inset-3)<.001f && shoulder.edge==1,
+                "grooming remains effective throughout the visual fade");
+            Check(snow.At(main.Start).inset<.001f && snow.At(main.Finish).inset<.001f,
+                "prepared snow fades at both ends");
+            snow.Carve(shoulder.p,88,.5f,0,false,1,1);
+            var wear=snow.Pack();
+            runs.Add(branch);
+            snow.LayOut(runs);
+            Check(edge.inset>8 && shoulder.inset>8,"no side seam across a junction");
+            runs.Reverse();
+            snow.LayOut(runs,true);
+            Check(edge.inset>8 && shoulder.inset>8,"junction coverage independent of build order");
+            runs.Remove(branch);
+            snow.LayOut(runs);
+            Check(edge.inset<.001f && Abs(shoulder.inset-3)<.001f && snow.Pack()==wear,
+                "removing a branch restores the shoulder and preserves saved wear");
+        }
+
         static void PlotsAndSnow()
         {
+            CheckSnowMargins();
             var g=Resort(0,200000);
             var r=g.s.runs[0];
             Check(g.snow.Count>8000,"ground grid");

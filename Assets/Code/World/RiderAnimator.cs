@@ -19,7 +19,41 @@ namespace Alpenglow
         readonly float[] target=new float[(int)Take.Count], weights=new float[(int)Take.Count];
         readonly float[] phases=new float[(int)Take.Count], lengths=new float[(int)Take.Count];
         readonly Transform placement;
-        readonly Transform seat;
+        readonly Transform seat,goggles;
+        readonly SkinnedMeshRenderer uniform;
+        readonly Mesh full;
+        Mesh equipment;
+        public Vector3 EyeOffset => goggles.position-placement.position;
+
+        // Keep the original skin and bindings. Filter triangles only once on
+        // entering Helmet, so the tips still skate, carve and rise over bumps.
+        public void Helmet(bool on)
+        {
+            if(!on)
+            {
+                if(equipment && uniform.sharedMesh!=full) uniform.sharedMesh=full;
+                return;
+            }
+            if(!equipment)
+            {
+                var bones=uniform.bones;
+                var gear=Array.ConvertAll(bones,n=>n.name is "Ski_L" or "Ski_R" or "Board" or "Binding_L" or "Binding_R");
+                var weights=full.boneWeights;
+                var faces=full.triangles;
+                int count=0;
+                for(int i=0;i<faces.Length;i+=3)
+                {
+                    int bone=weights[faces[i]].boneIndex0;
+                    if(!gear[bone]) continue;
+                    for(int j=0;j<3;j++) faces[count++]=faces[i+j];
+                }
+                equipment=UnityEngine.Object.Instantiate(full);
+                equipment.name="Helmet equipment";
+                equipment.SetTriangles(faces,0,count,0,false);
+                equipment.UploadMeshData(true);
+            }
+            if(uniform.sharedMesh!=equipment) uniform.sharedMesh=equipment;
+        }
         readonly RiderContact contact;
         readonly RiderWalk walk;
         readonly Vector3 offset;
@@ -48,6 +82,9 @@ namespace Alpenglow
             var nodes=new Dictionary<string,Transform>();
             foreach(var node in prefab.GetComponentsInChildren<Transform>()) nodes[node.name]=node;
             seat=nodes["SeatContact"];
+            goggles=nodes["GoggleView"];
+            uniform=prefab.GetComponentInChildren<SkinnedMeshRenderer>();
+            full=uniform.sharedMesh;
             contact=new RiderContact(nodes,board);
             walk=new RiderWalk(nodes,placement,board);
             group=prefab.GetComponent<LODGroup>();
@@ -80,6 +117,7 @@ namespace Alpenglow
         public void Dispose()
         {
             if(graph.IsValid()) graph.Destroy();
+            if(equipment) UnityEngine.Object.Destroy(equipment);
         }
 
         void Set(Take take,float weight,float phase)
@@ -100,14 +138,17 @@ namespace Alpenglow
             // Engage the baked edges earlier on a player carve. Keep the authored
             // maximum edge angle and release the load during a slow traverse.
             if(p.technique!=null) load+=load*(1-load)*.88f*SmoothStep(0,1,p.speed/10);
-            float brake=SmoothStep(0,1,(p.braking-.26f)/.72f);
+            float brake=p.skid>0?p.skid:SmoothStep(0,1,(p.braking-.26f)/.72f);
             float slip=board && p.skill==0?SmoothStep(0,1,(5.5f-p.speed)/3.2f)*.86f:0;
             float wedge=board?slip:p.Wedge;
             float stop=brake*(1-wedge);
             float skate=Clamp01(p.push)*(1-brake)*(1-load);
             float free=(1-stop)*(1-skate);
             float carve=SmoothStep(0,1,load/.145f);
-            Set(Take.Brake,stop,brake);
+            // Full phase is standing across the slope. Hold the loaded part
+            // of the skid at speed, then extend the legs without pointing downhill.
+            float check=p.skid==0?brake:brake*Lerp(.89f,.585f,SmoothStep(0,1,p.speed/5));
+            Set(Take.Brake,stop,check);
             Set(Take.Skate,(1-stop)*skate,Repeat(p.phase/(2*PI),1));
             if(wedge>0) Loop(board?Take.SideSlip:Take.Snowplough,free*wedge,clock);
             free*=1-wedge;
@@ -181,7 +222,6 @@ namespace Alpenglow
                 float near=Min(distance,cable.span-distance);
                 bool up=distance<cable.span*.5f;
                 position=cable.PassengerAt(p.seat,distance,out seated);
-                rotation=Quaternion.LookRotation(Valley.Flat(cable.Uphill));
                 if(!up) position+=Valley.Flat(cable.Uphill)*.68f;
                 float t=Clamp01(near/2.26f);
                 float ride=SmoothStep(0,1,(near-2.26f)/.78f);
@@ -216,7 +256,7 @@ namespace Alpenglow
             Gap=0;
             if(walking)
             {
-                walk.Pose(g,p,blend,floor,time,walkDelta);
+                walk.Pose(g,p,blend,floor,time,walkDelta,beat);
                 if(!p.Dancing) Action=p.Parked?"Walk":"Carry";
                 return;
             }
@@ -231,6 +271,8 @@ namespace Alpenglow
             }
             else if(snow)
             {
+                if(!jump.flying && p.mode==Activity.Ski && p.skid>0)
+                    contact.SetEdges(placement,p.skid*weights[(int)Take.Brake]*SmoothStep(0,1,p.speed/5));
                 Gap=contact.Ground(placement,g.snow,plaza,fallen,weights[(int)Take.Skate],jump.flying);
                 if(p.mode==Activity.Ski) walk.Balance(p,jump,g.snow,blend,elapsed,contact.SkiOffsets,weights[(int)Take.Tuck]);
             }

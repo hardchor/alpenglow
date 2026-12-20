@@ -58,9 +58,108 @@ namespace Alpenglow
             }
         }
 
+        static void CheckLiftWind()
+        {
+            var g=Season.Restore(v,Resources.Load<TextAsset>("Saalbach").text);
+            g.PracticeConditions(0,0);
+            foreach(var lift in g.s.lifts.ToArray())
+            {
+                g.s.lifts.Clear();
+                g.s.lifts.Add(lift);
+                var q=lift.cable;
+                float d=(Floor(q.span*.4f/q.Bay)+.5f)*q.Bay;
+                float limit=q.seats==6?9:12;
+                float cross=Atan2(q.Uphill.x,q.Uphill.y);
+                var axis=Valley.Flat(q.Uphill);
+                float Angle(LiftWind wind)=>Vector3.SignedAngle(Vector3.up,wind.Tilt(lift,0)*Vector3.up,axis);
+                var empty=new LiftWind();
+                var full=new LiftWind();
+                var back=new LiftWind();
+                g.s.people.Clear();
+                var group=new Visitor[q.seats];
+                for(int seat=0;seat<q.seats;seat++)
+                    group[seat]=new Visitor{mode=Activity.Lift,seat=seat,seatCode=0,plan=new[]{new Leg{lift=lift.id}}};
+
+                g.Weather.direction=cross;
+                g.Weather.wind=120;
+                float peak=0,loaded=0,drift=0,step=0,last=0;
+                for(int i=0;i<90*Season.Hz;i++)
+                {
+                    g.s.elapsed=i;
+                    lift.rope=q.length*.5f+q.span-q.CarrierDistance(d);
+                    back.Update(g,1,null);
+                    lift.rope=d;
+                    empty.Update(g,1,null);
+                    g.s.people.AddRange(group);
+                    full.Update(g,1,null);
+                    g.s.people.Clear();
+                    float angle=Angle(empty);
+                    drift=Max(drift,Abs(angle-Angle(back)));
+                    step=Max(step,Abs(angle-last));
+                    last=angle;
+                    peak=Max(peak,Abs(angle));
+                    loaded=Max(loaded,Abs(Angle(full)));
+                }
+                Debug.Log($"TRACE gust {lift.id} {lift.type} empty {peak:F2}, full {loaded:F2}, step {step:F3}, drift {drift:F4} degrees");
+                Check(peak>limit*.78f && peak<=limit+.01f && step<1,"strong gusts ease into bounded sway");
+                Check(loaded<peak && loaded>limit*.46f,"full carrier swings less than empty");
+                Check(drift<.003f,"crosswind pushes both sides of the cable in the same direction");
+                empty.Update(g,1,null);
+                Check(Angle(empty)==last,"paused lift holds its exact angle");
+                g.Weather.direction=cross+PI*.5f;
+                float residual=0;
+                for(int i=0;i<20*Season.Hz;i++)
+                {
+                    g.s.elapsed++;
+                    empty.Update(g,1,null);
+                    if(i<Season.Hz) residual=Max(residual,Abs(Angle(empty)));
+                }
+                Check(residual>.02f && Abs(Angle(empty))<.02f,"swing continues then settles in parallel wind");
+
+                g.Weather.direction=cross;
+                foreach(int speed in new[]{10,30})
+                {
+                    g.Weather.wind=RoundToInt(g.Weather.wind*(float)speed/g.WindAt(lift));
+                    var breeze=new LiftWind();
+                    float peakBreeze=0;
+                    for(int i=0;i<60*Season.Hz;i++)
+                    {
+                        g.s.elapsed++;
+                        breeze.Update(g,1,null);
+                        peakBreeze=Max(peakBreeze,Abs(Angle(breeze)));
+                    }
+                    Debug.Log($"TRACE breeze {lift.id} {g.WindAt(lift)} km/h peak {peakBreeze:F2} degrees");
+                    Check(speed==10 ? peakBreeze>0 && peakBreeze<(q.seats==6?.51f:1.01f) :
+                        peakBreeze>(q.seats==6?1:2) && peakBreeze<limit*.55f,"sway builds with crosswind");
+                }
+
+                g.Weather.wind=120;
+                var ride=new SkiLiftRide(lift,group[0]);
+                float riding=0;
+                while(ride.Progress<1)
+                {
+                    ride.Advance(Season.Dt);
+                    empty.Update(g,1,ride);
+                    riding=Max(riding,Abs(Angle(empty)));
+                }
+                Debug.Log($"TRACE transfer {lift.id} peak {riding:F3}, arrival {Angle(empty):F4} degrees");
+                Check(riding>1 && riding<=limit,"free ski sways on the transfer clock");
+                Check(empty.Tilt(lift,0)==Quaternion.identity,"free ski settles at arrival");
+                foreach(float end in new[]{0f,q.length*.5f})
+                    foreach(float at in new[]{0f,12f,q.span-12,q.span,q.span+q.turn*.5f})
+                    {
+                        lift.rope=end+at;
+                        g.s.elapsed+=15;
+                        empty.Update(g,1,null);
+                        Check(empty.Tilt(lift,0)==Quaternion.identity,"level at terminals and through turns");
+                    }
+            }
+        }
+
         static void MotionChecks()
         {
             CheckLoading();
+            CheckLiftWind();
             var speed=new float[3];
             var edge=new float[3];
             var lean=new float[3];

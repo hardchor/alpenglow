@@ -136,7 +136,7 @@ namespace Alpenglow
             int chart=personal && !Title || !clip?-1:clip.name switch {
                 "last-run-home"=>0, "first-chair"=>1, "northern-lights"=>2, "valley-two-step"=>3, "last-bus"=>4, _=>-1
             };
-            world.Music(enabled && song.isPlaying && song.volume>0,enabled && Paused && !Title,
+            world.Music(enabled && song.isPlaying && song.volume>0,Paused && !Title,
                 clip?song.timeSamples/(double)clip.frequency:0,chart<0 || Title?120:recordings.songs[track].bpm,chart);
         }
         void MixAudio()
@@ -201,7 +201,7 @@ namespace Alpenglow
                 recordings.Silence(false);
                 return;
             }
-            var p=Race?.rider??Following??(watch==Watch.Photo && subjectId>0?g.Person(subjectId):null);
+            var p=replay>=0 && Race is {free:true}?Race.ghost:Race?.rider??Following??(watch==Watch.Photo && subjectId>0?g.Person(subjectId):null);
             bool skiing=p?.mode==Activity.Ski && (Race==null || Race.count==0 && !Race.finished);
             bool lift=watch==Watch.Lift || p?.mode==Activity.Lift;
             bool crossing=p?.mode==Activity.Crossing && p.trip?.ski==true;
@@ -221,7 +221,8 @@ namespace Alpenglow
                 }
                 else if(!channel.isPlaying) channel.Play();
             }
-            Mix(air,(.05f+.075f*altitude+.04f*velocity+(lift?.028f:0)+(g.Weather.cm>0?.05f:0))*(1+.2f*wave),
+            float rush=world.Helmet && p!=null && !Paused?.29f*SmoothStep(0,1,p.speed/21):0;
+            Mix(air,(rush+.05f+.075f*altitude+.04f*velocity+(lift?.028f:0)+(g.Weather.cm>0?.05f:0))*(1+.2f*wave),
                 .87f+.58f*velocity+.26f*wave+.39f*altitude);
             Mix(burner,flame*.27f,.82f+wave*.17f);
             MixResort(eye,p,skiing || crossing);

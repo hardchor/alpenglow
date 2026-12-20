@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.UIElements;
 using static UnityEngine.Mathf;
@@ -110,6 +111,7 @@ namespace Alpenglow
             if(pad!=null && (Race!=null || Manual))
             {
                 if(pad.startButton.wasPressedThisFrame) Pause();
+                if(Driving && Page=="Follow" && pad.rightShoulder.wasPressedThisFrame) SwitchMachineCamera();
                 if(pad.buttonEast.wasPressedThisFrame) { Escape(); return; }
                 if(Race!=null && pad.buttonNorth.wasPressedThisFrame)
                     { StartRace(Race.course.run,Race.rider.board,Race.night); return; }
@@ -141,7 +143,11 @@ namespace Alpenglow
                     if(k.digit3Key.wasPressedThisFrame) Speed(4);
                     if(k.digit4Key.wasPressedThisFrame) Speed(8);
                     if(k.fKey.wasPressedThisFrame) { if(IsTracking) Open(null); else Follow(); }
-                    if(k.cKey.wasPressedThisFrame) ControlSkier();
+                    if(k.cKey.wasPressedThisFrame)
+                    {
+                        if(Driving) SwitchMachineCamera();
+                        else ControlSkier();
+                    }
                     if(k.slashKey.wasPressedThisFrame || k.shiftKey.isPressed && (k.digit7Key.wasPressedThisFrame || k.minusKey.wasPressedThisFrame))
                     {
                         Open("Help");
@@ -165,17 +171,22 @@ namespace Alpenglow
                     }
                 }
             }
-            if(Title || Race!=null) { zoomRemaining=zoomSpeed=0; return; }
+            if(Title || Race!=null || InCab) { zoomRemaining=zoomSpeed=0; return; }
             if(k!=null && !Manual && !saveHeld && !Shortcut(k))
             {
-                float dx=(k.rightArrowKey.isPressed || k.dKey.isPressed?1:0)-(k.leftArrowKey.isPressed || k.aKey.isPressed?1:0);
-                float dz=(k.upArrowKey.isPressed || k.wKey.isPressed?1:0)-(k.downArrowKey.isPressed || k.sKey.isPressed?1:0);
-                float turn=(k.eKey.isPressed?1:0)-(k.qKey.isPressed?1:0);
-                if(Following!=null || watch!=Watch.None) followYaw+=Time.unscaledDeltaTime*71*(turn+dx);
+                // A tap can begin and end between frames. Give a new press at
+                // most one 60 Hz step, never the entire stall preceding it.
+                float dt=Min(Time.unscaledDeltaTime,.05f);
+                float Duration(KeyControl key) => key.wasPressedThisFrame?Min(dt,1f/60):key.isPressed?dt:0;
+                float Axis(float positive,float negative) => positive>0 && negative>0?0:positive-negative;
+                float dx=Axis(Max(Duration(k.dKey),Duration(k.rightArrowKey)),Max(Duration(k.aKey),Duration(k.leftArrowKey)));
+                float dz=Axis(Max(Duration(k.wKey),Duration(k.upArrowKey)),Max(Duration(k.sKey),Duration(k.downArrowKey)));
+                float turn=Axis(Duration(k.eKey),Duration(k.qKey));
+                if(Following!=null || watch!=Watch.None) followYaw+=71*(turn+dx);
                 else
                 {
-                    move+=new Vector2(dx,dz)*range*Time.unscaledDeltaTime*.72f;
-                    yaw+=turn*Time.unscaledDeltaTime*65;
+                    move+=new Vector2(dx,dz)*range*.72f;
+                    yaw+=turn*65;
                 }
             }
             // Mouse.current can change between press and release, even in one frame.

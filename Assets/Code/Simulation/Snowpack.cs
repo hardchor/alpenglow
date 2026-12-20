@@ -17,6 +17,9 @@ namespace Alpenglow
             public readonly int key;
             public int aged,clearance;
             public Vector2 lane;
+            // Visual distance from the edge. Stretch the fade at both ends
+            // and keep the most interior sample where pistes overlap.
+            public float inset;
             public readonly Vector2 p;
             public float churn, polish, fresh=1, edge, exposure, zone, crest, jumpFace, jumpHeight, soil, depth, rough, icy, bare;
             public float Rise => Max(rough*crest,jumpHeight);
@@ -110,10 +113,13 @@ namespace Alpenglow
                     {
                         if(!old.TryGetValue(key,out c)) c=new Cell(key,new Vector2((key%4096-2048)*Spacing,(key/4096-2048)*Spacing));
                         c.edge=-1;
+                        c.inset=0;
                         c.jumpFace=0;
                         data.Add(key,c);
                     }
-                    float edge=SmoothStep(0,1,(r.width/2-Abs(t.side))/1.15f)*SmoothStep(0,1,Min(t.d,q.distance-t.d)/5);
+                    float side=r.width/2-Abs(t.side),end=Min(t.d,q.distance-t.d);
+                    c.inset=Max(c.inset,Min(side,end*.6f));
+                    float edge=SmoothStep(0,1,side/1.15f)*SmoothStep(0,1,end/5);
                     if(edge>c.edge) Profile(c,r,t.d,t.side,edge);
                     if(r.park) c.jumpFace=Max(c.jumpFace,JumpFace(t.d,t.side,q.distance)*edge);
                     list.Add(new Portion(c,t.d));

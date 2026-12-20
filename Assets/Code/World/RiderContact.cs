@@ -26,6 +26,20 @@ namespace Alpenglow
                 length=2*(rise.z-(board?0:.07f*scale));
             }
 
+            public Quaternion SetEdge(Transform root,float load)
+            {
+                // Add pressure only once the tails swing across the path.
+                // Lift the downhill edge and let Support seat the uphill edge.
+                var pose=pivot.rotation*basis;
+                var axis=pose*Vector3.forward;
+                var normal=Vector3.ProjectOnPlane(root.up,axis).normalized;
+                float cross=Vector3.Dot(Vector3.Cross(normal,axis),root.forward);
+                float current=Vector3.SignedAngle(normal,pose*Vector3.up,axis);
+                var edge=Quaternion.AngleAxis((38*cross-current)*load,axis);
+                pivot.parent.rotation=edge*pivot.parent.rotation;
+                return edge;
+            }
+
             public float Support(Snowpack snow,Building plaza)
             {
                 Quaternion pose=pivot.rotation*basis;
@@ -124,6 +138,14 @@ namespace Alpenglow
         }
 
         public Vector2 SkiOffsets {get; private set;}
+
+        public void SetEdges(Transform root,float load)
+        {
+            var a=(deck??left.blade).SetEdge(root,load);
+            var b=deck==null?right.blade.SetEdge(root,load):a;
+            left.boot.rotation=a*left.boot.rotation;
+            right.boot.rotation=b*right.boot.rotation;
+        }
 
         public float Ground(Transform placement,Snowpack snow,Building plaza,bool fallen,float skate,bool flying)
         {

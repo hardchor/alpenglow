@@ -97,6 +97,19 @@ namespace Alpenglow
                     {
                         float up=q.Rope(i*q.Bay,out _).y;
                         float down=q.Rope(q.length*.5f+q.span-i*q.Bay,out _).y;
+                        if(i>0 && i<q.masts.Length-1)
+                        {
+                            float grade=q.SheaveGrade(i);
+                            float centre=up-Route.AxleOffset(grade);
+                            foreach(float z in new[]{-.85f,0,.85f})
+                            {
+                                float d=i*q.Bay+z;
+                                float y=q.Rope(d,out _).y;
+                                float gap=(y-centre-z*grade)/Sqrt(1+grade*grade);
+                                Check(Abs(gap-.18f)<.001f && Abs(y-q.Rope(q.length*.5f+q.span-d,out _).y)<.001f,
+                                    $"{l.name} cable seated on both sheaves at {i} / {z}");
+                            }
+                        }
                         Check(Abs(up-q.masts[i])<.001f && Abs(up-down)<.001f,l.name+" grip and sheave "+i);
                     }
                 }

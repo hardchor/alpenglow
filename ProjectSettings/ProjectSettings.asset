@@ -159,7 +159,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 0.73.0
+  bundleVersion: 0.74.0
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -184,7 +184,7 @@ PlayerSettings:
     Standalone: io.github.hardchor.alpenglow.beta
     iPhone: com.Unity-Technologies.URP-Blank
   buildNumber:
-    Standalone: 7300
+    Standalone: 7400
     VisionOS: 0
     iPhone: 0
     tvOS: 0

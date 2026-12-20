@@ -16,7 +16,7 @@ namespace Alpenglow
         // Keep separate springs for the two riders in split screen.
         struct ChaseMotion
         {
-            public float roll,speed;
+            public float roll,speed,bearing;
             float velocity;
 
             public void Update(Visitor rider,float strength,bool descending,bool snap,bool paused,float dt)
@@ -145,7 +145,8 @@ namespace Alpenglow
                 var rider=replay>=0 && run.GhostAt(replay,true)?run.ghost:run.rider;
                 bool chase=freeView==0;
                 bool descending=!run.finished || replay>=0;
-                motion.Update(rider,chase && skiRoll?leanStrength*.01f:0,descending,snap,Paused,dt);
+                if(!world.Helmet) motion.Update(rider,chase && skiRoll?leanStrength*.01f:0,descending,snap,Paused,dt);
+                if(world.Helmet && Paused && !snap) return;
                 if(eye==view)
                     SpeedBlur(chase && second==null && descending && !snap && !Paused?motion.speed:0);
                 var q=run.course.run.path;
@@ -153,10 +154,18 @@ namespace Alpenglow
                 // the height separately so the camera never bounces off a mogul.
                 var down=(q.Centre(Min(run.course.leg.end,rider.metres+16))-q.Centre(Max(run.course.leg.start,rider.metres-6))).normalized;
                 if(down.sqrMagnitude<.01f) down=q.Direction(rider.metres);
+                var travel=AlpineWorld.Direction(rider,blend);
+                if(world.Helmet) down=travel;
+                else if(!run.Form.guided)
+                {
+                    float wanted=Valley.Yaw(travel);
+                    motion.bearing=snap?wanted:LerpAngle(motion.bearing,wanted,1-Exp(-dt*11));
+                    down=Valley.Forward(motion.bearing);
+                }
                 Vector3 foot=world.Position(Game,rider,blend);
                 var p=new Vector2(foot.x,foot.z);
                 Vector3 f=Valley.Flat(down);
-                float grade=Clamp((map.Height(p-down*3)-map.Height(p+down*9))/12,-.06f,.78f);
+                float grade=Clamp((map.Height(p-down*3)-map.Height(p+down*9))/12,-.78f,.78f);
                 float rate=SmoothStep(0,1,(chase?motion.speed:rider.speed)/23);
                 bool wide=freeView==2;
                 // Keep the rider close as the view opens up. A lower eye line
@@ -166,8 +175,23 @@ namespace Alpenglow
                 var target=foot+Vector3.up*(.89f-grade*2)+f*2;
                 if(world.Helmet)
                 {
-                    origin=foot+Vector3.up*(1.59f-(rider.board?.48f:.54f)*rider.tuck);
-                    target=origin+Valley.Flat(Vector2.Lerp(down,rider.heading,.17f))*15-Vector3.up*(15*grade+1.68f);
+                    // Read the last evaluated pose relative to its feet so camera
+                    // travel stays on the interpolated line, even at low frame rates.
+                    var right=Valley.Flat(Valley.Right(travel));
+                    var offset=world.Rider(rider)?.EyeOffset??Vector3.up*(1.59f-.54f*rider.tuck);
+                    float across=Vector3.Dot(offset,right);
+                    float lean=-Atan2(across,Max(.7f,offset.y))*Rad2Deg;
+                    motion.roll=snap?lean:Lerp(motion.roll,lean,1-Exp(-dt*19));
+                    float time=replay>=0?replay:run.Elapsed+run.runOut-(1-blend)*Season.Dt;
+                    float chatter=rider.jump.flying?0:rate*(.55f+Abs(rider.bank)*.47f+
+                        (Game.snow.At(p)?.rough??0))+.8f*rider.jump.landing;
+                    float buzz=chatter*(Sin(time*53)+.43f*Sin(time*79));
+                    float shake=chatter*Sin(time*39);
+                    float forward=Lerp(.21f,.31f,rider.tuck);
+                    origin=foot+f*forward+Vector3.up*(Clamp(offset.y,.83f,1.67f)-grade*forward+buzz*.012f)
+                        +right*(across+shake*.009f);
+                    float pitch=Atan(grade)*Rad2Deg+11+2*rider.tuck+buzz*.31f;
+                    target=origin+15*(Quaternion.AngleAxis(pitch,right)*f+right*(shake*.003f));
                 }
                 if(eye==view)
                 {
@@ -175,7 +199,7 @@ namespace Alpenglow
                     world.Subject=foot+Vector3.up*1.12f;
                 }
                 var head=eye.transform;
-                float spring=snap?1:1-Exp(-dt*(world.Helmet?34:14));
+                float spring=snap || world.Helmet?1:1-Exp(-dt*14);
                 Vector3 here=Vector3.Lerp(head.position,origin,spring);
                 here.y=Lerp(head.position.y,origin.y,snap?1:1-Exp(-dt*(world.Helmet?19:10)));
                 here.y=Max(here.y,Game.snow.Top(new Vector2(here.x,here.z))+(world.Helmet?.94f:1.75f));
@@ -189,9 +213,9 @@ namespace Alpenglow
                         here=Vector3.Lerp(start,centreMass+Vector3.up*.45f,i*.15f);
                 }
                 var direction=(target-here).normalized;
-                var aim=Quaternion.LookRotation(snap?direction:Vector3.Slerp(head.forward,direction,1-Exp(-dt*9)),Vector3.up);
+                var aim=Quaternion.LookRotation(snap || world.Helmet?direction:Vector3.Slerp(head.forward,direction,1-Exp(-dt*9)),Vector3.up);
                 head.SetPositionAndRotation(here,aim*Quaternion.AngleAxis(motion.roll,Vector3.forward));
-                eye.fieldOfView=(world.Helmet?73:wide?49:second==null?55:61)+rate*(chase?10:5);
+                eye.fieldOfView=(world.Helmet?84:wide?49:second==null?55:61)+rate*(chase?10:5);
             }
             Track(view,Race,ref chaseOne);
             if(second!=null) Track(otherView,second,ref chaseTwo);

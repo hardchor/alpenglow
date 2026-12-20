@@ -63,7 +63,7 @@ namespace Alpenglow
 
     public sealed partial class Season
     {
-        bool GateSpace(Vector2 p,float radius)
+        internal bool GateSpace(Vector2 p,float radius)
         {
             foreach(var l in s.lifts)
             {
@@ -186,7 +186,7 @@ namespace Alpenglow
             prior=free?null:game.RecordFor(c,board);
             rival=free?null:game.RivalFor(c,board);
             result=new RaceRecord{key=course.Id(board),line=course.Line};
-            rider=new Visitor{mode=Activity.Ski,onSnow=true,skill=2,board=board,id=-1,pace=1,speed=4.7f,
+            rider=new Visitor{mode=Activity.Ski,onSnow=true,skill=2,board=board,id=-1,pace=1,speed=0,
                 pos=c.start.pos,heading=c.start.dir,metres=c.leg.start,plan=new[]{c.leg},jacket=board?7:1};
             ghost=new Visitor{mode=Activity.Ski,onSnow=true,skill=2,board=board,id=-2,jacket=8};
             mark=rider.metres;

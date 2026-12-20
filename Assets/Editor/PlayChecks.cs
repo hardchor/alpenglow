@@ -320,7 +320,7 @@ namespace Alpenglow
             yield return wait;
             Click("drive-"+run.id);
             yield return wait;
-            Check(g.Driving && g.Page=="Follow" && g.EffectiveSpeed==1 &&
+            Check(g.InCab && g.Page=="Follow" && g.EffectiveSpeed==1 &&
                 g.Root.Q("ski-throttle")!=null && g.Root.Q("ski-skate")==null,"Drive with the groomer controls");
             var driver=InputSystem.AddDevice<Keyboard>();
             try
@@ -334,8 +334,21 @@ namespace Alpenglow
                 float halted=job.metres;
                 yield return wait;
                 Check(job.braking && job.metres==halted,"Hold the brake");
-                InputSystem.QueueStateEvent(driver,new KeyboardState(Key.C));
+                var lens=Camera.main;
+                var seat=lens.transform.position;
+                Check(lens.fieldOfView>=64 && Vector3.Distance(seat,sim.Terrain.Ground(job.pos))<4,
+                    "driver sits inside the cab");
+                InputSystem.QueueStateEvent(driver,new KeyboardState(Key.C,Key.S));
                 yield return wait;
+                InputSystem.QueueStateEvent(driver,new KeyboardState(Key.S));
+                yield return wait;
+                Check(g.Driving && !g.InCab && job.metres==halted && Vector3.Distance(lens.transform.position,seat)>8,
+                    "C shows the chase camera without handing back or releasing the brake");
+                Picture("driver-chase");
+                Click("cab-camera");
+                yield return wait;
+                Check(g.InCab && Vector3.Distance(seat,lens.transform.position)<.01f,"same cab on return");
+                Click("Hand back");
                 InputSystem.QueueStateEvent(driver,new KeyboardState());
                 yield return wait;
                 Check(!g.Driving && job.metres>halted && g.Root.Q<Button>("Drive")!=null,"Operator takes over");

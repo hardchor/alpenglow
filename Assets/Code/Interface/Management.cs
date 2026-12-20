@@ -65,7 +65,7 @@ namespace Alpenglow
             LinkPage(Visiting?"Visit & return":"Share & visit","share","Visits");
             Section("Night shift");
             MenuItem("Groom a piste","crew",()=>Browse(()=>{ Open("Crew"); crewTab=1; }),"to-Crew");
-            Note("Drive a working snowcat after 17:00.");
+            Note("Drive a working snowcat after 17:00. C switches between cab and chase. Esc returns to the resort.");
             LinkPage("Field guide","guide","Help","?");
         }
         void DirectoryPanel()

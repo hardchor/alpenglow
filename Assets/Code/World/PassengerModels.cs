@@ -54,7 +54,7 @@ namespace Alpenglow
         static float Travel(Visitor p,Lift lift,float blend)
             => Max(0,p.metres-(lift.spinning?(1-blend)*lift.Speed*Dt:0));
 
-        static Vector3 CabinSeat(Visitor p,Lift lift,float blend,out Quaternion heading,out float seated)
+        Vector3 CabinSeat(Visitor p,Lift lift,float blend,out Quaternion heading,out float seated)
         {
             var cable=lift.cable;
             float d=Travel(p,lift,blend);
@@ -62,7 +62,10 @@ namespace Alpenglow
             float step=SmoothStep(0,1,Min(d,cable.span-d)/(cable.DoorRun*.36f));
             float crossing=(d<cable.span*.5f?-90:90)*step;
             heading=Face(cable.Uphill)*Quaternion.Euler(0,LerpAngle(crossing,p.seat<3?0:180,seated),0);
-            return point;
+            var tilt=Wind.Tilt(lift,p.seatCode);
+            heading=tilt*heading;
+            var grip=cable.Carrier(d,out _);
+            return grip+tilt*(point-grip);
         }
     }
 }

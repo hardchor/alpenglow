@@ -32,12 +32,31 @@ namespace Alpenglow
             return a;
         }
 
+        // The three sheaves share a rocker. Its tangent bisects the incoming
+        // and outgoing spans including sag. The grip follows the same line.
+        public float SheaveGrade(int mast)
+        {
+            float Slope(int i,float side)
+            {
+                float gap=Bay-(i==0 || i==masts.Length-2?Guide:0);
+                return (masts[i+1]-masts[i]+side*Min(4.5f,gap*.12f))/gap;
+            }
+            return .5f*(Slope(mast-1,1)+Slope(mast,-1));
+        }
+
+        // Grooved wheel radius .143 m plus the .037 m cable radius.
+        public static float AxleOffset(float grade)=>.18f*Sqrt(1+grade*grade);
+
         float RopeHeight(float u)
         {
             float f=u*(masts.Length-1);
             int i=Min((int)f,masts.Length-2);
             float a=Section(i,(f-i)*Bay,out float sag);
-            return Lerp(masts[i],masts[i+1],a)-sag;
+            float height=Lerp(masts[i],masts[i+1],a)-sag;
+            int mast=RoundToInt(f);
+            float z=(f-mast)*Bay;
+            if(mast<=0 || mast>=masts.Length-1 || Abs(z)>=3.2f) return height;
+            return Lerp(masts[mast]+z*SheaveGrade(mast),height,SmoothStep(0,1,(Abs(z)-1.05f)/2.15f));
         }
 
         // Do not change the reusable plan or keep a raised pylon after its

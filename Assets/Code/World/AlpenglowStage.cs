@@ -75,6 +75,13 @@ namespace Alpenglow
             drums?.Pose((float)beat, song);
         }
 
+        internal void Floor(float beat,int song,float dt)
+        {
+            string chart=Charts[song>=0 && song<Charts.Length?song:0];
+            int phrase=Mathf.FloorToInt(beat/8);
+            Play(Sections[chart[Wrap(phrase+slot,chart.Length)]-'0'],Mathf.Repeat(beat,8)/8,dt);
+        }
+
         // Add to the imported rest angle. Keep the previous transform on pause.
         // Unity reverses X. Ball yaw therefore has the opposite sign to Web.
         public float RigDegrees(string part, float beat)

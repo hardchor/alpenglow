@@ -29,13 +29,18 @@ namespace Alpenglow
             g.Advance(90,machine:throttle);
             float travelled=job.metres-start;
             Check(Abs(travelled-21.6f)<.0001f,$"three seconds at full throttle, got {travelled:F3} m");
+            Check(Abs(job.groundSpeed-7.2f)<.05f && Vector2.Distance(job.previousPos,job.pos)>.23f,
+                "cab speed follows actual travel");
             var printed=g.snow.Pack();
             float stop=job.metres;
             g.Advance(30,machine:brake);
             Check(job.metres==stop && g.snow.Pack()==printed,"braking moves neither tiller nor tracks");
+            Check(job.groundSpeed==0 && job.previousPos==job.pos,"stationary cab with brake held");
             Check(job.braking && !job.Tilling && Abs(job.driven-travelled)<.0001f,"brake stops the snow plume and counter");
             var centred=Season.Restore(v,g.Save());
             var straight=centred.Job(r.id);
+            Check(!straight.controlled && straight.previousHeading==Vector2.zero && straight.groundSpeed==0,
+                "reloading hands back the machine and discards the old interpolation frame");
             var crawl=new Control(r.id,0,false,false);
             var left=new Control(r.id,-1,false,false);
             var right=new Control(r.id,1,false,false);

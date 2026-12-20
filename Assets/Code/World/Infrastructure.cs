@@ -11,7 +11,7 @@ namespace Alpenglow
     {
         readonly List<(Vector2 point,float range)> lamps=new();
         readonly List<Placement> towers=new();
-        readonly List<(Lift lift,Placement piece,float extension)> drives=new();
+        readonly List<(Lift lift,Placement piece,float extension,float grade)> drives=new();
         readonly List<Building> cannons=new();
         readonly List<(Lift lift,GameObject green,GameObject red)> readers=new();
         readonly List<Placement> planned=new();
@@ -94,7 +94,7 @@ namespace Alpenglow
                 {
                     var p=i==0?l.bottom:l.top;
                     string model=l.Model+(i==0?"Base_V":"Summit_V")+l.level;
-                    drives.Add((l,new Placement(models.Get(model),cable.Terminal(i==1),rotation,Vector3.one),0));
+                    drives.Add((l,new Placement(models.Get(model),cable.Terminal(i==1),rotation,Vector3.one),0,0));
                     for(int side=-1;side<=1;side+=2)
                     {
                         var pin=Local(p,cable.Uphill,side*3.98f,i==0?-4.18f:4.18f);
@@ -123,8 +123,9 @@ namespace Alpenglow
                 for(int i=1;i<cable.masts.Length-1;i++)
                 {
                     var basePoint=map.Ground(cable.Mast(i));
-                    float extra=cable.masts[i]-basePoint.y-10.4f;
-                    drives.Add((l,new Placement(models.Get("Pylon"),basePoint,rotation,Vector3.one),extra));
+                    float grade=cable.SheaveGrade(i);
+                    float extra=cable.masts[i]-basePoint.y-10.26f-Route.AxleOffset(grade);
+                    drives.Add((l,new Placement(models.Get("Pylon"),basePoint,rotation,Vector3.one),extra,grade));
                 }
                 Cable(fixedArt,cable);
             }
@@ -230,29 +231,48 @@ namespace Alpenglow
             for(int side=0;side<2;side++)
             {
                 float start=side*q.length*.5f;
-                Vector3 p=q.Rope(start,out _);
+                int previous=-1;
                 void Join(float d)
                 {
-                    var next=q.Rope(start+d,out _);
-                    m.Bar(p,next,.074f,0x243442);
-                    p=next;
+                    var p=q.Rope(start+d,out _);
+                    var tangent=(q.Rope(start+d+.04f,out _)-q.Rope(start+d-.04f,out _)).normalized;
+                    var right=Vector3.Cross(Vector3.up,tangent).normalized;
+                    var up=Vector3.Cross(tangent,right);
+                    int ring=m.Count;
+                    const int sides=8;
+                    for(int j=0;j<sides;j++)
+                    {
+                        float angle=j*(2*PI/sides);
+                        m.Add(p+.037f*(right*Cos(angle)+up*Sin(angle)),0x394550);
+                        if(previous<0) continue;
+                        int k=(j+1)%sides;
+                        m.Face(previous+j,previous+k,ring+j);
+                        m.Face(previous+k,ring+k,ring+j);
+                    }
+                    previous=ring;
                 }
+                Join(0);
                 Join(q.Guide);
                 int n=q.masts.Length-1;
                 for(int i=0;i<n;i++)
                 {
                     float a=i==0?q.Guide:i*q.Bay;
                     float b=i==n-1?q.span-q.Guide:(i+1)*q.Bay;
-                    int steps=CeilToInt((b-a)/2);
-                    for(int j=1;j<=steps;j++) Join(Lerp(a,b,(float)j/steps));
+                    if(i>0) for(int j=1;j<=8;j++) Join(a+j*.425f);
+                    float left=i==0?a:a+3.4f,right=i==n-1?b:b-3.4f;
+                    int steps=CeilToInt((right-left)/2);
+                    for(int j=1;j<=steps;j++) Join(Lerp(left,right,(float)j/steps));
+                    if(i<n-1) for(int j=7;j>=0;j--) Join(b-j*.425f);
                 }
                 Join(q.span);
-                for(int i=1;i<=14;i++) Join(q.span+q.turn*i/14);
+                for(int i=1;i<=32;i++) Join(q.span+q.turn*i/32);
             }
         }
         // A whole carrier pitch advances a whole number of spokes, including at a loop wrap.
         static float WheelAngle(float distance,float spacing,float radius,int spokes)
             => 360*distance*Round(spacing*spokes/(2*PI*radius))/(spacing*spokes);
+
+        public readonly LiftWind Wind=new();
 
         void MovingInfrastructure(Season g,float blend,SkiLiftRide ride)
         {
@@ -262,22 +282,20 @@ namespace Alpenglow
                 if(green.activeSelf!=on) green.SetActive(on);
                 if(red.activeSelf==on) red.SetActive(!on);
             }
-            foreach(var (lift,piece,extension) in drives)
+            foreach(var (lift,piece,extension,grade) in drives)
             {
                 float d=lift==ride?.lift?ride.passenger.metres:(float)lift.rope;
                 bool pylon=piece.model.id=="Pylon";
                 float wheels=WheelAngle(d,lift.cable.spacing,pylon?.143f:lift.cable.radius,pylon?6:10);
-                models.Put(piece.model,piece.pose,piece.scale,new ModelBank.Motion(wheels,extension:extension),detail:piece.detail);
+                models.Put(piece.model,piece.pose,piece.scale,new ModelBank.Motion(wheels,extension:extension,grade:grade),detail:piece.detail);
             }
             foreach(var l in g.s.lifts)
             {
                 var q=l.cable;
                 var (model,cabins)=carriers[l.id];
-                float shift=l.spinning?(1-blend)*l.Speed*Season.Dt:0;
                 for(int i=0;i<q.count;i++)
                 {
-                    float d=Repeat(l==ride?.lift?ride.passenger.metres-i*q.spacing:Season.ChairMetres(l,i)-shift,q.length);
-                    d=q.CarrierDistance(d);
+                    float d=LiftWind.Distance(l,i,blend,ride);
                     var pos=q.Rope(d,out var dir);
                     float progress=Repeat(d,q.length*.5f);
                     float lower=Min(d,q.length-d),upper=Abs(d-q.span),near=Min(lower,upper);
@@ -287,7 +305,8 @@ namespace Alpenglow
                     float swing=-1.662f*Pow(Sin(PI*Clamp01((progress-q.span)/q.turn)),2);
                     float drop=q.HangerDrop(d);
                     float visible=car?models.CabinVisibility(l.id,i,pos-Vector3.up*drop):1;
-                    models.Put(model,Matrix4x4.TRS(pos,Face(dir),Vector3.one),1,
+                    // Tilt the complete assembly about the rope, including the distant mesh.
+                    models.Put(model,Matrix4x4.TRS(pos,Wind.Tilt(l,i)*Face(dir),Vector3.one),1,
                         new ModelBank.Motion(open:opened,rock:swing,platform:platform,extension:drop),
                         detail:cabins[i]??=new ModelDetail(),visibility:visible);
                 }
@@ -302,10 +321,11 @@ namespace Alpenglow
             foreach(var j in g.s.jobs)
             {
                 if(!j.Visible) continue;
-                var rotate=Slope(j.pos,j.heading);
-                // Anchor at the actual comb. Pitching the body must not move the contact patch.
-                var pos=map.Ground(j.Comb,.046f)+rotate*Vector3.forward*Snowpack.CombOffset;
-                models.Put("AG660",pos,rotate,1,new ModelBank.Motion(clock:g.Seconds,lift:j.Lift,job:j),owner:j);
+                var pose=MachinePose(g,j,blend);
+                // No LOD crossfade to a one-piece exterior inside the windscreen.
+                models.Put("AG660",pose.position,pose.rotation,1,new ModelBank.Motion(clock:g.Seconds,lift:j.Lift,job:j),
+                    owner:models.InsideCab==j?null:j);
+                if(j==Driver && j.Working) PassMarkers(g,j);
                 if(j.Tilling) Wake(j.Comb,j.heading,g.Seconds);
             }
             var emergency=g.s.patrol;

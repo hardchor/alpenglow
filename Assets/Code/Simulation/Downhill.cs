@@ -121,7 +121,7 @@ namespace Alpenglow
             if(p.jump.flying)
             {
                 p.bank*=Exp(-Dt*8);
-                p.braking=p.push=0;
+                p.skid=p.plume=p.braking=p.push=0;
                 p.pos+=p.heading*(p.speed*Dt);
                 Contact(p,r,d,race);
                 return false;
@@ -150,13 +150,21 @@ namespace Alpenglow
             bool direct=manual && p.technique is {guided:false};
             if(direct)
             {
-                // Release the edge gradually. A short countersteer carries the line
-                // across the fall line without snapping back to the painted track.
+                // In Direct the stick commands angular velocity in world space.
+                // Neutral releases the edge, never seeks the course bearing.
                 var form=p.technique;
-                form.edge=Lerp(form.edge,steer,1-Exp(-Dt*(Abs(input.turn)>.05f?12:5)));
-                desired=1.28f*form.edge-Clamp(ratio*.13f,-.24f,.24f);
+                form.edge=Lerp(form.edge,input.turn,1-Exp(-Dt*(Abs(input.turn)>.05f?12:9)));
+                desired=form.edge;
             }
-            if(race && left<6) desired=Angle(Heading(q.Centre(leg.end)-p.pos)-axis);
+            else if(race && left<6) desired=Angle(Heading(q.Centre(leg.end)-p.pos)-axis);
+            else if(p.technique is {guided:true} && v>8 &&
+                (snow.At(p.pos)?.jumpHeight>.05f || snow.At(p.pos+tangent*4)?.jumpHeight>.05f))
+            {
+                // Commit to the landing before takeoff. Steering cannot
+                // correct a bend in the piste once both feet leave the snow.
+                var landing=q.Centre(Min(leg.end,d+v)) - p.pos;
+                desired+=.55f*Angle(Heading(landing)-axis);
+            }
             if(!manual && Abs(ratio)>.31f) desired-=Sign(ratio)*(Abs(ratio)-.31f)*1.6f;
             float brake=stopping?1:0;
             float requested=desired;
@@ -170,20 +178,17 @@ namespace Alpenglow
                 if(!manual && p.assistUntil>s.elapsed) brake=Max(brake,.72f);
                 if(p.mode!=Activity.Ski) return false;
             }
-            ClearPoles(p,r,tangent,ref desired,ref brake);
-            float apron=direct?24*SmoothStep(0,1,Min(d-leg.start,left)/43):0;
-            if(direct && Abs(side)>r.width*.47f+apron*.88f)
-                desired=Lerp(desired,-Sign(ratio)*1.12f,Clamp01((Abs(side)-r.width*.47f-apron*.88f)/2.5f));
+            if(!direct) ClearPoles(p,r,tangent,ref desired,ref brake);
             if(!direct && Abs(ratio)>.36f) desired=Lerp(desired,-Sign(ratio)*1.22f,Clamp01((Abs(ratio)-.36f)/.14f));
             if(!race && p.lastLift>0 && Chair(p.lastLift) is Lift lift && (p.pos-lift.top).sqrMagnitude<225)
                 desired=lift.cable.PastStation(p.pos,axis,desired,v);
-            float diff=Angle(axis+Clamp(desired,-1.29f,1.29f)-h);
+            float diff=direct?desired:Angle(axis+Clamp(desired,-1.29f,1.29f)-h);
             var heading=p.heading;
             float slope=(Terrain.Height(p.pos-heading)-Terrain.Height(p.pos+heading))*.5f;
             float gravity=9.81f*slope/Sqrt(1+slope*slope);
             // Holding tuck commits to a broad arc. Rise a little to edge,
             // but only stand up fully on release, braking or a safety correction.
-            bool correcting=desired!=requested || brake>0 || left<9;
+            bool correcting=desired!=requested || brake>0 || !direct && left<9;
             // Guided runs still follow a bend in the piste with the stick centred.
             float steering=correcting?0:direct?1:SmoothStep(0,1,Abs(input.turn)/.25f);
             compact*=steering;
@@ -192,10 +197,14 @@ namespace Alpenglow
                 (1-SmoothStep(0,1,brake*2.5f))*SmoothStep(0,1,v/4):0;
             p.tuck=Lerp(p.tuck,tuck,1-Exp(-Dt*(tuck>p.tuck?6:11)));
             float low=manual && !stopping?p.tuck*(1-brake):0;
-            p.phase+=Dt*(p.board?4.9f:4.15f);
-            bool push=!stopping && (slope<.13f || manual && input.skate) && v<5.2f && brake<.15f;
-            p.push=Lerp(p.push,push?1:0,.14f);
-            gravity+=p.push*Max(0,Sin(p.phase))*2.2f;
+            bool launch=manual && (race || v<3 || p.push>.05f || input.skate);
+            bool push=!stopping && (launch || slope<.13f) && v<5.2f && brake<.15f;
+            if(launch && v==0 && p.push<.01f) p.phase=0;
+            p.phase+=Dt*(launch?6.2f:p.board?4.9f:4.15f);
+            p.push=Lerp(p.push,push?1:0,launch?.27f:.14f);
+            // Alternate ski pushes. Only the free foot can kick on a board.
+            float stroke=Sin(p.phase);
+            gravity+=p.push*(launch?(p.board?Max(0,stroke)*7:Abs(stroke)*4.5f):Max(0,stroke)*2.2f);
             if(rough>.01f || surface is { jumpHeight:>.01f }) gravity+=(snow.RiseAt(p.pos-heading)-snow.RiseAt(p.pos+heading))*2.45f;
             float drag=.17f+(k==0?.0095f:k==1?.0074f:.0058f)*(1-.38f*low)*v*v+rough*(1.14f-.23f*k)-ice*.48f+bare*2.4f;
             float pace=manual?(k==0?6.45f:k==1?11.6f:18.5f):(k==0?5.95f:k==1?10.1f:16.4f)*p.pace;
@@ -210,27 +219,28 @@ namespace Alpenglow
                 cruise*=1-(.25f-.047f*k)*rough-(.21f-.035f*k)*caution;
                 if(brake<.15f) gravity+=Max(0,Min(cruise,3.7f+k*1.03f)-v)*1.6f;
             }
-            else if(brake==0 && slope>=0) gravity+=Clamp((4.5f+k-v)*1.7f,0,4.8f);
+            else if(!launch && brake==0 && slope>=0) gravity+=Clamp((4.5f+k-v)*1.7f,0,4.8f);
             float acceleration=gravity-drag-8.8f*(1-.36f*ice)*brake-Max(0,v-cruise)*2.7f-Abs(diff)*.46f;
             float grip=(snow.PracticePowder?.82f:1)*(1-.31f*ice)*(p.board?1.06f:1);
             float limit=Min(2.65f,(manual?12+5*k:k==0?4.8f:k==1?9.6f:19.8f)*grip/Max(v,2));
             limit*=1-.62f*compact;
-            float yaw=Clamp(diff*3.35f,-limit,limit);
+            float yaw=direct?limit*diff:Clamp(diff*3.35f,-limit,limit);
             // Lateral acceleration loads the edges. At rest or traversing
             // straight there is no lean, even with the steering key held.
             float load=Clamp(Atan(v*yaw/9.81f)/.92f,-1,1);
             float style=manual?1:k==0?.68f:k==1?.93f:1;
             p.bank=Lerp(p.bank,load*style,1-Exp(-Dt*8.6f));
             p.turn=Angle(h+yaw*Dt-axis);
-            p.heading=Unit(axis+p.turn);
+            p.heading=Unit(direct?h+yaw*Dt:axis+p.turn);
             p.braking=brake;
             p.speed=Clamp(v+Dt*(acceleration-(stopping?3.6f+.12f*v:0)),manual?0:brake>.4f?1.15f:2.75f,25)
                 *(1-Dt*Abs(yaw)*(.087f-.028f*k));
             var delta=p.heading*(p.speed*Dt);
             if(!manual && p.stall>9 && p.stall<9.78f) delta=(Valley.Right(tangent)*(p.id%2==0?1:-1)-tangent*.6f)*Dt*2;
             if(!manual && p.stall>=9.78f) delta=(q.Centre(Min(leg.end,d+8))-p.pos).normalized*Dt*3.5f;
-            float limitSide=r.width*.5f-.55f+apron;
-            if(Abs(side)>limitSide && side*Vector2.Dot(delta,Valley.Right(tangent))>0)
+            if(manual || p.skid>0 || p.plume>0) p.CheckStop(stopping,v,Dt);
+            float limitSide=r.width*.5f-.55f;
+            if(!direct && Abs(side)>limitSide && side*Vector2.Dot(delta,Valley.Right(tangent))>0)
                 delta-=Valley.Right(tangent)*Vector2.Dot(delta,Valley.Right(tangent));
             p.pos+=delta;
             Contact(p,r,d,race);
