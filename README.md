@@ -2,9 +2,9 @@
 
 Build a ski resort in Austria’s Glemmtal, then ski or snowboard down the pistes you designed.
 
-**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.73.0-beta.7300/Alpenglow-0.73.0-7300-arm64.zip)** · Apple Silicon · macOS 12+ · 223 MiB
+**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.74.0-beta.7400/Alpenglow-0.74.0-7400-arm64.zip)** · Apple Silicon · macOS 12+ · 223 MiB
 
-[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.73.0-beta.7300) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
+[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.74.0-beta.7400) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
 
 ![A snowboarder follows fresh tracks down to Saalbach, with the river and village below](.github/screenshots/saalbach.jpg)
 
@@ -28,11 +28,15 @@ Try **Wild Twelve → Park → Sunset** for jumps. Hold Shift at takeoff to spin
 | Tuck / brake | W / S | ↑ / ↓ |
 | Spin at takeoff | Left Shift | Right Shift |
 
-Press **C** to change camera, **R** to retry or **Space** to pause. In the resort, press **?** for the field guide or **P** to take a postcard like the one above.
+In solo Free ski, press **C** to cycle between Chase, Helmet and Wide. Helmet leans with the rider. Choose **Direct steering** to hold your heading when you release the turn. Steer back onto the piste within 24 m of the edge. Press **R** to retry or **Space** to pause.
+
+After 17:00, open **Play → Groom a piste**. Choose **Drive the AG 660** during an active pass. Press **C** to switch between the cab and chase views. **Esc** hands control back to the operator.
+
+In the resort, press **?** for the field guide or **P** to take a postcard like the one above.
 
 ## Install on Mac
 
-1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.73.0-beta.7300). Check its SHA-256 checksum against the release notes.
+1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.74.0-beta.7400). Check its SHA-256 checksum against the release notes.
 2. Unzip it and move **Alpenglow Season** to Applications before opening it.
 
 > [!IMPORTANT]
