@@ -103,8 +103,22 @@ Button.piste-step { width: 38px; height: 35px; font-size: 24px; padding: 0; }
 .ski-time .swatch { margin-top: 8px; }
 .ski-tools { position: absolute; bottom: 17px; left: 0; right: 0; }
 .ski-tools .tray { padding: 8px; }
+.ski-tools.helmet-tools { top: 17px; bottom: auto; right: 18px; left: auto; }
 .ski-flash { padding: 9px 16px; border-radius: 12px; font-size: 20px; color: var(--gold); margin-bottom: 30%; }
-.ski-help { position: absolute; bottom: 91px; left: 50%; translate: -50% 0; padding: 8px 13px; border-radius: 10px; }
+.ski-help, .ski-goal {
+    position: absolute; bottom: 91px; left: 50%; translate: -50% 0;
+    flex-direction: row; align-items: center; justify-content: center;
+    border-radius: 13px; padding: 9px 5px; max-width: 97%; flex-wrap: wrap;
+}
+.ski-goal { bottom: 146px; padding: 6px 12px; color: var(--gold); }
+.ski-command { margin: 2px 9px; align-items: center; }
+.ski-command .ski-keycap {
+    background-color: #e3f0f8; color: #142f45; border-radius: 5px;
+    min-width: 23px; height: 24px; padding: 0 6px; margin-right: 3px;
+    border-bottom-width: 2px; border-bottom-color: #8eaebf;
+    -unity-text-align: middle-center; font-size: 13px;
+}
+.ski-verb { font-size: 14px; margin-left: 4px; color: var(--frost); }
 .split-seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background-color: #122335; }
 Button.menu-link .grow .mini { margin-top: 2px; }
 .intro-caption { position: absolute; right: 3.8%; bottom: 5%; padding: 11px 16px; border-radius: 11px; }
@@ -340,3 +354,15 @@ Button.ticket:hover { background-color: #fff1cd; }
 .directory .unity-scroll-view { flex-grow: 0; margin-top: 6px; margin-bottom: 6px; }
 .directory Button.menu-link { min-height: 52px; }
 .directory Button.menu-link Label.bold { font-size: 13px; }
+
+/* AG 660 instruments */
+.cab-top { position: absolute; top: 16px; left: 0; right: 0; align-items: center; }
+.cab-tools { padding: 7px 8px 7px 18px; }
+.cab-title { min-width: 154px; margin-right: 15px; }
+.cab-bottom { position: absolute; bottom: 9px; left: 0; right: 0; align-items: center; }
+.cab-meter { background-color: #0c202f; border-width: 2px; border-color: #3e5768;
+    border-radius: 12px; width: 162px; height: 75px; padding-bottom: 5px; }
+.cab-number { font-size: 34px; height: 40px; }
+.cab-brand { width: 230px; height: 75px; }
+.cab-logo { color: #e0ebf0; font-size: 19px; letter-spacing: 1px; }
+.cab-driven { padding: 8px 14px; }

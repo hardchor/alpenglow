@@ -13,7 +13,8 @@ namespace Alpenglow
         public const float SteeringLimit=2.35f;
         public float offset;
         [NonSerialized] public bool braking,controlled;
-        [NonSerialized] public float driven,driveSpeed;
+        [NonSerialized] public float driven,driveSpeed,groundSpeed;
+        [NonSerialized] public Vector2 previousPos,previousHeading;
         public int run, pass;
         public float before, metres, turn, backup, pause, stopped, turnFrom, travel, steer;
         public Vector2 pos,heading;
@@ -292,6 +293,10 @@ namespace Alpenglow
                 job.driveSpeed=held?(machine.brake?0:machine.tuck?7.2f:2.6f):job.Speed;
                 AdvanceMachine(job,held?machine.turn:0);
                 if(job.phase==WorkPhase.Depot) job.offset=0;
+                // Interpolate the cab and the blade from the same two simulation ticks.
+                job.previousPos=visible?pos:job.pos;
+                job.previousHeading=visible?dir:job.heading;
+                job.groundSpeed=visible && job.Visible?Vector2.Dot(job.pos-pos,job.heading)*Hz:0;
                 if(!visible || !job.Visible) continue;
                 job.travel+=Vector2.Dot(job.pos-pos,job.heading);
                 job.steer+=Vector2.SignedAngle(dir,job.heading)*Deg2Rad;

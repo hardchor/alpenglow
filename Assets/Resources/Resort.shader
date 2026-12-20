@@ -9,6 +9,9 @@ Shader "Alpenglow/Resort"
         [Normal] _BumpMap("Normal",2D)="bump" {}
         _Cull("Cull",Float)=2
         _KitMode("Model group",Float)=0
+        [HideInInspector] _WriteDepth("Depth",Float)=1
+        [HideInInspector] _Src("Source blend",Float)=1
+        [HideInInspector] _Dst("Destination blend",Float)=0
         _Style1("Clothes 1",2D)="white" {}
         _Style2("Clothes 2",2D)="white" {}
         _Style3("Clothes 3",2D)="white" {}
@@ -33,9 +36,11 @@ Shader "Alpenglow/Resort"
             float4x4 _KitToVehicle;
         CBUFFER_END
         float _RecentSnow;
+        // Match ModelBank.Surface. Snow cover is shared with rigid scenery.
+        #define SPRUCE_MODE 9
         float3 PineWind(float3 world)
         {
-            if(_KitMode!=1) return world;
+            if(_KitMode!=SPRUCE_MODE) return world;
             float3 root=TransformObjectToWorld(float3(0,0,0));
             float3 offset=world-root;
             float tip=saturate(offset.y*.082);
@@ -73,6 +78,8 @@ Shader "Alpenglow/Resort"
         Pass
         {
             Tags { "LightMode"="UniversalForward" }
+            ZWrite [_WriteDepth]
+            Blend [_Src] [_Dst]
             HLSLPROGRAM
             #pragma target 3.5
             #pragma vertex vert
@@ -93,7 +100,7 @@ Shader "Alpenglow/Resort"
                 o.vehicle=mul(_KitToVehicle,v.p).xyz;
                 // Two-sided spruce boughs share the same world-space root at
                 // every detail level. Keep the snow and needles in one batch.
-                if(_KitMode==1 && _Cull==0)
+                if(_KitMode==SPRUCE_MODE && _Cull==0)
                 {
                     float3 root=TransformObjectToWorld(float3(0,0,0));
                     float seed=hash22(floor(root.xz*4+.5));
@@ -124,7 +131,7 @@ Shader "Alpenglow/Resort"
                     }
                 }
                 // Keep pillars, seals and mullions. Restore the original glazing in the distance.
-                if(_KitMode==2 || _KitMode==3)
+                if(_KitMode==2 || _KitMode==3 || _KitMode==8)
                 {
                     float3 p=i.vehicle;
                     float dist=distance(_WorldSpaceCameraPos,i.world);
@@ -142,7 +149,27 @@ Shader "Alpenglow/Resort"
                     {
                         bool pane=(abs(p.x)>1.33 && abs(p.x)<1.413 && abs(p.z)>.072 && abs(p.z)<.855) ||
                             (abs(p.z)>1.36 && abs(p.z)<1.439 && abs(p.x)<.859);
-                        if(pane && p.y> -3.064 && p.y< -1.87)
+                        pane=pane && p.y> -3.064 && p.y< -1.87;
+                        if(_KitMode==8)
+                        {
+                            if(!pane || dist>61) discard;
+                            // One coloured reflection on the outer face of each door.
+                            // The distant opaque shell replaces it as occupants fade.
+                            if(abs(p.x)>1.33 && abs(p.x)<1.38) discard;
+                            float3 sight=normalize(_WorldSpaceCameraPos-i.world);
+                            float3 normal=normalize(i.n);
+                            float grazing=pow(1-saturate(abs(dot(sight,normal))),3);
+                            float sky=smoothstep(-.19,.25,reflect(-sight,normal).y);
+                            float rim=1-smoothstep(0,.15,min(-1.87-p.y,p.y+3.064));
+                            float stripe=abs(p.y+2.32+.36*(abs(p.x)>1.33?p.z:p.x));
+                            float sheen=1-smoothstep(.04,.20,stripe);
+                            half3 tint=lerp(half3(.028,.115,.18),half3(.17,.37,.53),sky);
+                            tint+=half3(.24,.34,.39)*(sheen*.54+grazing);
+                            tint*=lerp(1,.32,_AlpDusk);
+                            float opacity=(.39+.29*grazing+.12*rim+.09*sheen)*(1-smoothstep(36,61,dist));
+                            return half4(aerial(tint,i.world),opacity);
+                        }
+                        if(pane)
                         {
                             if(dist<=36) discard;
                             coverage(smoothstep(36,61,dist),i.clip.xy);
@@ -167,14 +194,14 @@ Shader "Alpenglow/Resort"
                 half3 normal=UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap,sampler_BaseMap,i.uv));
                 half3 side=i.tangent.w*cross(i.n,i.tangent.xyz);
                 half3 n=normalize(i.n*normal.z+i.tangent.xyz*normal.x+side*normal.y)*IS_FRONT_VFACE(face,1,-1);
-                if(_KitMode==1 && _Cull==0)
+                if(_KitMode==SPRUCE_MODE && _Cull==0)
                 {
                     half needles=smoothstep(.002,.026,rgb.g-rgb.r)*(1-smoothstep(.11,.38,rgb.g));
                     half exposed=saturate(n.y*.6+.56);
                     half3 bough=lerp(half3(.81,.9,1),half3(1,.995,.98),exposed);
                     rgb*=lerp(bough,i.coat.rgb*1.23,needles)*i.coat.a;
                 }
-                if(_RecentSnow>0 && (_KitMode==1 || (_KitMode==6 && i.coat.a>.5)))
+                if(_RecentSnow>0 && (_KitMode==1 || _KitMode==SPRUCE_MODE || (_KitMode==6 && i.coat.a>.5)))
                 {
                     float drift=.12*sin(i.world.x*2.7+sin(i.world.z*3.1))+.09*cos(i.world.z*2);
                     half cover=smoothstep(.57-.32*_RecentSnow,.97-.31*_RecentSnow,n.y+drift)*smoothstep(0,.78,_RecentSnow);

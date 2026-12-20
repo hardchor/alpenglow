@@ -39,7 +39,7 @@ namespace Alpenglow
                     p.y+=c.Rise;
                     if(Abs(positions[i].y-p.y)>.002f) shape=true;
                     positions[i]=p;
-                    var color=new Color32((byte)(255*c.Ridges*c.edge),(byte)(255*c.icy),(byte)(255*c.rough),(byte)(255*c.bare));
+                    var color=new Color32((byte)(255*c.Ridges),(byte)(255*c.icy),(byte)(255*c.rough),(byte)(255*c.bare));
                     if(!surface && !colors[i].Equals(color)) surface=true;
                     colors[i]=color;
                     // Triangles share vertices across a tile boundary. Only
@@ -115,7 +115,7 @@ namespace Alpenglow
                 for(int i=0;i<n;i++)
                 {
                     var c=tile.cells[i];
-                    tile.lanes[i]=c.lane;
+                    tile.lanes[i]=new Vector2(c.lane.x,c.inset);
                     tile.basePositions[i]=map.Ground(c.p,Snowpack.Skin);
                 }
                 var mesh=tile.mesh;

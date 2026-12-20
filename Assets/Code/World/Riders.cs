@@ -122,7 +122,7 @@ namespace Alpenglow
                     active.Add(p,actor);
                 }
                 var jump=Jump.Pose(p,blend);
-                if(p.mode==Activity.Ski && p.speed>3 && !jump.flying) Spray(p,point,jump.landing);
+                if(p.mode==Activity.Ski && (p.speed>3 || p.plume>.01f) && !jump.flying) Spray(p,point,jump.landing);
                 var pos=Pos(p,blend);
                 var dir=Direction(p,blend);
                 var chair=p.mode==Activity.Lift?g.Chair(p.Leg.lift):null;
@@ -137,6 +137,7 @@ namespace Alpenglow
                 if(p.mode==Activity.Ski)
                     rotation=jump.flying?FlightPitch(dir,p.speed,jump):SkiContact.Balance(rotation,p.bank,p.Wedge);
                 float distance=chair==null?0:Travel(p,chair,blend);
+                if(chair!=null) rotation=Wind.Tilt(chair,p.seatCode)*Face(chair.cable.Uphill);
                 // Keep the soles on the tread until clear of the terminal.
                 if(chair==null && (p.mode==Activity.Unload || p.mode==Activity.Queue && p.loading))
                 {
@@ -165,7 +166,8 @@ namespace Alpenglow
                         rotation=Quaternion.AngleAxis(spin,Vector3.up)*rotation;
                     }
                 }
-                actor.Show(g,p,blend,clock,Beat,point,rotation,height,chair,distance,plaza,snow,jump,Dance(g,p));
+                actor.Helmet(Helmet && p.technique!=null);
+                actor.Show(g,p,blend,clock,floorBeat,point,rotation,height,chair,distance,plaza,snow,jump,Dance(p));
                 if(walking && height>.055f)
                 {
                     float ageScale=GuestScale(p);

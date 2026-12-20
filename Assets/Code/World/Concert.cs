@@ -4,6 +4,38 @@ using Role=Alpenglow.AlpenglowStage.Role;
 
 namespace Alpenglow
 {
+    // A profile keeps its footwork and preferred arm across camera changes.
+    // The lower body shares a sampled clip. Each guest adds their own accents.
+    internal readonly struct DanceStep
+    {
+        public const int Count=12;
+        public readonly int slot,move;
+        public readonly float beat,energy,sway,pulse,accent,lead;
+        public static int Slot(Visitor guest) => (int)((uint)(guest.profile>0?guest.profile:guest.id)%Count);
+        public static float Footwork(int slot,float clock)
+        {
+            // Four groups per clip. Some step on the offbeat, some in double time.
+            float offset=(slot/3) switch { 0=>0,1=>1.48f,2=>.07f,_=>1.88f };
+            return clock*(slot>=6?2:1)+offset;
+        }
+        public DanceStep(Visitor guest,float clock)
+        {
+            int id=guest.profile>0?guest.profile:guest.id;
+            uint seed=unchecked((uint)id*2654435761u);
+            slot=Slot(guest);
+            beat=Footwork(slot,clock);
+            float personal=clock+((seed>>8)&15)*.027f-.2f;
+            float phrase=personal+((seed>>16)&7);
+            move=((Mathf.FloorToInt(phrase/8)+(int)(seed>>24))%5+5)%5;
+            lead=(seed&1)==0?1:-1;
+            energy=.48f+.5f*((seed>>12)&7)/7;
+            sway=Mathf.Sin(Mathf.PI*personal)*lead;
+            pulse=.5f+.5f*Mathf.Cos(2*Mathf.PI*personal);
+            float into=Mathf.Repeat(phrase,8);
+            accent=Mathf.SmoothStep(0,1,Mathf.Min(into,8-into)/1.25f);
+        }
+    }
+
     internal sealed partial class AlpineWorld
     {
         sealed class Performer
@@ -37,7 +69,7 @@ namespace Alpenglow
         }
 
         readonly MotionLibrary stageLibrary=Resources.Load<MotionLibrary>("StageLibrary");
-        readonly Performer[] cast=new Performer[9], dancers=new Performer[3];
+        readonly Performer[] cast=new Performer[9], dancers=new Performer[DanceStep.Count];
         static readonly string[] terraceIds={"TerracePaulsA","TerracePaulsB","TerraceBurgisA","TerraceBurgisB","TerraceJoshsA","TerraceJoshsB"};
         static readonly string[] danceIds={"FloorSwing","FloorShuffle","FloorGroove"};
         bool playing,hold;
@@ -46,6 +78,7 @@ namespace Alpenglow
         int songIndex;
         AlpenglowStage drummer;
         public float Beat {get;set;}
+        float floorBeat;
 
         public void Music(bool audible,bool paused,double position,float bpm,int track)
         {
@@ -56,6 +89,15 @@ namespace Alpenglow
             tempo=bpm;
             songIndex=track;
             Beat=audible?(float)(seconds*tempo/60):0;
+            // Keep a quiet dance floor moving when the camera leaves earshot.
+            // Rejoin the nearest beat without jumping poses on unmute or seek.
+            float dt=Mathf.Min(Time.unscaledDeltaTime,.08f);
+            floorBeat+=dt*(audible?tempo/60:2);
+            if(audible)
+            {
+                float error=Mathf.Repeat(Beat-floorBeat+.5f,1)-.5f;
+                floorBeat+=Mathf.Clamp(error,-dt*.72f,dt*.72f);
+            }
         }
 
         void Sample(Performer actor,Season g,bool first)
@@ -65,14 +107,14 @@ namespace Alpenglow
                 first?0:Time.unscaledDeltaTime);
         }
 
-        Dictionary<string,Transform> Dance(Season g,Visitor guest)
+        Dictionary<string,Transform> Dance(Visitor guest)
         {
             if(!guest.Parked) return null;
-            int slot=guest.id%3;
-            var actor=dancers[slot]??=new Performer(root,stageLibrary.Find(danceIds[slot]),Role.Guest,slot);
-            if(actor.sampled!=Time.frameCount)
+            int slot=DanceStep.Slot(guest);
+            var actor=dancers[slot]??=new Performer(root,stageLibrary.Find(danceIds[slot%3]),Role.Guest,slot);
+            if(actor.sampled!=Time.frameCount && (!hold || actor.sampled<0))
             {
-                Sample(actor,g,actor.sampled<0);
+                actor.player.Floor(DanceStep.Footwork(slot,floorBeat),songIndex,actor.sampled<0?0:Time.unscaledDeltaTime);
                 actor.sampled=Time.frameCount;
             }
             return actor.pose;

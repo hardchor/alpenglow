@@ -83,7 +83,7 @@ namespace Alpenglow
             return offsets;
         }
 
-        Batch Fit(Piece piece,Matrix4x4 pose,float extra)
+        Batch Fit(Piece piece,Matrix4x4 pose,float extra,float grade)
         {
             var key=(piece.batch,pose);
             if(fitted.TryGetValue(key,out var existing)) return existing;
@@ -106,7 +106,15 @@ namespace Alpenglow
                 else if(paving || piece.part==Part.Pen)
                     point.y+=valley.Height(new Vector2(point.x,point.z))-origin.y;
                 else
+                {
                     point.y+=extra*Clamp01((point.y-origin.y-2.36f)/4.86f);
+                    // Tilt just the bearing blocks and twin rails, leaving the
+                    // mast, crosshead, walkway and ladder plumb.
+                    var local=piece.local.MultiplyPoint3x4(positions[i]);
+                    if(Abs(local.x)>2.2f && Abs(local.x)<3.15f && local.y>9.89f &&
+                        local.y<10.35f && Abs(local.z)<1.18f)
+                        point.y+=local.z*grade;
+                }
                 positions[i]=fromWorld.MultiplyPoint3x4(point);
             }
             batch.mesh.vertices=positions;

@@ -40,7 +40,7 @@ namespace Alpenglow
             var turns=Box(Root,"ski-pad row dark capture");
             var pace=Box(Root,"ski-pad row dark capture");
             turns.style.left=pace.style.right=21;
-            if(Manual) turns.style.bottom=pace.style.bottom=104;
+            if(Manual) turns.style.bottom=pace.style.bottom=Driving?14:104;
             void Key(VisualElement row,string text,string hint,int flag)
             {
                 if(row.childCount>0) Gap(row);

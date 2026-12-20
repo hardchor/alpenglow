@@ -134,6 +134,14 @@ namespace Alpenglow
             Open("Follow");
         }
         public bool Driving => Manual && watch==Watch.Crew && Game.AfterHours;
+        bool chaseMachine;
+        public bool InCab => Driving && !chaseMachine && Game.Job(watchId)?.Visible==true;
+        void SwitchMachineCamera()
+        {
+            chaseMachine=!chaseMachine;
+            followYaw=0; followRange=17; followPitch=25;
+            snapView=needsHud=true;
+        }
         void ControlSkier()
         {
             if(watch==Watch.Crew)
@@ -145,9 +153,9 @@ namespace Alpenglow
                 {
                     Paused=false; Rate=1; fastDay=nightRate=0;
                     followYaw=0; followRange=17; followPitch=25;
-                    Notify("A / D steer    W throttle    S brake    C hand back");
+                    chaseMachine=false;
                 }
-                needsHud=true;
+                snapView=needsHud=true;
                 return;
             }
             if(Following==null) Follow();
@@ -309,6 +317,19 @@ namespace Alpenglow
             float dt=Min(Time.unscaledDeltaTime,.1f);
             EaseWheel(dt,snap || snapView);
             world.Subject=null;
+            var driver=Driving?Game.Job(watchId):null;
+            bool inside=InCab;
+            if(world.InsideCab!=(inside?driver:null)) needsHud=snapView=true;
+            world.Driver=driver;
+            world.InsideCab=inside?driver:null;
+            if(inside)
+            {
+                centre=driver.pos;
+                world.Subject=Game.Terrain.Ground(centre,1.55f);
+                world.CabCamera(Game,driver,Paused?1:Clamp01((float)pending));
+                snapView=false;
+                return;
+            }
             if(Race?.free==true)
             {
                 SkiCamera(snap||snapView);

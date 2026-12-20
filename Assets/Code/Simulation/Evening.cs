@@ -67,14 +67,48 @@ namespace Alpenglow
             Notify(clubs[club].apres+"    Cover starts at 15:00");
             return true;
         }
+        // Pockets of two or three with open sight lines to the band. Keep
+        // the original ten rack reservations and a gap in front of the steps.
+        static readonly Vector2[][] floors={
+            new Vector2[]{new(4.83f,1.67f),new(3.32f,1.45f),new(.81f,3.35f),new(-1.85f,1.63f),new(-4.6f,2.4f),
+                new(4.13f,3.12f),new(1.84f,4.52f),new(-.54f,2.38f),new(-2.35f,3.57f),new(-4.78f,4.17f)},
+            new Vector2[]{new(4.62f,2.34f),new(3.27f,1.54f),new(.87f,2.85f),new(-2.76f,1.65f),new(-4.17f,2.36f),
+                new(3.08f,3.32f),new(.36f,4.18f),new(-1.56f,3.01f),new(-2.72f,4.56f),new(-4.28f,3.79f)},
+            new Vector2[]{new(4.97f,2.45f),new(3.41f,1.83f),new(.42f,3.25f),new(-2.72f,2.11f),new(-4.17f,1.59f),
+                new(4.56f,3.84f),new(2.65f,3.24f),new(-.83f,4.13f),new(-3.8f,3.12f),new(-4.98f,4.65f)}
+        };
         public Vector2 Terrace(int index,int slot)
         {
             var b=clubs[index];
-            return Valley.Local(b.at,Valley.Forward(b.yaw),-((slot%5-2)*2.22f+(slot>=5?.41f:0)),
-                b.scale*8.83f+1.96f+(slot>=5?2.36f:0));
+            var point=floors[index][slot];
+            return Valley.Local(b.at,Valley.Forward(b.yaw),point.x,b.scale*8.83f+point.y);
         }
 
-        // Pair the two rows of dancers with the nearest side of the chalet steps.
+        // Look for someone actually dancing nearby. A lone guest watches
+        // the band. A group opens towards the stage from time to time.
+        void FaceCrowd(Visitor p)
+        {
+            int id=p.profile>0?p.profile:p.id;
+            int phrase=FloorToInt((p.time+id%7)/(5.6f+.61f*(id%5)));
+            var target=StageCentre;
+            if((phrase+id)%4!=0)
+            {
+                float best=3.45f*3.45f;
+                foreach(var q in s.people)
+                {
+                    if(q==p || q.party!=p.party || !q.Dancing) continue;
+                    float score=(q.pos-p.pos).sqrMagnitude;
+                    if(score>3.45f*3.45f) continue;
+                    if(p.group!=0 && q.group==p.group) score*=.52f;
+                    if(score>=best) continue;
+                    target=q.pos;
+                    best=score;
+                }
+            }
+            float angle=Valley.Yaw(target-p.pos)+13*Sin(id*2.7f)+9*Sin(p.time*.91f+id);
+            p.heading=Valley.Forward(MoveTowardsAngle(Valley.Yaw(p.heading),angle,Dt*106));
+        }
+
         public const float RackSeconds=.9f;
         public Vector3 Rack(int club,int seat)
         {
@@ -177,7 +211,7 @@ namespace Alpenglow
             float left=Min(p.recovery-p.time,(LastDance-s.tick)*Dt);
             // Allow 0.28 s to accelerate to walking pace and 0.8 s to turn
             // and step clear of the raised deck before resuming the trip.
-            if(p.rack==RackStep.None && left<=RackSeconds+.28f+.8f+Dist(spot,RackStop(p.party,p.seat))/2.6f)
+            if(p.rack==RackStep.None && left<=RackSeconds+.28f+.8f+Dist(p.pos,RackStop(p.party,p.seat))/2.6f)
             {
                 p.rack=RackStep.ToRack;
                 p.rackTime=0;
@@ -196,7 +230,9 @@ namespace Alpenglow
                 if(AtRack(p,RackStep.Collect)) p.rack=RackStep.StepAway;
                 return;
             }
-            p.heading=Valley.Forward(MoveTowardsAngle(Valley.Yaw(p.heading),Valley.Yaw(StageCentre-p.pos),Dt*370));
+            // Ease into the new space on older saves without moving the rack.
+            p.pos=Vector2.MoveTowards(p.pos,spot,.54f*Dt);
+            FaceCrowd(p);
         }
     }
 }

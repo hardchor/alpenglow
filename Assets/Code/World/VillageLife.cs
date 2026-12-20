@@ -35,8 +35,10 @@ namespace Alpenglow
             {
                 var l=g.Chair(p.Leg.lift);
                 if(l.type=="gondola") return CabinSeat(p,l,blend,out _,out _);
-                var sole=l.cable.PassengerAt(p.seat,Travel(p,l,blend),out _);
-                return sole+Vector3.up*.87f;
+                float d=Travel(p,l,blend);
+                var seat=l.cable.PassengerAt(p.seat,d,out _)+Vector3.up*.87f;
+                var grip=l.cable.Carrier(d,out _);
+                return grip+Wind.Tilt(l,p.seatCode)*(seat-grip);
             }
             if(p.mode==Activity.Break)
             {
@@ -136,9 +138,9 @@ namespace Alpenglow
             {
                 var chair=g.Chair(p.Leg.lift);
                 var sole=chair.cable.PassengerAt(p.seat,Travel(p,chair,blend),out float sit);
-                at=sole+Vector3.up*(.87f*Lerp(size,1,sit));
+                at+=Vector3.up*(.87f*(size-1)*(1-sit));
                 pose+="Seated";
-                rot=Face(chair.cable.Uphill);
+                rot=Wind.Tilt(chair,p.seatCode)*Face(chair.cable.Uphill);
                 float swing=SmoothStep(0,1,(sole.y-map.Height(p.pos)-.16f)/1.1f)*sit;
                 float kick=time*2.56f+p.id;
                 gesture=new Vector4(Sin(kick)*swing,Sin(kick-.96f)*swing,1-sit,look*sit);
@@ -154,14 +156,14 @@ namespace Alpenglow
             else if(p.Parked)
             {
                 ParkGear(g,p);
-                float beat=Beat*PI+(p.id%2)*PI+(p.id%7-3)*.075f;
-                int style=p.id%3;
+                var rhythm=new DanceStep(p,floorBeat);
+                int style=rhythm.slot%3;
                 pose="Dancer"+(style+1);
-                float sway=Sin(beat-.35f);
-                float accent=Sin(beat*2-.45f);
+                float swing=Sin(rhythm.beat*PI);
+                float punch=rhythm.accent*(2*rhythm.pulse-1);
                 rot=Slope(p.pos,dir);
-                gesture=new Vector4(style==0?.58f*sway+.25f*accent:Sin(beat-.77f)*.8f,
-                    style==2?.59f*accent:-.82f*Sin(beat-.23f),sway,.67f*accent+.26f*sway);
+                gesture=new Vector4(.84f*swing+.45f*punch,-.9f*swing+.56f*punch,
+                    .7f*rhythm.sway+.38f*swing,punch+.25f*swing)*rhythm.energy;
                 if(!p.Dancing)
                 {
                     // This guest is between the rack and the dance floor.

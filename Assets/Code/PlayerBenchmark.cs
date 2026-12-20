@@ -5,6 +5,8 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace Alpenglow
 {
@@ -21,6 +23,71 @@ namespace Alpenglow
             public bool focused;
         }
 
+        IEnumerator PanTest(string folder,WaitForEndOfFrame end)
+        {
+            SunriseTrip();
+            if(!Visiting) { Application.Quit(1); yield break; }
+            while(Game.s.people.Count<220 && Game.Spawn(invited:true)!=null) { }
+            var lift=Game.Chair(Game.net.trips[0].First);
+            Open(null);
+            CentreOn(lift.bottom,240,0,49);
+            Speed(1);
+            InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+            var keys=InputSystem.AddDevice<Keyboard>();
+            var csv=new StringBuilder("phase,ms,stepX,stepZ,ticks,guests,focused\n");
+            void Record(string phase,double before,Vector2 delta,long ticks)
+            {
+                csv.AppendLine(FormattableString.Invariant($"{phase},{(Now()-before)*1000:F3},{delta.x:F3},{delta.y:F3},{Game.s.elapsed-ticks},{Game.s.people.Count},{Application.isFocused}"));
+            }
+            double Now()=>Time.realtimeSinceStartupAsDouble;
+            double start=Now();
+            while(Now()-start<5) yield return end;
+            Speed(8);
+            // Queue both edges of a tap before Unity polls again. A new
+            // press at this range should move at most 240 * .72 / 60 m.
+            bool passed=true;
+            var probes=new[]{Key.W,Key.None,Key.D,Key.A,Key.None,Key.RightArrow,Key.None,Key.None};
+            for(int i=0;i<probes.Length;i++)
+            {
+                var old=centre;
+                long ticks=Game.s.elapsed;
+                double before=Now();
+                if(i==0 || i==2) System.Threading.Thread.Sleep(125);
+                var key=probes[i];
+                if(key!=Key.None) InputSystem.QueueStateEvent(keys,new KeyboardState(key));
+                if(key!=Key.D && key!=Key.A) InputSystem.QueueStateEvent(keys,new KeyboardState());
+                yield return end;
+                var delta=centre-old;
+                Record("probe"+i,before,delta,ticks);
+                passed&=delta.magnitude<=2.89f && (key switch {
+                    Key.W => delta.y>0, Key.A => delta.x<0,
+                    Key.D or Key.RightArrow => delta.x>0, _ => delta==Vector2.zero
+                });
+            }
+            Debug.Log($"Pan probes {Screen.width} x {Screen.height} at {Screen.currentResolution.refreshRateRatio.value} Hz, {Game.s.people.Count} guests, passed={passed}");
+            foreach(int speed in new[]{1,8})
+            {
+                Speed(speed);
+                CentreOn(lift.bottom,240,0,49);
+                start=Now();
+                int direction=-1;
+                while(Now()-start<12)
+                {
+                    var old=centre;
+                    long ticks=Game.s.elapsed;
+                    double before=Now();
+                    int next=(int)((before-start)*2+.5)%2;
+                    if(next!=direction) InputSystem.QueueStateEvent(keys,new KeyboardState(next==0?Key.D:Key.A));
+                    direction=next;
+                    yield return end;
+                    Record(speed==1?"1":"8",before,centre-old,ticks);
+                }
+            }
+            InputSystem.RemoveDevice(keys);
+            File.WriteAllText(Path.Combine(folder,"Pan.csv"),csv.ToString());
+            Application.Quit(passed?0:1);
+        }
+
         IEnumerator Start()
         {
             if(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ALPENGLOW_PLAYTEST")) ||
@@ -32,6 +99,11 @@ namespace Alpenglow
             var samples=new FrameSample[15000];
             var end=new WaitForEndOfFrame();
             yield return end;
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-alpenglowPan")>=0)
+            {
+                yield return PanTest(folder,end);
+                yield break;
+            }
             string file=Path.Combine(folder,"Benchmark.txt");
             File.WriteAllText(file,$"Alpenglow {Application.version} · {SystemInfo.graphicsDeviceName} · {SystemInfo.graphicsDeviceType} · "+
                 $"{Screen.width} x {Screen.height} at {Screen.currentResolution.refreshRateRatio.value:0.##} Hz · {QualitySettings.names[QualitySettings.GetQualityLevel()]} · vSync {QualitySettings.vSyncCount} · target {Application.targetFrameRate}\n"+

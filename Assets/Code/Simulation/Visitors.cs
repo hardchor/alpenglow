@@ -31,6 +31,14 @@ namespace Alpenglow
         public float time, pace, speed, metres, bank, turn, tuck, push, phase, side, braking, nextMark;
         public Jump jump;
         [NonSerialized] public Technique technique;
+        [NonSerialized] public float skid,plume;
+
+        internal void CheckStop(bool brake,float speed,float dt)
+        {
+            skid=MoveTowards(skid,brake?1:0,dt*(brake?3.5f:4));
+            plume=Max(MoveTowards(plume,0,dt*1.72f),brake?skid*Clamp01(speed/9):0);
+        }
+
         [NonSerialized] public Jump lastJump;
         [NonSerialized] public SkiTrail trail;
         public float delay, wait, rideWait, slide, recovery, propulsion, stall, progress;
@@ -282,7 +290,7 @@ namespace Alpenglow
             var tangent=r.path.Direction(d);
             p.side=Clamp(Vector2.Dot(p.pos-r.path.Centre(d),Valley.Right(tangent)),-r.width*.42f,r.width*.42f);
             p.heading=tangent;
-            p.turn=p.bank=p.braking=p.push=p.tuck=p.slide=p.recovery=0;
+            p.turn=p.bank=p.skid=p.plume=p.braking=p.push=p.tuck=p.slide=p.recovery=0;
             p.speed=Clamp(p.speed,3,14);
             p.onSnow=true;
             p.nextMark=d;

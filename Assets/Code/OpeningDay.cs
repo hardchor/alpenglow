@@ -129,7 +129,7 @@ namespace Alpenglow
             CloseAlbum();
             watch=Watch.None; watchId=0; Race=null;
             replay=-1; fastDay=nightRate=0;
-            Rate=1; pending=0; dirty=false;
+            Rate=1; pending=deferred=0; dirty=false;
             Selected=Focused=0;
             Notice=null; toastUntil=0; noticeId=Game.Notices;
             nextSave=Time.unscaledTime+60;
@@ -240,6 +240,8 @@ namespace Alpenglow
             if(Game==null) return;
             Input();
             Simulate();
+            float blend=Paused?1:Clamp01((float)pending);
+            world.Wind.Update(Game,blend,Race?.ride);
             if(Page!="Menu") CameraUpdate(false);
             if(!Title)
             {
@@ -254,7 +256,7 @@ namespace Alpenglow
 #if UNITY_EDITOR
             double drawStart=Time.realtimeSinceStartupAsDouble;
 #endif
-            world.Draw(Game,Paused?1:Clamp01((float)pending),Race,replay,Following,forks.Count>0?forks[0]:default);
+            world.Draw(Game,blend,Race,replay,Following,forks.Count>0?forks[0]:default);
 #if UNITY_EDITOR
             DrawMillis=(float)((Time.realtimeSinceStartupAsDouble-drawStart)*1000);
 #endif
@@ -269,20 +271,24 @@ namespace Alpenglow
                 if(Page!="Menu") Overlay();
             }
         }
-        double lastFrame;
+        const double MaxCatchUp=.135, StepBudget=.007;
+        double lastFrame,deferred;
+        int deferredRate;
         void Simulate()
         {
             // At 60 Hz with vSync, summing the display's delta lost more than
             // a second per minute in a busy valley. Pay for the 30 Hz physics
             // ticks with elapsed time, still limiting catch-up after a stall.
             double now=Time.realtimeSinceStartupAsDouble;
-            float delta=lastFrame==0?0:Clamp((float)(now-lastFrame),0,.135f);
+            float delta=lastFrame==0?0:Clamp((float)(now-lastFrame),0,(float)MaxCatchUp);
             lastFrame=now;
 #if UNITY_EDITOR
             // Recording a fixed-rate clip can take longer than one physics tick
             // per frame. Use the capture clock only for these editor recordings.
             if(Time.captureDeltaTime>0 && Race?.free==true) delta=Time.captureDeltaTime;
 #endif
+            double carry=deferred;
+            deferred=0;
             if(Title) menuTime+=delta;
             if(Paused || capturing) return;
             if(Race!=null)
@@ -317,6 +323,7 @@ namespace Alpenglow
             // Debit real seconds per step. A frame crossing 07:00 or 08:00 cannot carry
             // automatic acceleration past the boundary.
             double remaining=delta;
+            if(carry>0 && EffectiveSpeed==deferredRate) remaining=Math.Min(MaxCatchUp,remaining+carry);
             Control control=Manual && Following?.mode==Activity.Ski?ReadControl(Following.id):default;
             Control machine=Driving?ReadControl(watchId):default;
             for(int i=0;i<270 && remaining>0;i++)
@@ -326,6 +333,15 @@ namespace Alpenglow
                 double interval=1d/(speed*Season.Hz);
                 double step=(1-pending)*interval;
                 if(remaining<step) { pending+=remaining/interval; break; }
+                // Leave time to render and poll input. Carry real seconds so
+                // the next tick still pays its own rate across dawn. Never
+                // interrupt a tick or build a long backlog under sustained load.
+                if(i>0 && Time.realtimeSinceStartupAsDouble-now>=StepBudget)
+                {
+                    deferred=remaining;
+                    deferredRate=speed;
+                    break;
+                }
                 remaining-=step;
                 pending=0;
                 bool quiet=Game.Quiet;

@@ -163,7 +163,7 @@ namespace Alpenglow
             drawnPage=Page;
             panelState=StateKey();
             reads.Clear(); scroll=null; body=null;
-            heldPads=0; gateTag=null; raceReadout=null;
+            wheelTick=null; heldPads=0; gateTag=null; raceReadout=null;
             nameField=null;
             Root.Clear();
             if(Title) TitleScreen();
@@ -174,7 +174,8 @@ namespace Alpenglow
                 if(Reviewing || quickSki && Race==null) Drawer();
                 else if(Race==null && Page!="Photo")
                 {
-                    Top();
+                    if(Driving) MachinePanel();
+                    else Top();
                     if(!IsTracking)
                     {
                         AddGuides();
@@ -183,7 +184,7 @@ namespace Alpenglow
                         else mapView=null;
                         if(Page!=null) Drawer();
                     }
-                    else FollowPanel();
+                    else if(!Driving) FollowPanel();
                 }
                 else if(Race!=null) RaceHud();
                 else PhotoHud();

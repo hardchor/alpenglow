@@ -213,7 +213,7 @@ namespace Alpenglow
             else if(race.ride!=null) Person(g,race.ride.passenger,1);
             else if(pastFinish)
             {
-                if(!Helmet) Person(g,race.rider,1);
+                Person(g,race.rider,1);
             }
             else
             {
@@ -228,7 +228,6 @@ namespace Alpenglow
                     {
                         var subject=replay>=0 && skier.GhostAt(replay,true)?skier.ghost:skier.rider;
                         if(replay<0) Tracks(subject);
-                        if(Helmet) return;
                         Person(g,subject,skier.finished || replay>=0?1:blend);
                     }
                     Show(race);

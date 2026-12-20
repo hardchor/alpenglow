@@ -152,8 +152,13 @@ namespace Alpenglow
                 Picture("speed"); yield return null;
                 Click("free-camera"); yield return wait;
                 Check(g.ChaseBlur==0,"helmet view stays clear");
+                var kit=g.RiderRoot(first.rider).GetComponentInChildren<SkinnedMeshRenderer>();
+                var tips=kit.sharedMesh;
+                Check(tips.name=="Helmet equipment" && tips.GetIndexCount(0)>0,"helmet keeps the skis");
+                Picture("helmet"); yield return null;
                 Click("free-camera"); yield return wait;
                 Check(g.ChaseBlur==0,"wide view stays clear");
+                Check(kit.sharedMesh.GetIndexCount(0)>tips.GetIndexCount(0),"wide restores the rider");
                 Click("free-camera"); yield return wait;
                 Check(g.ChaseBlur>0,"return to chase restores blur");
                 Click("free-pause"); yield return wait;
@@ -311,8 +316,10 @@ namespace Alpenglow
             Click("bid-high"); yield return wait;
             Check(game.s.career.bid>game.RivalBid,"broadcast pledge");
             g.Open("Career"); yield return wait;
-            Click("open-gates"); yield return wait;
-            Check(!g.Paused && game.s.opening && g.Page==null,"open gates");
+            Click("open-gates");
+            float openDeadline=Time.realtimeSinceStartup+2;
+            while(!game.s.opening && Time.realtimeSinceStartup<openDeadline) yield return null;
+            Check(!g.Paused && game.s.opening && g.Page==null,$"open gates paused={g.Paused} page={g.Page} opening={game.s.opening}");
             g.Open("Stories"); yield return wait;
             Click("start-class"); yield return wait;
             Check(g.Following?.Instructor==true,"follow Leni");

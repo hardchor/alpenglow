@@ -11,6 +11,19 @@ namespace Alpenglow
     {
         const int Stride=4096;
         readonly HashSet<int> occupied=new();
+        // Passengers often leave a bus in the same metre square. A* uses
+        // that square and the exact destination. Recheck the direct line
+        // from the actual feet before reusing a detour.
+        readonly Dictionary<(int origin,Vector2 to),Vector2[]> routes=new();
+        const int Side=8, Across=Stride/Side;
+        readonly bool[] nearObstacle=new bool[Across*Across];
+        static int Block(int key) => key/(Stride*Side)*Across+key%Stride/Side;
+        void Reset()
+        {
+            occupied.Clear();
+            routes.Clear();
+            Array.Clear(nearObstacle,0,nearObstacle.Length);
+        }
         readonly List<(int key,float cost)> frontier=new();
         readonly Dictionary<int,(float g,int prev)> best=new();
         static int Encode(int x,int y) => x+2048+(y+2048)*Stride;
@@ -23,12 +36,21 @@ namespace Alpenglow
                 for(int x=FloorToInt(p.x-radius);x<=p.x+radius;x++)
                 {
                     var q=new Vector2(x,y);
-                    if(test!=null ? test(q) : (q-p).sqrMagnitude<radius*radius) occupied.Add(Encode(x,y));
+                    if(test!=null ? !test(q) : (q-p).sqrMagnitude>=radius*radius) continue;
+                    int key=Encode(x,y);
+                    if(!occupied.Add(key)) continue;
+                    int block=Block(key);
+                    for(int j=-1;j<=1;j++)
+                        for(int i=-1;i<=1;i++)
+                        {
+                            int index=block+j*Across+i;
+                            if((uint)index<nearObstacle.Length) nearObstacle[index]=true;
+                        }
                 }
         }
         public void Set(Valley map,ResortData s)
         {
-            occupied.Clear();
+            Reset();
             foreach(var c in map.village) Add(c.at,c.radius*.93f+.6f);
             foreach(var b in s.buildings) if(b.type!="plaza") Add(b.pos,b.spec.size*.82f+.56f);
             foreach(var l in s.lifts)
@@ -41,7 +63,7 @@ namespace Alpenglow
         }
         public void ForMachines(Valley map,ResortData s)
         {
-            occupied.Clear();
+            Reset();
             const float swept=7.15f;
             foreach(var c in map.village) Add(c.at,c.radius+swept);
             foreach(var b in s.buildings) Add(b.pos,b.spec.size+swept);
@@ -56,7 +78,16 @@ namespace Alpenglow
         public bool Clear(Vector2 a,Vector2 b)
         {
             int steps=CeilToInt(Vector2.Distance(a,b)*2);
-            for(int i=1;i<=steps;i++) if(Blocked(Vector2.Lerp(a,b,(float)i/steps))) return false;
+            var d=b-a;
+            for(int i=1;i<=steps;i++)
+            {
+                float t=(float)i/steps;
+                int key=Encode(RoundToInt(a.x+d.x*t),RoundToInt(a.y+d.y*t));
+                // No obstacle in this block or its eight neighbours. The
+                // next seven metres cannot reach one, even after rounding.
+                if((uint)key<Stride*Stride && !nearObstacle[Block(key)]) i+=2*(Side-1);
+                else if(occupied.Contains(key)) return false;
+            }
             return true;
         }
 
@@ -98,9 +129,16 @@ namespace Alpenglow
         {
             var path=new List<Vector2>();
             if(Clear(from,to)) return path;
-            frontier.Clear(); best.Clear();
             int origin=Tile(from), closest=origin;
             float distance=Vector2.Distance(from,to);
+            if(routes.TryGetValue((origin,to),out var cached))
+            {
+                // An incomplete search only advances a guest if its closest
+                // point is closer than their precise starting position.
+                if(Vector2.Distance(cached[^1],to)<distance) path.AddRange(cached);
+                return path;
+            }
+            frontier.Clear(); best.Clear();
             bool startInside=Blocked(from);
             Push(origin,0);
             best[origin]=(0,origin);
@@ -118,9 +156,10 @@ namespace Alpenglow
                     {
                         if(x==0 && y==0) continue;
                         int k=current+x+y*Stride;
-                        if(occupied.Contains(k) && !leave) continue;
+                        bool blocked=occupied.Contains(k);
+                        if(blocked && !leave) continue;
                         float step=x==0 || y==0?1:1.414214f;
-                        float cost=g+step+(occupied.Contains(k)?2:0);
+                        float cost=g+step+(blocked?2:0);
                         if(best.TryGetValue(k,out var v) && v.g<=cost) continue;
                         best[k]=(cost,current);
                         Push(k,cost+1.09f*Vector2.Distance(Pos(k),to));
@@ -136,6 +175,8 @@ namespace Alpenglow
                 at=prev;
             }
             path.Reverse();
+            if(routes.Count>=256) routes.Clear();
+            routes[(origin,to)]=path.ToArray();
             return path;
         }
     }

@@ -94,7 +94,6 @@ namespace Alpenglow
                 },"bold mint");
                 Live(bio,()=>watch switch {
                     Watch.Crew=>Game.Job(watchId) is WorkOrder j?
-                        Driving?$"{j.Activity}    {j.driven:0.0} m    {j.Progress:P0}":
                         $"{j.Activity}    {j.pass+1}/{j.Count}    {j.Progress:P0}":"Shift complete",
                     Watch.Bus=>CoachStatus(),
                     Watch.Band=>Game.s.tick>=Season.LastDance?"Back at 08:00":TrackTitle+"    /    Until 23:00",
@@ -107,9 +106,8 @@ namespace Alpenglow
                 if(watch==Watch.Patrol) Control("Patrol",()=>Open("Patrol"));
                 if(watch==Watch.Crew)
                 {
-                    if(Game.AfterHours) Control(Driving?"Hand back":"Drive",ControlSkier,Driving?"chosen":"");
-                    if(Driving) SkiPads();
-                    else Control("Crew",()=>Open("Crew"));
+                    if(Game.AfterHours) Control("Drive",ControlSkier);
+                    Control("Crew",()=>Open("Crew"));
                 }
                 if(watch==Watch.Bus) Control("Transit",()=>Open("Transit"));
                 if(watch==Watch.Balloon) Control("Next",()=>Track(Watch.Balloon,(watchId+1)%3));

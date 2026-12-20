@@ -11,6 +11,7 @@ namespace Alpenglow
         // and carried skis. Bounds of the whole object include these props.
         static void CrowdSizes()
         {
+            DanceFloors();
             var game=Resort();
             var library=Resources.Load<MotionLibrary>("StageLibrary");
             Check(library && library.entries.Length==12,"stage library in player");
@@ -92,6 +93,50 @@ namespace Alpenglow
                 }
             }
             Debug.Log("PASS crowd heights, boot planes and parked lunch gear across three detail levels");
+        }
+
+        static void DanceFloors()
+        {
+            var game=Resort();
+            game.s.tick=7*Season.Hour;
+            game.s.opening=true;
+            game.s.people.Clear();
+            for(int club=0;club<3;club++)
+            for(int slot=0;slot<10;slot++)
+            {
+                int id=++game.s.visitorId;
+                var p=new Visitor{id=id,profile=id,party=club,seat=slot,board=slot%2==0,
+                    name="Guest",pos=game.RackStop(club,slot),nightOut=true};
+                p.Enter(Activity.ToParty);
+                game.s.people.Add(p);
+            }
+            game.Advance(6*Season.Hz);
+            game=Season.Restore(v,game.Save());
+            game.Advance(Season.Hz);
+            for(int club=0;club<3;club++)
+            {
+                Check(game.s.show.admissions[club]==10,"one admission per dancer at "+club);
+                float close=100,far=0;
+                var facing=Vector2.zero;
+                foreach(var p in game.s.people)
+                {
+                    if(p.party!=club) continue;
+                    Check(p.Dancing && p.Parked && v.Offset(p.pos)<-8.3f,"on the dance floor and clear of road "+p.id);
+                    facing+=p.heading;
+                    float nearest=100;
+                    foreach(var q in game.s.people)
+                        if(q!=p && q.party==club) nearest=Min(nearest,Vector2.Distance(p.pos,q.pos));
+                    close=Min(close,nearest);
+                    far=Max(far,nearest);
+                    p.recovery=p.time+6;
+                }
+                Check(close>1.35f && far-close>.15f,$"dance spacing at {club} from {close} to {far}");
+                Check(facing.magnitude<8,"guests turn towards each other at "+club);
+            }
+            game.Advance(6*Season.Hz-3);
+            Check(game.s.people.FindAll(p=>p.rack==RackStep.StepAway && !p.Parked).Count==30,
+                "every guest collects their equipment before departure");
+            Debug.Log("PASS dance floors, 30 admissions, spacing, headings, reload and pickup");
         }
 
         static void LunchGear(string id,int lod)

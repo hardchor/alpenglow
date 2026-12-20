@@ -47,6 +47,7 @@ namespace Alpenglow
         }
         partial void Overlay()
         {
+            wheelTick?.Invoke();
             if(Race!=null) { RaceOverlay(); return; }
             if(Title || Page=="Photo" || IsTracking || guides==null || Page=="Map") return;
             panelSize=Root.contentRect.size;

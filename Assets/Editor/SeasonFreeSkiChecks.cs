@@ -92,6 +92,27 @@ namespace Alpenglow
             var reload=Season.Restore(v,g.Save());
             Check(reload.s.runs.All(p=>p.records.Count==2),"personal bests loaded");
             var slope=s.runs.First(p=>p.plan==5);
+            foreach(bool board in new[]{false,true})
+            {
+                var trial=g.FreeSki(slope,board,false);
+                var p=trial.rider;
+                Check(p.speed==0,"stationary countdown");
+                trial.count=0;
+                for(int i=0;i<10;i++) trial.Step(new Control(-1,0,false,false));
+                Check(p.push>.75f && p.speed>0 && p.speed<4,"push from rest");
+                Check(trial.GhostAt(trial.Elapsed,true) && Abs(p.push-trial.ghost.push)<.01f,"replay launch");
+                p.speed=10;
+                p.heading=Valley.Forward(Valley.Yaw(p.heading)+24);
+                var heading=p.heading;
+                for(int i=0;i<28;i++) trial.Step(new Control(-1,0,false,false));
+                Check(Vector2.Angle(heading,p.heading)<.1f && trial.penalty==0,"neutral Direct holds world bearing");
+                for(int i=0;i<10;i++) trial.Step(new Control(-1,0,false,true));
+                Check(p.skid>.9f && p.plume>.3f,"loaded skid");
+                for(int i=0;i<60;i++) trial.Step(new Control(-1,0,false,true));
+                Check(p.speed==0 && p.plume==0 && p.push<.01f,"snow settles at rest");
+                for(int i=0;i<10;i++) trial.Step(new Control(-1,0,false,false));
+                Check(p.push>.75f && p.speed>0,"push after braking");
+            }
             var duel=g.FreeSki(slope,false,false,true,true);
             var other=duel.partner;
             Check(other.rider.board && !duel.rider.board && other.count==duel.count,"pair start");

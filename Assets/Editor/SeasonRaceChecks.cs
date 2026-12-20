@@ -49,7 +49,12 @@ namespace Alpenglow
                 Check(g.s.best.Count==1 && g.s.best[0].score==race.Score && race.GhostAt(1,true),"record");
                 var again=Season.Restore(v,g.Save());
                 var replay=again.Race(again.s.runs[0],i%2==1,true);
-                Check(replay.GhostAt(1) && replay.ghost.pos==race.ghost.pos,"replay restore");
+                // From rest the ghost can still be within the 1.9 m exclusion
+                // radius at one second. Test the saved sample and visibility separately.
+                Check(replay.Opponent!=null,"personal best restored");
+                bool shown=replay.GhostAt(1);
+                Check(replay.ghost.pos==race.ghost.pos &&
+                    shown==(Vector2.Distance(replay.rider.pos,race.ghost.pos)>=1.9f),"replay restore");
                 var startPos=replay.rider.pos;
                 replay.rider.pos=replay.ghost.pos;
                 Check(!replay.GhostAt(1),"personal best does not obscure rider");
