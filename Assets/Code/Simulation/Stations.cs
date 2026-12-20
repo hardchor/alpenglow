@@ -44,6 +44,11 @@ namespace Alpenglow
             var seat=ChairAnchor(c.seats,p.seat);
             return grip+Valley.Flat(Valley.Right(heading)*seat.x+heading*seat.z)+Vector3.up*seat.y;
         }
+        // Gondola riders carry their gear. Chairlift queues need room for
+        // tips and tails. Keep each guest's small variation stable on reload.
+        static float QueueGap(Route c,Visitor p) =>
+            (c.kind=="gondola"?1.02f:1.93f)+.03f*(p.id%5);
+
         void ApproachGate(Visitor p)
         {
             var l=Chair(p.Leg.lift);
@@ -66,10 +71,10 @@ namespace Alpenglow
             }
             var lane=l.lines[p.lane];
             float depth=16.75f;
-            if(lane.Count>0) depth=Max(depth,r.Pen(lane[^1].pos).y+3);
+            if(lane.Count>0) depth=Max(depth,r.Pen(lane[^1].pos).y+QueueGap(r,p));
             var pos=r.Station(r.LaneX(p.lane),depth);
             if(Abs(map.Offset(p.pos))>44 || Dist(p.pos,pos)<12) p.onSnow=true;
-            if(!Walk(p,pos,p.onSnow?3.82f*p.pace:2.26f*p.pace,.68f)) return;
+            if(!Walk(p,pos,p.onSnow?3.82f*p.pace:2.26f*p.pace,lane.Count>0?.2f:.68f)) return;
             p.onSnow=true;
             p.ticket=++s.tickets;
             p.wait=0; p.line=depth; p.speed=0;
@@ -170,14 +175,16 @@ namespace Alpenglow
                     {
                         var p=lane[rank];
                         if(release && rank<depth) p.loading=true;
-                        p.line=Max((p.loading?2.05f:5.75f)+rank*3,tail+3);
+                        bool gate=p.loading && rank<depth;
+                        // Close up to the reader as soon as the front group
+                        // moves through, without reserving their old rows.
+                        p.line=Max(gate?2.05f:5.75f,tail+QueueGap(c,p));
                         p.wait+=Dt;
                         l.waiting++;
                         l.longest=Max(p.wait,l.longest);
                         // Pass through our own reader first. From here on the
                         // actual feet determine readiness. A missed second row
                         // glides into the next position without changing origin.
-                        bool gate=p.loading && rank<depth;
                         var at=gate && c.Pen(p.pos).y<4.8f?c.Pickup(i+rank*c.Lanes):
                             c.Station(c.LaneX(i),gate?4.6f:p.line);
                         if(Walk(p,at,gate?4.75f:2.92f,.075f,true))
