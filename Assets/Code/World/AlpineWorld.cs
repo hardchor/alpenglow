@@ -88,14 +88,15 @@ namespace Alpenglow
             }
             if(cable && q!=null)
             {
-                Stick(q.bottom,9,color); Stick(q.top,9,color);
+                float post=q.Carpet?1:q.SurfaceLift?4:9;
+                Stick(q.bottom,post,color); Stick(q.top,post,color);
                 for(float d=0;d<q.span;d+=6)
                     mesh.Bar(q.Rope(d,out _),q.Rope(Min(q.span,d+4.4f),out _),.6f,color);
                 for(int i=1;i<q.masts.Length-1;i++)
                     Stick(q.Mast(i),q.masts[i]-map.Height(q.Mast(i)),color);
                 float width=q.PenWidth;
                 for(int j=-1;j<2;j+=2)
-                    mesh.Bar(map.Ground(q.Station(j*width,0),.3f),map.Ground(q.Station(j*width,16.75f),.3f),.55f,color);
+                    mesh.Bar(map.Ground(q.Station(q.QueueX+j*width,0),.3f),map.Ground(q.Station(q.QueueX+j*width,16.75f),.3f),.55f,color);
             }
             if(piste && q!=null)
             {
@@ -186,7 +187,7 @@ namespace Alpenglow
             // rider rather than that point in front of their skis.
             var tracked=race==null && watched!=null && (watched.PhysicallyHere || watched.mode==Activity.Lift)
                 && watched.mode!=Activity.Break?watched:null;
-            float chest=tracked?.mode==Activity.Lift && g.Chair(tracked.Leg.lift).type!="gondola"?.65f:1.52f;
+            float chest=tracked?.mode==Activity.Lift && g.Chair(tracked.Leg.lift).type is "chair" or "quad"?.65f:1.52f;
             models.Begin(Subject,tracked,tracked==null?default:Position(g,tracked,blend)+Vector3.up*chest);
             hero=tracked;
             subjectCentre=tracked==null?default:Position(g,tracked,blend)+Vector3.up*chest;

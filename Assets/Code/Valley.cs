@@ -77,6 +77,8 @@ namespace Alpenglow
         // Both the moving carriers and passengers use this rope position (lift-loop.js).
         public Vector3 Rope(float d, out Vector2 direction)
         {
+            if(Carpet) { direction=Uphill; return SurfaceFoot(0,d); }
+            if(SurfaceLift) d+=LoadOffset+TowLead;
             d = Repeat(d, length);
             bool outbound = d < length * .5f;
             if (!outbound) d -= length * .5f;
@@ -93,7 +95,7 @@ namespace Alpenglow
             }
             direction = along;
             float u = outbound ? d / span : 1 - d / span;
-            return Valley.Flat(Vector2.Lerp(bottom,top,u)+right*radius)+Vector3.up*RopeHeight(u);
+            return Valley.Flat(Vector2.Lerp(bottom,top,u)+right*radius)+Vector3.up*(SurfaceLift?TowRopeHeight(u*span):RopeHeight(u));
         }
     }
 }

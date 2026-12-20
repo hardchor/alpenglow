@@ -67,6 +67,7 @@ namespace Alpenglow
         {
             foreach(var l in s.lifts)
             {
+                if(l.cable.SurfaceLift && l.cable.CableDistance(p)<radius+2.6f) return false;
                 if(l.cable.Footprint(p)<radius || Dist(l.top,p)<radius+4.5f) return false;
                 for(int i=1;i<l.cable.masts.Length-1;i++)
                     if(Dist(l.cable.Mast(i),p)<radius+1) return false;

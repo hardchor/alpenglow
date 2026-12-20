@@ -26,7 +26,7 @@ namespace Alpenglow
         public Vector3 Carrier(float metres,out Vector2 heading)
         {
             float d=CarrierDistance(metres);
-            return Rope(d,out heading)-Vector3.up*HangerDrop(d);
+            return Rope(d,out heading)-Vector3.up*(SurfaceLift?0:HangerDrop(d));
         }
 
         public float HangerDrop(float d)
@@ -43,12 +43,14 @@ namespace Alpenglow
         // two rows on the island alongside the open door.
         public Vector2 Pickup(int seat)
         {
+            if(SurfaceLift) { var at=SurfaceFoot(seat,0); return new Vector2(at.x,at.z); }
             var a=ChairAnchor(seats,seat);
             return seats==6?Local(bottom,Uphill,a.x,.12f-a.z):
                 Local(bottom,Uphill,a.x-radius,.86f);
         }
         public Vector3 PassengerAt(int index,float metres,out float seated)
         {
+            if(SurfaceLift) { seated=0; return SurfaceFoot(index,metres); }
             float d=Clamp(metres,0,span);
             bool top=d>span*.5f,car=seats==6;
             float near=Min(d,span-d);

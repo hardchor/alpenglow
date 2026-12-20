@@ -19,7 +19,7 @@ namespace Alpenglow
                 return n;
             }
         }
-        public bool Boarding(Lift l) => l.Open && l.NextChair<=ReleaseSeconds &&
+        public bool Boarding(Lift l) => l.Open && l.NextChair<=(l.cable.SurfaceLift?2.65f:ReleaseSeconds) &&
             (l.admitting && net.active.Contains(l.id) || l.returning);
 
         static void SetLines(Lift lift)
@@ -41,6 +41,7 @@ namespace Alpenglow
         {
             var c=l.cable;
             var grip=c.Carrier(Max(0,ChairMetres(l,p.seatCode)-motion),out heading);
+            if(c.SurfaceLift) return c.SurfaceFoot(p.seat,Max(0,ChairMetres(l,p.seatCode)-motion));
             var seat=ChairAnchor(c.seats,p.seat);
             return grip+Valley.Flat(Valley.Right(heading)*seat.x+heading*seat.z)+Vector3.up*seat.y;
         }
@@ -130,7 +131,7 @@ namespace Alpenglow
                     }
                     var local=l.cable.Pen(p.pos);
                     // Past the reader the outside chair seat can lie beyond the pen.
-                    if(!p.loading && (local.y<14.7f && Abs(local.x)>l.cable.PenWidth ||
+                    if(!p.loading && (local.y<14.7f && Abs(local.x-l.cable.QueueX)>l.cable.PenWidth ||
                         local.y>=14.1f && Abs(local.x-l.cable.LaneX(p.lane))>1.65f))
                     {
                         p.lane=-1; p.Enter(Activity.Approach); continue;
@@ -147,7 +148,11 @@ namespace Alpenglow
                 var c=l.cable;
                 float spacing=c.spacing;
                 int before=(int)(l.rope/spacing);
-                if(l.spinning) l.rope=(l.rope+Dt*l.Speed)%c.length;
+                if(l.spinning)
+                {
+                    if(c.SurfaceLift) l.surfaceTravel+=Dt*l.Speed;
+                    l.rope=(l.rope+Dt*l.Speed)%c.length;
+                }
                 int current=(int)(l.rope/spacing);
                 int depth=c.seats/c.Lanes;
                 bool depart=current!=before && l.Open;
@@ -202,7 +207,7 @@ namespace Alpenglow
             p.heading=l.cable.Uphill;
             var seat=l.cable.PassengerAt(p.seat,p.metres,out _);
             p.pos=new Vector2(seat.x,seat.z);
-            if(p.metres<l.cable.span) return;
+            if(p.metres<l.cable.RideLength) return;
             FirstAscent(l,p);
             if(l.type=="gondola") p.pos=CabinExit(l,p.seat);
             p.speed=3.5f;
@@ -259,6 +264,24 @@ namespace Alpenglow
                     return;
                 }
                 p.speed=3.5f;
+            }
+            if(lift?.cable.SurfaceLift==true)
+            {
+                // Coast out along the track, then arc towards the downhill tangent.
+                // Keep the outside skier in a pair ahead through the merge.
+                var c=lift.cable;
+                float length=Dist(p.platform,exit);
+                float t=Clamp01(p.time*3.1f/Max(3,length+2+p.seat*.65f));
+                var a=p.platform+c.Uphill*(c.Carpet?2.45f:1.75f+p.seat*.55f);
+                var b=exit-r.path.Direction(start)*Min(3,length*.36f);
+                float u=1-t;
+                var point=p.platform*(u*u*u)+a*(3*t*u*u)+b*(3*t*t*u)+exit*(t*t*t);
+                var delta=point-p.pos;
+                if(delta.sqrMagnitude>.000001f) p.heading=delta.normalized;
+                p.speed=delta.magnitude/Dt;
+                p.pos=point;
+                if(t>=1) BeginRun(p,start);
+                return;
             }
             if(Walk(p,exit,4,.28f,true)) BeginRun(p,start);
         }

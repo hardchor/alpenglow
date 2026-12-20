@@ -52,6 +52,7 @@ namespace Alpenglow
             LoadedExits();
             ShuttleChecks();
             StationChecks();
+            SurfaceLiftChecks();
             Platforms();
             LiftClearance();
             MotionChecks();

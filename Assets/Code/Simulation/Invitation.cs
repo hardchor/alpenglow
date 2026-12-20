@@ -126,7 +126,7 @@ namespace Alpenglow
                 Invitation.Require(Get(id)==null,"Repeated building or route ID");
                 int level=item["level"]==null?1:Whole(item["level"],1,3);
                 var type=Text(item["type"]);
-                var spec=Array.Find(map.products,p=>p.key==type);
+                var spec=map.FindProduct(type);
                 Invitation.Require(spec!=null && type!="gate","Unknown construction type");
                 int plan=item["planId"]==null?-1:Whole(item["planId"],0,map.routes.Length-1);
                 var template=plan>=0?map.routes[plan]:null;
@@ -136,7 +136,7 @@ namespace Alpenglow
                     Invitation.Require(s.lifts.Count<64,"Too many lifts");
                     var a=ReadPoint(item["a"]).Point;
                     var b=ReadPoint(item["b"]).Point;
-                    Invitation.Require(Dist(a,b)>=24,"Lift is too short");
+                    Invitation.Require(Dist(a,b)>=(Route.IsCarpet(type)?14:24),"Lift is too short");
                     if(template!=null) Invitation.Require(template.kind==type && Dist(template.bottom,a)<.01f &&
                         Dist(template.top,b)<.01f,"Stations do not match their plan");
                     var cable=template??Route.Cable(map,a,b,type);

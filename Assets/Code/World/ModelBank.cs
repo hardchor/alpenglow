@@ -108,7 +108,7 @@ namespace Alpenglow
         enum Part
         {
             Fixed, Wheel, Sheave, Bull, Cabin, DoorA, DoorB, Rotor, Beacon, Tiller, Restraint, Yoke, Ski, Trailer,
-            Suspension, Hour, Minute, Pen, Tower, Canopy, Track, Paving, Tables, Rig, GatePole, Blade
+            Suspension, Hour, Minute, Pen, Tower, Canopy, Track, Paving, Tables, Rig, GatePole, Blade, TowBar, Cord, Reel, Treads, Roller, TowUp, TowDown
         }
         sealed class Piece
         {
@@ -130,6 +130,22 @@ namespace Alpenglow
                 var result=local;
                 switch(part)
                 {
+                    case Part.Treads: return Matrix4x4.Translate(Vector3.forward*m.clock)*local;
+                    case Part.Roller: return Around(pivot,Vector3.right,m.wheels)*local;
+                    case Part.TowUp: case Part.TowDown:
+                        return Around(pivot,Vector3.right,part==Part.TowUp?m.wheels:-m.wheels)*local;
+                    case Part.TowBar: case Part.Cord: case Part.Reel:
+                    {
+                        if(m.pose.w<=0) return local;
+                        Vector3 eye=m.pose;
+                        if(part==Part.TowBar)
+                            return Matrix4x4.Translate(eye-pivot)*Around(pivot,Vector3.right,m.pose.w)*local;
+                        var cord=eye+Vector3.up*1.05f;
+                        if(part==Part.Reel)
+                            return Around(pivot,Vector3.right,(cord.magnitude-.28f)*Rad2Deg/.14f)*local;
+                        return Matrix4x4.TRS(pivot,Quaternion.FromToRotation(Vector3.down,cord),
+                            new Vector3(1,cord.magnitude/.28f,1))*Matrix4x4.Translate(-pivot)*local;
+                    }
                     case Part.Rig:
                         return Around(pivot,pivotName=="MirrorBall"?Vector3.up:Vector3.right,
                             m.drums?.RigDegrees(pivotName,m.clock)??0)*local;
@@ -264,6 +280,11 @@ namespace Alpenglow
         static Part Kind(string id,string name)
         {
             if(name.StartsWith(id+"_")) name=name.Substring(id.Length+1);
+            if(id is "TBarCarrier" or "PlatterCarrier")
+                return name switch {"Yoke"=>Part.TowBar,"TowLine"=>Part.Cord,"Reel"=>Part.Reel,_=>Part.Fixed};
+            if(id=="DragTower") return name.StartsWith("Up")?Part.TowUp:name.StartsWith("Down")?Part.TowDown:Part.Fixed;
+            if(id=="MagicCarpet" && name=="Treads") return Part.Treads;
+            if((id=="CarpetEntry" || id=="CarpetExit") && name=="Roller") return Part.Roller;
             if(name=="Body")
             {
                 if(id=="DoubleQueue" || id=="QuadQueue" || id=="GondolaQueue") return Part.Pen;
@@ -478,7 +499,7 @@ namespace Alpenglow
             if(Partner!=null) height=Max(height,ModelDetail.Project(model.size*scale,projection,centre,partnerEye,partnerForward));
             if(height<.0017f) return;
             bool cut=closeView && (model.id.Contains("Base_V") || model.id.Contains("Summit_V")) && Blocks(at,7.24f,10.5f);
-            int limit=cut?2:model.levels-1;
+            int limit=cut || (model.id is "TBarCarrier" or "PlatterCarrier")?2:model.levels-1;
             Count++;
             detail?.Update(model.fades,height,renderTime,limit);
             int level=detail?.Current??Min(limit,ModelDetail.Select(model.fades,height));

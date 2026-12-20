@@ -66,6 +66,7 @@ namespace Alpenglow
             }
             foreach(var l in g.s.lifts)
             {
+                if(l.cable.SurfaceLift) continue;
                 var dir=l.cable.Uphill;
                 for(int i=0;i<2;i++)
                 {

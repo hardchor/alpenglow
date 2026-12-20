@@ -106,6 +106,13 @@ namespace Alpenglow
             seconds+=dt;
             // Cut the walk between stations. Follow an actual carrier on the open span.
             var cable=lift.cable;
+            if(cable.SurfaceLift)
+            {
+                passenger.metres=cable.RideLength*Progress;
+                var foot=cable.SurfaceFoot(passenger.seat,passenger.metres);
+                passenger.pos=new Vector2(foot.x,foot.z);
+                return;
+            }
             float margin=Min(TerminalMargin,cable.span*.18f);
             passenger.metres=Lerp(margin,cable.span-margin,Progress);
             var grip=cable.Carrier(passenger.metres,out _);

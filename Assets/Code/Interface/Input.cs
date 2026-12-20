@@ -329,7 +329,13 @@ namespace Alpenglow
             }
             foreach(var l in Game.s.lifts)
             {
-                Try(Game.Terrain.Ground(l.bottom,5),2,l.id,1.35f); Try(Game.Terrain.Ground(l.top,5),2,l.id,1.35f);
+                if(l.cable.SurfaceLift)
+                {
+                    for(float d=0;d<=l.cable.span;d+=2)
+                        Try(Game.Terrain.Ground(l.bottom+l.cable.Uphill*d,l.cable.Carpet?.72f:2),2,l.id,1.55f);
+                    if(l.cable.Carpet) continue;
+                }
+                else { Try(Game.Terrain.Ground(l.bottom,5),2,l.id,1.35f); Try(Game.Terrain.Ground(l.top,5),2,l.id,1.35f); }
                 for(int i=0;i<l.cable.count;i++)
                     Try(l.cable.Carrier(Season.ChairMetres(l,i),out _)-Vector3.up*2,2,l.id,.71f);
             }

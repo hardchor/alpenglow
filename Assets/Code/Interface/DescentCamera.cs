@@ -92,7 +92,7 @@ namespace Alpenglow
             world.Helmet=false;
             var cable=ride.lift.cable;
             var grip=cable.Carrier(ride.passenger.metres,out var heading);
-            var focus=grip-Vector3.up*2.35f;
+            var focus=cable.SurfaceLift?cable.SurfaceFoot(0,ride.passenger.metres)+Vector3.up:grip-Vector3.up*2.35f;
             var back=Valley.Flat(heading);
             var side=Vector3.Cross(Vector3.up,back);
             var from=focus-back*8-side*5+Vector3.up*2.6f;

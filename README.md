@@ -12,6 +12,8 @@ Build a ski resort in Austria’s Glemmtal, then ski or snowboard down the piste
 
 In **Mountain career**, you inherit €11,500, the Sun Meadow piste and an old double chair running at 76% speed. Do you service the lift before the morning rush or open a ski school for beginners?
 
+For a beginner slope, open **Lifts** and choose a T-bar, platter or magic carpet. Select **Find a slope** to preview a site. Once you build the lift, select **Draw a return piste** to put the descent beside it.
+
 Follow a guest from the queue to the summit. Take over for the descent, then drive a snowcat after closing to smooth out the busiest stretch. Only the strip under the tiller gets groomed.
 
 | Last lift at Kohlmais | Split screen at sunset |

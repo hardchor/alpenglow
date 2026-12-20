@@ -79,8 +79,21 @@ namespace Alpenglow
         public Vector3 LeftSole => left.sole.position;
         public Vector3 RightSole => right.sole.position;
 
+        public void Tow(Valley terrain,Route cable,int seat,float metres,float towSize)
+        {
+            float pull=AlpineWorld.TowWeight(cable,metres);
+            var arm=seat==0?right:left;
+            if(pull<=0) return;
+            var grip=cable.Rope(metres,out var heading);
+            var pose=AlpineWorld.TowPose(terrain,cable,metres,grip,towSize);
+            var hand=(Vector3)pose+Quaternion.Euler(pose.w,0,0)*Vector3.down*(seat==0?.484f:.59f);
+            var target=grip+Quaternion.LookRotation(Valley.Flat(heading))*hand;
+            var hint=root.right*arm.sign-root.up;
+            Reach(arm.arm,arm.elbow,arm.hand.localPosition.y+arm.grip.localPosition.y,
+                Vector3.Lerp(arm.grip.position,target,pull),hint,true);
+        }
+
         // Glance along the line between pushes, then down at the bindings.
-        // Only move the upper body so the skis and board stay put.
         public void Wait(float clock,float skate,float check)
         {
             float still=1-skate;

@@ -35,7 +35,7 @@ namespace Alpenglow
         {
             if(l==null) return "Service ended";
             if(!l.Open) return "Closed";
-            if(summit) return $"{l.cable.seats} seats    {l.Speed:0.0} m/s    {l.boardedToday} boarded today";
+            if(summit) return $"{l.cable.seats} {(l.cable.SurfaceLift?"per departure":"seats")}    {l.Speed:0.0} m/s    {l.boardedToday} boarded today";
             string reader=!l.spinning?"Stopped":Game.Boarding(l)?"Boarding":$"Next departure   {l.NextChair:0.0} s";
             return $"{reader}    {l.waiting} waiting    Longest   {l.longest:0} s";
         }
@@ -74,7 +74,7 @@ namespace Alpenglow
                 Live(bio,()=>PlatformStatus(station),"light");
                 if(watch==Watch.Queue)
                 {
-                    Control("Turnaround",()=>StationView(station.id));
+                    Control(Game.Chair(watchId)?.cable.SurfaceLift==true?"Boarding":"Turnaround",()=>StationView(station.id));
                     Control("Guests",()=>Open("Guests"));
                 }
                 else
@@ -101,7 +101,7 @@ namespace Alpenglow
                     Watch.Patrol=>Game.PatrolStatus+"    "+Game.Patient?.name,
                     _=>"Drag to orbit    Scroll to zoom"
                 },"light");
-                if(watch==Watch.Lift) Control("Turnaround",()=>StationView(watchId));
+                if(watch==Watch.Lift) Control(Game.Chair(watchId)?.cable.SurfaceLift==true?"Boarding":"Turnaround",()=>StationView(watchId));
                 if(watch==Watch.Band) Control("Après-ski",()=>Open("Nightlife"));
                 if(watch==Watch.Patrol) Control("Patrol",()=>Open("Patrol"));
                 if(watch==Watch.Crew)

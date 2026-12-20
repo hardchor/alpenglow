@@ -36,6 +36,11 @@ namespace Alpenglow
                 var l=g.Chair(p.Leg.lift);
                 if(l.type=="gondola") return CabinSeat(p,l,blend,out _,out _);
                 float d=Travel(p,l,blend);
+                if(l.cable.SurfaceLift)
+                {
+                    var foot=l.cable.SurfaceFoot(p.seat,d);
+                    return l.cable.Carpet?foot:g.Terrain.Ground(new Vector2(foot.x,foot.z),Snowpack.Skin);
+                }
                 var seat=l.cable.PassengerAt(p.seat,d,out _)+Vector3.up*.87f;
                 var grip=l.cable.Carrier(d,out _);
                 return grip+Wind.Tilt(l,p.seatCode)*(seat-grip);
@@ -137,6 +142,14 @@ namespace Alpenglow
             if(p.mode==Activity.Lift)
             {
                 var chair=g.Chair(p.Leg.lift);
+                if(chair.cable.SurfaceLift)
+                {
+                    rot=chair.cable.Carpet?Quaternion.LookRotation(chair.cable.Terminal(true)-chair.cable.Terminal(false)):
+                        Slope(p.pos,chair.cable.Uphill);
+                    at-=rot*Vector3.up*((p.board?SkiContact.Board:SkiContact.Ski)*size);
+                    models.Put(pose,at,rot,size,default,Jacket(p),p);
+                    return;
+                }
                 var sole=chair.cable.PassengerAt(p.seat,Travel(p,chair,blend),out float sit);
                 at+=Vector3.up*(.87f*(size-1)*(1-sit));
                 pose+="Seated";

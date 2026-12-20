@@ -160,7 +160,7 @@ namespace Alpenglow
                 bool top=station.point.Value==map.Ground(lift.top,1);
                 float spacing=lift.cable.spacing;
                 float phase=Repeat((float)(lift.rope%spacing)-(top?lift.cable.span%spacing:0),spacing);
-                if(terminal==lift && top==topStation && phase<terminalPhase)
+                if(!lift.cable.SurfaceLift && terminal==lift && top==topStation && phase<terminalPhase)
                     recordings.Shot(lift.type=="gondola"?"gondola-door":"chair",.28f*station.gain,station.point);
                 terminalPhase=phase;
                 topStation=top;
@@ -176,7 +176,7 @@ namespace Alpenglow
                 // The watch camera rides around both terminals. No towers on the turns.
                 float travel=Clamp(metres,0,cable.span)+Clamp(metres-cable.span-cable.turn,0,cable.span);
                 int span=FloorToInt(travel/cable.Bay);
-                if(ride==ridden && span>previousSpan && (ride.spinning || Race?.ride?.lift==ride)) recordings.Shot("sheaves",.29f);
+                if(!ride.cable.Carpet && ride==ridden && span>previousSpan && (ride.spinning || Race?.ride?.lift==ride)) recordings.Shot("sheaves",.29f);
                 previousSpan=span;
                 if(ride.type=="gondola") recordings.Loop("cabin","cabin",.23f);
             }

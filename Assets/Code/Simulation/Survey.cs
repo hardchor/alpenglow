@@ -10,7 +10,8 @@ namespace Alpenglow
         public string key, name;
         public int cost, daily;
         public float size, rate;
-        public bool IsLift => key == "chair" || key == "quad" || key == "gondola";
+        public bool IsLift => Route.IsSurface(key) || key == "chair" || key == "quad" || key == "gondola";
+        public int MetrePrice=>key switch {"coveredCarpet"=>32,"carpet"=>21,"tbar" or "platter"=>11,_=>18};
         public bool IsTrail => key == "easy" || key == "sport" || key == "steep";
         public bool Food => key == "cafe" || key == "restaurant" || key == "bar";
         public bool Service => Food || key == "rental" || key == "school" || key == "lodge" || key == "bench";
@@ -63,7 +64,7 @@ namespace Alpenglow
         public float hallYaw;
         public Product Product(string key)
         {
-            foreach(var p in products) if (p.key == key) return p;
+            if(FindProduct(key) is Product p) return p;
             throw new ArgumentException("Unknown product " + key);
         }
         public float Road(float x)
@@ -129,7 +130,7 @@ namespace Alpenglow
         public float PenWidth => (Lanes-1)*.92f+1.4f;
         // Reader1 is the positive-X end of the mirrored FBX queue.
         public int LaneNumber(int index) => Lanes-index;
-        public float LaneX(int i) => (i-(Lanes-1)*.5f)*1.84f;
+        public float LaneX(int i) => QueueX+(i-(Lanes-1)*.5f)*1.84f;
         public Vector2 Station(float x, float depth) => Valley.Local(bottom,Uphill,x,-depth);
         public Vector2 Pen(Vector2 p)
         {
@@ -139,8 +140,9 @@ namespace Alpenglow
         public float Footprint(Vector2 p)
         {
             var local=Pen(p);
-            float dx=Abs(local.x), d=local.y;
+            float dx=Abs(local.x-QueueX), d=local.y;
             float pen=new Vector2(Max(0,dx-PenWidth-.2f),Max(0,Max(d-16.75f,1-d))).magnitude;
+            if(SurfaceLift) return Min(pen,Max(0,Vector2.Distance(p,bottom)-(Carpet?1.4f:2.2f)));
             float housing=new Vector2(Max(0,dx-4.14f),Max(0,Abs(d+1.7f)-2.25f)).magnitude;
             float hut=new Vector2(Max(0,Abs(local.x+6.75f)-2.32f),Max(0,Abs(d)-2.38f)).magnitude;
             return Min(pen,Min(housing,hut));
@@ -232,12 +234,13 @@ namespace Alpenglow
             var product=map.Product(kind);
             float distance=Vector2.Distance(basePoint,summit);
             if(distance < .1f) return null;
+            if(IsSurface(kind)) return SurfaceLine(map,basePoint,summit,product,distance);
             int n=Max(2,CeilToInt(distance/43)), step=kind=="gondola" ? 31 : 20;
             const float size=2.53f;
             int chairs=CeilToInt(2*(distance+PI*size)/step);
             var result=new Route {
                 kind=kind,type=product.name,bottom=basePoint,top=summit,span=distance,radius=size,
-                liftPrice=product.cost+Valley.RoundCash(18*distance),liftDaily=product.daily,
+                liftPrice=product.cost+Valley.RoundCash(product.MetrePrice*distance),liftDaily=product.daily,
                 count=chairs,spacing=step,length=step*chairs,turn=(step*chairs-2*distance)/2,
                 speed=product.rate,seats=(int)product.size,masts=new float[n+1]
             };

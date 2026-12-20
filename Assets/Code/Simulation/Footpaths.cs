@@ -57,7 +57,9 @@ namespace Alpenglow
             {
                 Add(l.bottom,19,p=>l.cable.Footprint(p)<.77f && l.cable.Pen(p).y<15.43f);
                 Add(l.top,3.8f);
-                Add(l.cable.Hut(true),3.12f);
+                if(l.cable.SurfaceLift)
+                    for(float d=0;d<l.cable.span;d+=2) Add(l.bottom+l.cable.Uphill*d,2.9f);
+                if(!l.cable.SurfaceLift) Add(l.cable.Hut(true),3.12f);
                 for(int i=1;i<l.cable.masts.Length-1;i++) Add(l.cable.Mast(i),1.39f);
             }
         }
@@ -71,7 +73,9 @@ namespace Alpenglow
             {
                 Add(l.bottom,28,p=>l.cable.Footprint(p)<swept+1.1f);
                 Add(l.top,4.5f+swept);
-                Add(l.cable.Hut(true),3.4f+swept);
+                if(l.cable.SurfaceLift)
+                    for(float d=0;d<l.cable.span;d+=3) Add(l.bottom+l.cable.Uphill*d,3+swept);
+                if(!l.cable.SurfaceLift) Add(l.cable.Hut(true),3.4f+swept);
                 for(int i=1;i<l.cable.masts.Length-1;i++) Add(l.cable.Mast(i),1+swept);
             }
         }
