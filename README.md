@@ -2,9 +2,9 @@
 
 Build a ski resort in Austria’s Glemmtal, then ski or snowboard down the pistes you designed.
 
-**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.72.0-beta.7200/Alpenglow-0.72.0-7200-arm64.zip)** · Apple Silicon · macOS 12+ · 208 MiB
+**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.73.0-beta.7300/Alpenglow-0.73.0-7300-arm64.zip)** · Apple Silicon · macOS 12+ · 223 MiB
 
-[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.72.0-beta.7200) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
+[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.73.0-beta.7300) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
 
 ![A snowboarder follows fresh tracks down to Saalbach, with the river and village below](.github/screenshots/saalbach.jpg)
 
@@ -32,7 +32,7 @@ Press **C** to change camera, **R** to retry or **Space** to pause. In the resor
 
 ## Install on Mac
 
-1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.72.0-beta.7200). Check its SHA-256 checksum against the release notes.
+1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.73.0-beta.7300). Check its SHA-256 checksum against the release notes.
 2. Unzip it and move **Alpenglow Season** to Applications before opening it.
 
 > [!IMPORTANT]
