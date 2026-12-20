@@ -40,6 +40,7 @@ namespace Alpenglow
             {
                 int plan=Array.FindIndex(v.routes,r=>r.seats==seats);
                 Check(plan>=0,"starter for "+seats);
+                CheckWaitingLine(plan,seats);
                 foreach(bool gap in new[]{false,true})
                 {
                     var test=Resort(plan);
@@ -65,6 +66,41 @@ namespace Alpenglow
                     Check(l.waiting==seats-expected && l.boardedToday==expected,$"{seats} seat accounting");
                 }
             }
+        }
+
+        static void CheckWaitingLine(int plan,int seats)
+        {
+            var g=Resort(plan);
+            var lift=g.s.lifts[0];
+            var c=lift.cable;
+            g.s.opening=true;
+            // Start with the three-metre rows from older saves.
+            var row=new Visitor[4];
+            for(int i=0;i<row.Length;i++)
+            {
+                float d=5.75f+3*i;
+                row[i]=new Visitor{id=++g.s.visitorId,mode=Activity.Queue,pace=1,
+                    plan=g.net.trips[0].legs,ticket=++g.s.tickets,lane=0,onSnow=true,line=d,
+                    pos=c.Station(c.LaneX(0),d),heading=c.Uphill,board=i%2==1};
+                g.s.people.Add(row[i]);
+            }
+            for(int tick=0;tick<100;tick++)
+            {
+                lift.rope=0; // Hold the reader closed until the line has settled.
+                g.Step();
+            }
+            Check(Abs(c.Pen(row[0].pos).y-5.75f)<.1f,"wait behind reader");
+            for(int i=1;i<row.Length;i++)
+            {
+                float gap=c.Pen(row[i].pos).y-c.Pen(row[i-1].pos).y;
+                Check(seats==6?gap>=.9f && gap<=1.3f:gap>=1.8f && gap<=2.2f,
+                    $"{seats} seats, waiting gap {gap:F2} m");
+            }
+            int first=seats==6?2:1;
+            for(int i=0;i<360 && lift.boardedToday==0;i++) g.Step();
+            Check(row.Take(first).All(p=>p.mode==Activity.Lift) &&
+                row.Skip(first).All(p=>p.mode==Activity.Queue && !p.loading),
+                $"{seats} seats, only the front group boards in ticket order");
         }
     }
 }
