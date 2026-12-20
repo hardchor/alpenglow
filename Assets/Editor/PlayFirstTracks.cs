@@ -81,11 +81,23 @@ namespace Alpenglow
         {
             yield return wait;
             Picture("00-title"); yield return null;
+            Click("title-settings"); yield return wait;
+            Check(g.Root.Q("ski-blur")?.Q(className:"enabled")!=null,"motion blur defaults on in title settings");
+            Check(g.Root.Q<SliderInt>("ski-roll").value==100,"full chase lean by default");
+            Picture("title-blur"); yield return null;
+            g.Root.Q<SliderInt>("ski-roll").value=45;
+            Click("ski-blur"); yield return wait;
+            Click("title-settings"); yield return wait;
             Click("quick-ski"); yield return wait;
             Check(g.Page=="Free" && g.Paused && g.Game.s.runs.Count==8 && g.SavePath.EndsWith("tracks.json"),"quick play isolated");
+            Check(g.Root.Q("ski-blur").Q(className:"enabled")==null,"Free ski respects title opt-out");
+            Check(g.Root.Q<SliderInt>("ski-roll").value==45,"Free ski respects title lean strength");
+            g.Root.Q<SliderInt>("ski-roll").value=100;
+            Click("ski-blur"); yield return wait;
             Picture("01-free"); yield return null;
             Click("next-piste"); yield return wait;
             Click("free-start"); yield return wait;
+            Check(g.ChaseBlur==0,"no blur at the start gate");
             Check(g.Race.course.run==g.Game.s.runs[1],"quick next piste");
             Click("free-exit"); yield return wait;
             Click("previous-piste"); yield return wait;
@@ -102,6 +114,93 @@ namespace Alpenglow
                 Picture("start-"+trial.plan); yield return null;
                 Click("free-exit"); yield return wait;
             }
+            // Accelerate the middle only. Update must cross the actual timing line.
+            Click("free-"+g.Game.s.runs[0].id); yield return wait;
+            Click("free-start"); yield return wait;
+            var first=g.Race;
+            var ropes=g.Game.s.lifts.Select(l=>l.rope).ToArray();
+            int clock=g.Game.s.tick;
+            // Sample a loaded edge with real steering, then check the accessible camera options.
+            for(int i=0;i<180 && first.Progress<.3f;i++) first.Step(new Control(-1,0,true,false));
+            var pad=InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                InputSystem.QueueStateEvent(pad,new GamepadState{leftStick=Vector2.right});
+                yield return new WaitForSecondsRealtime(.32f);
+                float roll=Mathf.DeltaAngle(0,Camera.main.transform.eulerAngles.z);
+                File.AppendAllText(state,$"Right edge {first.rider.bank:F2}, roll {roll:F2}, FOV {Camera.main.fieldOfView:F2}\n");
+                Check(roll<=-3.5f && roll>=-10.01f,"loaded right turn should visibly bank the chase camera "+roll);
+                Check(g.RiderGap(first.rider)<.01f,"grounded carve");
+                Check(int.TryParse(g.Root.Q<Label>("ski-speed")?.text,out int speed) &&
+                    Mathf.Abs(speed-first.rider.speed*3.6f)<6,"visible speed in km/h");
+                File.AppendAllText(state,$"Turn at {speed} km/h   chase roll {roll:F2} degrees   ground gap {g.RiderGap(first.rider):F4} m\n");
+                Picture("carve"); yield return null;
+                Click("free-pause"); yield return wait;
+                Click("toggle-lean"); yield return wait;
+                Check(Mathf.Abs(Mathf.DeltaAngle(0,Camera.main.transform.eulerAngles.z))<.02f,"horizon lock");
+                Click("toggle-lean"); yield return wait;
+                Check(g.Root.Q<Button>("toggle-lean").text=="Lean 100%","pause restores lean strength");
+                Check(g.Root.Q<Button>("toggle-blur").text=="Blur on","pause reflects Free ski setting");
+                Click("free-pause"); yield return wait;
+                InputSystem.QueueStateEvent(pad,new GamepadState{rightTrigger=1});
+                yield return new WaitForSecondsRealtime(.55f);
+                var shader=Resources.Load<Shader>("DownhillBlur");
+                Check(shader && shader.isSupported && g.ChaseBlur>.25f && g.ChaseBlur<=1 &&
+                    Resources.FindObjectsOfTypeAll<Material>().Any(m=>m.shader==shader && m.GetFloat("_Strength")>.25f),
+                    "solo chase sends speed to the blur shader");
+                Check(Camera.main.fieldOfView>60 && Camera.main.fieldOfView<=65,"chase opens up at speed");
+                Picture("speed"); yield return null;
+                Click("free-camera"); yield return wait;
+                Check(g.ChaseBlur==0,"helmet view stays clear");
+                Click("free-camera"); yield return wait;
+                Check(g.ChaseBlur==0,"wide view stays clear");
+                Click("free-camera"); yield return wait;
+                Check(g.ChaseBlur>0,"return to chase restores blur");
+                Click("free-pause"); yield return wait;
+                Check(g.ChaseBlur==0,"pause removes motion blur");
+                Click("toggle-blur"); yield return wait;
+                Click("free-pause"); yield return wait;
+                Check(first.rider.speed>13 && g.ChaseBlur==0,"blur stays off at speed after resume");
+            }
+            finally { InputSystem.RemoveDevice(pad); }
+            for(int i=0;i<1300 && first.Progress<.93f;i++)
+                first.Step(new Control(-1,i%52<26?.68f:-.68f,true,false));
+            float finishDeadline=Time.realtimeSinceStartup+9;
+            while(!first.Complete && Time.realtimeSinceStartup<finishDeadline) yield return null;
+            yield return wait;
+            Check(first.Complete && !first.timeout && first.Form.points>0 && g.Root.Q("next-lift")!=null,"solo finish offers another lift");
+            float score=first.Score;
+            yield return new WaitForSecondsRealtime(1.6f);
+            Check(first.Score==score && first.rider.speed==0 && first.course.finish.Along(first.rider.pos)>0,"braking beyond the line leaves result intact");
+            Picture("valley"); yield return null;
+            var target=g.Root.Q<Label>("next-piste-name").text;
+            Click("next-destination"); yield return wait;
+            Check(target!=g.Root.Q<Label>("next-piste-name").text,"change lift");
+            Click("previous-destination"); yield return wait;
+            Click("next-lift"); yield return wait;
+            Check(g.Root.Q("skip-ride")!=null,"lift departs");
+            Click("ride-pause"); yield return wait;
+            Vector3 stop=Camera.main.transform.position;
+            yield return wait;
+            Check(g.Paused && Camera.main.transform.position==stop,"pause holds the lift");
+            Click("ride-pause"); yield return new WaitForSecondsRealtime(2.5f);
+            Check(Vector3.Distance(stop,Camera.main.transform.position)>5,"ride follows the cable");
+            Picture("chair"); yield return null;
+            Click("skip-ride"); yield return wait;
+            Check(g.Race!=first && g.Race.course.run!=first.course.run && g.Race.rider.board==first.rider.board,"new piste and same kit");
+            Check(g.Root.Q<Label>("ski-points")?.text==first.Form.points.ToString(),"points continue");
+            Check(clock==g.Game.s.tick && ropes.SequenceEqual(g.Game.s.lifts.Select(l=>l.rope)),"practice leaves clock and lifts alone");
+            Picture("next-run"); yield return null;
+            var nextRun=g.Race;
+            for(int i=0;i<1800 && nextRun.Progress<.95f;i++)
+                nextRun.Step(new Control(-1,0,true,false));
+            float limit=Time.realtimeSinceStartup+36;
+            while(g.Race==nextRun && Time.realtimeSinceStartup<limit) yield return null;
+            Check(g.Race!=nextRun && g.Race.course.run!=first.course.run && g.Race.course.run!=nextRun.course.run,
+                "automatic lift connects to a third piste");
+            Click("free-retry"); yield return wait;
+            Check(g.Root.Q<Label>("ski-points")?.text==(first.Form.points+nextRun.Form.points).ToString(),"retry keeps only completed runs");
+            Click("free-exit"); yield return wait;
             var run=g.Game.s.runs.First(r=>r.plan==5);
             Click("free-"+run.id); yield return wait;
             Click("players-1"); yield return wait;
@@ -236,7 +335,6 @@ namespace Alpenglow
             yield return new WaitForSecondsRealtime(1);
             Picture("14-lesson"); yield return null;
             g.Open("Menu"); yield return wait;
-            Click("settings-2"); yield return wait;
             Click("menu-title"); yield return wait;
             Check(g.Title,"career save");
             Click("career"); yield return wait;

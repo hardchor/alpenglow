@@ -1,0 +1,256 @@
+{
+  "id": "FloorSwing",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Dance floor",
+  "pivots": {
+    "Root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Hips": [
+      0.0,
+      1.027755,
+      -0.034155
+    ],
+    "Spine": [
+      0.0,
+      1.18404,
+      -0.034155
+    ],
+    "Chest": [
+      0.0,
+      1.346535,
+      -0.034155
+    ],
+    "Neck": [
+      0.0,
+      1.52766,
+      -0.034155
+    ],
+    "Head": [
+      0.0,
+      1.64358,
+      -0.021735
+    ],
+    "Clavicle_L": [
+      0.0,
+      1.52766,
+      -0.034155
+    ],
+    "UpperArm_L": [
+      0.225796,
+      1.52766,
+      -0.034155
+    ],
+    "Forearm_L": [
+      0.413131,
+      1.265805,
+      -0.034155
+    ],
+    "Hand_L": [
+      0.556996,
+      1.035,
+      0.01656
+    ],
+    "Thigh_L": [
+      0.116251,
+      1.027755,
+      -0.034155
+    ],
+    "Shin_L": [
+      0.116251,
+      0.58581,
+      -0.034155
+    ],
+    "Foot_L": [
+      0.116251,
+      0.15939,
+      -0.034155
+    ],
+    "Clavicle_R": [
+      0.0,
+      1.52766,
+      -0.034155
+    ],
+    "UpperArm_R": [
+      -0.225796,
+      1.52766,
+      -0.034155
+    ],
+    "Forearm_R": [
+      -0.413131,
+      1.265805,
+      -0.034155
+    ],
+    "Hand_R": [
+      -0.556996,
+      1.035,
+      0.01656
+    ],
+    "Thigh_R": [
+      -0.116251,
+      1.027755,
+      -0.034155
+    ],
+    "Shin_R": [
+      -0.116251,
+      0.58581,
+      -0.034155
+    ],
+    "Foot_R": [
+      -0.116251,
+      0.15939,
+      -0.034155
+    ]
+  },
+  "sockets": {
+    "Grip_L": [
+      0.592517,
+      0.978012,
+      0.029082
+    ],
+    "Sole_L": [
+      0.116251,
+      0.063135,
+      0.0
+    ],
+    "Grip_R": [
+      -0.592517,
+      0.978012,
+      0.029082
+    ],
+    "Sole_R": [
+      -0.116251,
+      0.063135,
+      0.0
+    ],
+    "Mouth": [
+      0.0,
+      1.6353,
+      0.098325
+    ]
+  },
+  "parents": {
+    "Hips": "Root",
+    "Spine": "Hips",
+    "Chest": "Spine",
+    "Neck": "Chest",
+    "Head": "Neck",
+    "Clavicle_L": "Chest",
+    "UpperArm_L": "Clavicle_L",
+    "Forearm_L": "UpperArm_L",
+    "Hand_L": "Forearm_L",
+    "Grip_L": "Hand_L",
+    "Thigh_L": "Hips",
+    "Shin_L": "Thigh_L",
+    "Foot_L": "Shin_L",
+    "Sole_L": "Foot_L",
+    "Clavicle_R": "Chest",
+    "UpperArm_R": "Clavicle_R",
+    "Forearm_R": "UpperArm_R",
+    "Hand_R": "Forearm_R",
+    "Grip_R": "Hand_R",
+    "Thigh_R": "Hips",
+    "Shin_R": "Thigh_R",
+    "Foot_R": "Shin_R",
+    "Sole_R": "Foot_R",
+    "Mouth": "Head"
+  },
+  "clips": {
+    "Rest": {
+      "frames": 24,
+      "loop": true,
+      "beats": 0
+    },
+    "Verse": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Chorus": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Break": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Talk": {
+      "frames": 110,
+      "loop": true,
+      "beats": 0
+    },
+    "Listen": {
+      "frames": 128,
+      "loop": true,
+      "beats": 0
+    }
+  },
+  "age": "Adult",
+  "style": "beard",
+  "skeleton": "Alpine-Stage-1",
+  "fps": 24,
+  "role": "guest",
+  "scale": 1.035,
+  "placement": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.641961,
+      0.06347,
+      -0.303566
+    ],
+    [
+      0.641961,
+      1.909769,
+      0.184487
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 15422,
+      "meshes": 1,
+      "webTextureSize": 512,
+      "web": "Web/FloorSwing_LOD0.glb",
+      "unity": "Unity/FloorSwing_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 2532,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/FloorSwing_LOD1.glb",
+      "unity": "Unity/FloorSwing_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1228,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/FloorSwing_LOD2.glb",
+      "unity": "Unity/FloorSwing_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/FloorSwing.blend": "4bb81ba1821bb4102531c5f5b60c8612cd86639d9bd24245f866837c0fdf9520",
+    "Exports/Unity/Textures/FloorSwing_BaseColor.png": "15a57abd5c7a07be43b23501643820bc9a1f1a9730cf7cdb2bc79280e5f524f8",
+    "Exports/Unity/Textures/FloorSwing_Emission.png": "6dd7b30ca2443a17023ac30706b5195268943ff4d82c948cfb72ef800e8bbdd5",
+    "Exports/Unity/Textures/FloorSwing_MetalSmooth.png": "c4208ffef97df71f738c5e2e3457f06ea2615607688e6ba99c11449936a66cd4",
+    "Exports/Unity/Textures/FloorSwing_Normal.png": "3ebb586eff2af4bec59e9384a7c4bade7074b842acf8a366e11a8a40374222db",
+    "Exports/Unity/Textures/FloorSwing_Occlusion.png": "80ed5a9b9ce3e2837f2b05ba739e1ebeebc40e7fd6eb23fb234a48b1ccfeb557",
+    "Exports/Web/FloorSwing_LOD0.glb": "cd24253d0753ac20a583eb8aff84f5aeda5d7831ec1646e7c682adac7144a2c8",
+    "Exports/Unity/FloorSwing_LOD0.fbx": "02d93850baaa9ac4ae71c738df73e940cc6d2382e89b953543c35b9cc76fb6a7",
+    "Exports/Web/FloorSwing_LOD1.glb": "1ac84adc31e334c3b8165603a5365f247aafb81116c43cdc84844c968e8d167e",
+    "Exports/Unity/FloorSwing_LOD1.fbx": "20a78efb3de7b00131a126b89db88e4d1413a6c5b95c91a980256fec68f85efb",
+    "Exports/Web/FloorSwing_LOD2.glb": "24aaee864fbbafac59c665577f7f6205f1a4c0e8277919a339a11c2120424028",
+    "Exports/Unity/FloorSwing_LOD2.fbx": "98efd959b72776fd8ce829c96d8b0907c8a5feaa5900f50f65d60dd0d32e9935"
+  }
+}

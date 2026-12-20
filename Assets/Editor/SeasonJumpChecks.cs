@@ -16,11 +16,37 @@ namespace Alpenglow
         {
             foreach(bool board in new[]{false,true})
             {
+                TuckSteering(board);
                 ClearLine(board);
                 Fork(board);
                 Crest(board,false,true);
                 Crest(board,true,false);
                 Crest(board,true,true);
+            }
+        }
+
+        static void TuckSteering(bool board)
+        {
+            var g=Season.Playground(v);
+            var slope=g.s.runs.Find(r=>r.plan==5);
+            foreach(bool guided in new[]{true,false})
+            foreach(int direction in new[]{-1,1})
+            {
+                float Turn(bool low,bool hold)
+                {
+                    var run=g.FreeSki(slope,board,guided);
+                    run.count=0;
+                    var p=run.rider;
+                    p.speed=18;
+                    p.tuck=low?1:0;
+                    var start=p.heading;
+                    for(int i=0;i<15;i++) run.Step(new Control(-1,direction,hold,false));
+                    return Vector2.Angle(start,p.heading);
+                }
+                float normal=Turn(false,false),tucked=Turn(true,true),release=Turn(true,false);
+                Debug.Log($"TRACE turn board={board} guided={guided} side={direction} at 18 m/s over 0.5 s: free {normal:F2} tuck {tucked:F2} release {release:F2} degrees");
+                Check(normal>20 && tucked>5 && tucked<normal*.65f,"tuck widens the turn while retaining control");
+                Check(release>normal*.8f,"release tuck to regain steering");
             }
         }
 
@@ -54,9 +80,9 @@ namespace Alpenglow
                 if(mode!=4) continue;
                 Check(peak*3.6f>=73 && peak*3.6f<=90 && distance>free+6,"tuck advantage");
                 for(int i=0;i<9;i++) g.Step(new Control(p.id,-1,true,false));
-                Check(p.bank<-.3f && p.tuck<.4f,"change edges out of tuck");
-                for(int i=0;i<9;i++) g.Step(new Control(p.id,1,true,false));
-                Check(p.bank>.25f,"opposite edge");
+                Check(p.bank<-.2f && p.tuck>.65f,"stay low through a tucked turn");
+                for(int i=0;i<9;i++) g.Step(new Control(p.id,1,false,false));
+                Check(p.bank>.25f && p.tuck<.1f,"release tuck and change edges");
                 int stop=0;
                 while(p.speed>.02f && stop<84) { g.Step(new Control(p.id,0,true,true)); stop++; }
                 Check(p.speed<=.02f,"brake to a stop");

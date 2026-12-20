@@ -14,7 +14,8 @@ public static class AlpenglowMotion
 {
     const string Library = "Assets/Motion";
     static bool Cyclic(string name) => name is "Glide" or "Carve" or "Tuck" or "Skate"
-        or "Snowplough" or "SideSlip" or "Dance" or "ChairRide";
+        or "Snowplough" or "SideSlip" or "Dance" or "ChairRide"
+        or "Verse" or "Chorus" or "Break" or "Talk" or "Listen" or "Sip" or "Rest";
 
     static string ShortName(string s) => s.Substring(s.LastIndexOf('|') + 1);
 
@@ -67,7 +68,7 @@ public static class AlpenglowMotion
             if (!state)
                 state = machine.AddState(clip.name, new Vector3(280 + 245 * (i % 3), 60 + (i / 3) * 70, 0));
             state.motion = clip;
-            if (clip.name == "Glide") machine.defaultState = state;
+            if (clip.name == "Glide" || clip.name == "Rest") machine.defaultState = state;
             i++;
         }
         EditorUtility.SetDirty(machine);
@@ -76,7 +77,7 @@ public static class AlpenglowMotion
         return controller;
     }
 
-    static void Rider(string prefix, string[] paths)
+    internal static void Rider(string prefix, string[] paths)
     {
         foreach (string path in paths) Prepare(path);
         var clips = Clips(paths[0]);

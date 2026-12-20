@@ -99,9 +99,17 @@ namespace Alpenglow
                 if(intrusion<=0) return;
                 var shaft=end-pole.position;
                 float length=shaft.magnitude;
-                float y=Clamp(shaft.y+intrusion,-length,length);
                 var flat=new Vector3(shaft.x,0,shaft.z).normalized;
-                var target=flat*Sqrt(Max(0,length*length-y*y))+Vector3.up*y;
+                // Raising a rigid pole moves its tip farther uphill. Sample
+                // the new point as well, allowing for the metal spike radius.
+                var target=shaft;
+                for(int i=0;i<5 && intrusion>0;i++)
+                {
+                    float y=Clamp(target.y+intrusion+.003f,-length,length);
+                    target=flat*Sqrt(Max(0,length*length-y*y))+Vector3.up*y;
+                    end=pole.position+target;
+                    intrusion=snow.Top(new Vector2(end.x,end.z))-end.y;
+                }
                 pole.rotation=Quaternion.FromToRotation(shaft,target)*pole.rotation;
             }
         }

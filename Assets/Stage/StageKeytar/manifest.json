@@ -1,0 +1,330 @@
+{
+  "id": "StageKeytar",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Band",
+  "pivots": {
+    "Root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Hips": [
+      0.0,
+      1.024776,
+      -0.034056
+    ],
+    "Spine": [
+      0.0,
+      1.180608,
+      -0.034056
+    ],
+    "Chest": [
+      0.0,
+      1.342632,
+      -0.034056
+    ],
+    "Neck": [
+      0.0,
+      1.523232,
+      -0.034056
+    ],
+    "Head": [
+      0.0,
+      1.638816,
+      -0.021672
+    ],
+    "Clavicle_L": [
+      0.0,
+      1.523232,
+      -0.034056
+    ],
+    "UpperArm_L": [
+      0.203461,
+      1.523232,
+      -0.034056
+    ],
+    "Forearm_L": [
+      0.390253,
+      1.262136,
+      -0.034056
+    ],
+    "Hand_L": [
+      0.533701,
+      1.032,
+      0.016512
+    ],
+    "Thigh_L": [
+      0.104752,
+      1.024776,
+      -0.034056
+    ],
+    "Shin_L": [
+      0.104752,
+      0.584112,
+      -0.034056
+    ],
+    "Foot_L": [
+      0.104752,
+      0.158928,
+      -0.034056
+    ],
+    "Clavicle_R": [
+      0.0,
+      1.523232,
+      -0.034056
+    ],
+    "UpperArm_R": [
+      -0.203461,
+      1.523232,
+      -0.034056
+    ],
+    "Forearm_R": [
+      -0.390253,
+      1.262136,
+      -0.034056
+    ],
+    "Hand_R": [
+      -0.533701,
+      1.032,
+      0.016512
+    ],
+    "Grip_R": [
+      -0.56912,
+      0.975177,
+      0.028998
+    ],
+    "Thigh_R": [
+      -0.104752,
+      1.024776,
+      -0.034056
+    ],
+    "Shin_R": [
+      -0.104752,
+      0.584112,
+      -0.034056
+    ],
+    "Foot_R": [
+      -0.104752,
+      0.158928,
+      -0.034056
+    ],
+    "Keytar": [
+      0.028896,
+      1.065024,
+      0.246648
+    ],
+    "Middle": [
+      -0.5846,
+      0.975177,
+      0.028998
+    ],
+    "Index": [
+      -0.55364,
+      0.975177,
+      0.028998
+    ]
+  },
+  "sockets": {
+    "Grip_L": [
+      0.56912,
+      0.975177,
+      0.028998
+    ],
+    "Sole_L": [
+      0.104752,
+      0.062952,
+      0.0
+    ],
+    "Sole_R": [
+      -0.104752,
+      0.062952,
+      0.0
+    ],
+    "Mouth": [
+      0.0,
+      1.63056,
+      0.09804
+    ],
+    "Ribbon": [
+      0.450984,
+      1.108368,
+      0.284832
+    ],
+    "Key4": [
+      -0.33024,
+      1.014456,
+      0.301344
+    ],
+    "Key5": [
+      -0.29928,
+      1.014456,
+      0.301344
+    ],
+    "Key7": [
+      -0.23736,
+      1.014456,
+      0.301344
+    ],
+    "Key8": [
+      -0.2064,
+      1.014456,
+      0.301344
+    ],
+    "Key9": [
+      -0.17544,
+      1.014456,
+      0.301344
+    ],
+    "Key10": [
+      -0.14448,
+      1.014456,
+      0.301344
+    ],
+    "Key12": [
+      -0.08256,
+      1.014456,
+      0.301344
+    ],
+    "Key13": [
+      -0.0516,
+      1.014456,
+      0.301344
+    ],
+    "MiddleTip": [
+      -0.5846,
+      0.885393,
+      -0.05769
+    ],
+    "IndexTip": [
+      -0.55364,
+      0.885393,
+      -0.05769
+    ]
+  },
+  "parents": {
+    "Hips": "Root",
+    "Spine": "Hips",
+    "Chest": "Spine",
+    "Neck": "Chest",
+    "Head": "Neck",
+    "Clavicle_L": "Chest",
+    "UpperArm_L": "Clavicle_L",
+    "Forearm_L": "UpperArm_L",
+    "Hand_L": "Forearm_L",
+    "Grip_L": "Hand_L",
+    "Thigh_L": "Hips",
+    "Shin_L": "Thigh_L",
+    "Foot_L": "Shin_L",
+    "Sole_L": "Foot_L",
+    "Clavicle_R": "Chest",
+    "UpperArm_R": "Clavicle_R",
+    "Forearm_R": "UpperArm_R",
+    "Hand_R": "Forearm_R",
+    "Grip_R": "Hand_R",
+    "Thigh_R": "Hips",
+    "Shin_R": "Thigh_R",
+    "Foot_R": "Shin_R",
+    "Sole_R": "Foot_R",
+    "Mouth": "Head",
+    "Keytar": "Chest",
+    "Ribbon": "Keytar",
+    "Key4": "Keytar",
+    "Key5": "Keytar",
+    "Key7": "Keytar",
+    "Key8": "Keytar",
+    "Key9": "Keytar",
+    "Key10": "Keytar",
+    "Key12": "Keytar",
+    "Key13": "Keytar",
+    "Middle": "Grip_R",
+    "MiddleTip": "Middle",
+    "Index": "Grip_R",
+    "IndexTip": "Index"
+  },
+  "clips": {
+    "Rest": {
+      "frames": 24,
+      "loop": true,
+      "beats": 0
+    },
+    "Verse": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Chorus": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Break": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    }
+  },
+  "age": "Adult",
+  "style": "varsity",
+  "skeleton": "Alpine-Stage-1",
+  "fps": 24,
+  "role": "keytar",
+  "scale": 1.032,
+  "placement": [
+    1.46,
+    0.79,
+    0.666
+  ],
+  "bounds": [
+    [
+      -0.61842,
+      0.063286,
+      -0.198144
+    ],
+    [
+      0.61842,
+      1.9092,
+      0.320436
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 17697,
+      "meshes": 1,
+      "webTextureSize": 512,
+      "web": "Web/StageKeytar_LOD0.glb",
+      "unity": "Unity/StageKeytar_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 4036,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/StageKeytar_LOD1.glb",
+      "unity": "Unity/StageKeytar_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 2572,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/StageKeytar_LOD2.glb",
+      "unity": "Unity/StageKeytar_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/StageKeytar.blend": "95c5930fc601d4db07d8fd13fbe0b1bd740a016ce201c6017068c0a7c9c03bb8",
+    "Exports/Unity/Textures/StageKeytar_BaseColor.png": "10ffb82079cd75feb1f252444a5c4510d078d1268f76574e972e88b56126d14e",
+    "Exports/Unity/Textures/StageKeytar_Emission.png": "b682fc32a231bb20e87518f0e28ec02735457d72a3d95e0126cbe5201b0a8688",
+    "Exports/Unity/Textures/StageKeytar_MetalSmooth.png": "944e953d7e2e5a432415d5df653684c18add325cd7386ec3c962d4bf24e95592",
+    "Exports/Unity/Textures/StageKeytar_Normal.png": "66fb691c31a8ff4d99c54ae3199ce73fe71cafb07d6e356c88b3890101a1709e",
+    "Exports/Unity/Textures/StageKeytar_Occlusion.png": "e9b0960a6f0235ba5740a6f89a05d2e5abf53f74ba2b81f91954a5ee9c282e8c",
+    "Exports/Web/StageKeytar_LOD0.glb": "dd600f2e0777e30692455a94dc195eeaed53dc935ae93e2504d5327a6fa14b96",
+    "Exports/Unity/StageKeytar_LOD0.fbx": "bea10e87eb4b1cc396b527c59a7ab7e1102ff6c1ddd287cf1450101d7fc4b235",
+    "Exports/Web/StageKeytar_LOD1.glb": "791e04189d38c889612292ac59d63844a27020bafd7e1b98d6656123ab8d5d71",
+    "Exports/Unity/StageKeytar_LOD1.fbx": "8291755a640a5d5caea8aff101edb6d81ea3ae830d9ef7836d6e318a186cc7a3",
+    "Exports/Web/StageKeytar_LOD2.glb": "d7520c154e109d2e16971cf114ec6be0400acca355610dc26bb76b4c3ab85f27",
+    "Exports/Unity/StageKeytar_LOD2.fbx": "f94fdc7bf7f6af24f01482f028180d6ca81ef964faed62d1602dcd53bd87051c"
+  }
+}

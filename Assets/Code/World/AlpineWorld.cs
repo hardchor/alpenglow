@@ -15,7 +15,6 @@ namespace Alpenglow
         public void ReportModels(System.Action<string,int> report) => models.Report=report;
 #endif
         public int DrawCalls => models.Draws;
-        public float Beat {get;set;}
         Slalom match;
         int markedGate;
         readonly List<(ModelBank.Model model,RaceFrame frame,ModelDetail detail)> courseFrames=new();
@@ -40,8 +39,6 @@ namespace Alpenglow
                 => Place(facilities,id,centre+rot*new Vector3(x,y,z),rot,scale);
             Item("BandStage",0,0,0);
             Item("StageLights",0,4.14f,-1.1f);
-            Item("NorwegianFlag",1.24f,4.16f,-1.09f);
-            Item("SwedishFlag",-1.19f,4.16f,-1.09f);
             for(int i=0;i<g.clubs.Length;i++)
             {
                 var house=g.clubs[i];
@@ -62,30 +59,6 @@ namespace Alpenglow
                 }
             }
         }
-        void Band(Season g)
-        {
-            var centre=map.Ground(g.StageCentre);
-            if(g.s.tick>=Season.LastDance) return;
-            var rot=Quaternion.Euler(0,g.StageYaw,0);
-            int bar=0;
-            foreach(var house in g.clubs)
-            {
-                bar++;
-                float toast=Season.Toast(g.Seconds);
-                var stance=new ModelBank.Motion(pose:new Vector4(1-toast,toast,0,0));
-                models.Put(models.Get("Regulars"+bar),CrowdFit.Regulars(map,house),CrowdFit.Regular,stance);
-            }
-            if(!models.Visible(centre,7)) return;
-            float beat=Beat*PI*2;
-            float pulse=Sin(beat),sway=Sin(beat*.25f);
-            void Member(string id,float x,float y,float z,float twist,Vector4 pose)
-                => models.Put(id,centre+rot*new Vector3(x,y,z),rot*Quaternion.Euler(0,twist,0),CrowdFit.Musician,
-                    new ModelBank.Motion(pose:pose));
-            Member("Singer",1.54f,.80f,.83f,6*sway,new Vector4(.48f+.51f*sway,pulse,0,Sin(beat-.8f)));
-            Member("Drummer",0,.81f,-.64f,1.8f*sway,new Vector4(.29f+.59f*Cos(beat),.29f-.64f*Cos(beat),0,pulse));
-            Member("Guitarist",-1.48f,.80f,.65f,7*Sin(beat*.5f),new Vector4(Sin(beat*2),sway,0,Sin(beat-.45f)));
-        }
-
         public void Preview(Route q,bool cable,bool piste,bool valid,IList<Vector2> pins=null,Building site=null)
         {
             Clear(preview);
@@ -205,7 +178,8 @@ namespace Alpenglow
         public void Draw(Season g,float blend=1,Slalom race=null,float replay=-1,Visitor watched=null,TourFork fork=default)
         {
             Infrastructure(g);
-            SlalomArt(race);
+            bool pastFinish=race!=null && race.runOut>.23f && replay<0;
+            SlalomArt(pastFinish || race?.ride!=null?null:race);
             Market(g);
             Lights(g,race?.night==true);
             // The skiing camera aims down the run. Protect the actual
@@ -222,12 +196,12 @@ namespace Alpenglow
             Fingerpost(g,watched,fork);
             Submit(town);
             Submit(gardens);
+            Band(g);
             Submit(facilities);
             Submit(trees);
             Submit(planned);
             Traffic(g,blend);
-            MovingInfrastructure(g,blend);
-            Band(g);
+            MovingInfrastructure(g,blend,race?.ride);
             Wildlife(g);
             Chimneys(g);
             Festivities(g);
@@ -235,6 +209,11 @@ namespace Alpenglow
             {
                 SnowHistory();
                 foreach(var person in g.s.people) Person(g,person,blend);
+            }
+            else if(race.ride!=null) Person(g,race.ride.passenger,1);
+            else if(pastFinish)
+            {
+                if(!Helmet) Person(g,race.rider,1);
             }
             else
             {
@@ -263,7 +242,9 @@ namespace Alpenglow
                     if(race.GhostAt(race.Elapsed)) Person(g,race.ghost,1,true);
                 }
             }
-            DrawRiders(g,blend,race==null?g.Seconds-(1-blend)*Season.Dt:replay>=0?replay:Max(race.Elapsed,race.partner?.Elapsed??0));
+            float clock=race==null?g.Seconds-(1-blend)*Season.Dt:
+                replay>=0?replay:race.ride?.seconds??(Max(race.Elapsed,race.partner?.Elapsed??0)+race.runOut);
+            DrawRiders(g,race?.ride!=null?1:blend,clock);
             StowProps();
             models.End();
             EndWeather();

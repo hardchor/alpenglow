@@ -34,10 +34,10 @@ namespace Alpenglow
                 switch(chapter)
                 {
                     case 0:
-                        if(g.net.trips.Count==0) ChoosePlan(Selected); else AllSites("cafe");
+                        if(g.net.trips.Count==0) ShowPlans(); else AllSites("cafe");
                         break;
                     case 1: Open("Race"); break;
-                    case 2: ChoosePlan(Selected); break;
+                    case 2: ShowPlans(); break;
                     case 3: Open("Tours"); break;
                 }
             }

@@ -127,11 +127,114 @@ namespace Alpenglow
             }
             Record($"Contact {samples} poses, max penetration {peak:F4} m, max air {air:F4} m, chair error {seam:F5} m");
             Check(peak<.01f && air<.01f,"on-snow equipment contact");
+            foreach(var frame in WalkingChecks()) yield return frame;
+            foreach(var frame in FootbridgeWalk()) yield return frame;
             foreach(var frame in TerraceVisits()) yield return frame;
             foreach(var frame in Actions()) yield return frame;
             foreach(var frame in Crowd()) yield return frame;
             foreach(var frame in Reel()) yield return frame;
             foreach(var frame in Junctions()) yield return frame;
+        }
+
+        // A straight pass along the pavement isolates sole motion from turns.
+        // Measure the rendered bones after playback, including the heel roll.
+        IEnumerable WalkingChecks()
+        {
+            foreach(bool board in new[]{false,true})
+            for(int fit=0;fit<4;fit++)
+            {
+                var p=OnSlope(board);
+                var game=g.Game;
+                p.profile=Profile(fit);
+                p.Enter(Activity.Rest);
+                p.onSnow=false; p.hasWalk=true; p.plan=Array.Empty<Leg>();
+                var start=game.map.Beside(game.map.towns[2].x-36,-6.76f);
+                p.heading=game.map.AlongRoad(start.x); p.pos=start;
+                p.speed=1.32f; p.walked=0;
+                g.Follow(p.id); Chase(80,9,4.2f);
+                yield return wait;
+                var body=g.RiderRoot(p);
+                var joints=body.GetComponentsInChildren<Transform>().ToDictionary(n=>n.name);
+                var soles=new[]{joints["Sole_L"],joints["Sole_R"]};
+                float size=joints["Spine"].localPosition.y/.151f;
+                var last=new Vector3[2];
+                float slip=0,clearance=0,miss=0,heel=0,toe=0;
+                int flat=0;
+                for(int i=0;i<54;i++)
+                {
+                    p.walked+=p.speed*Season.Dt;
+                    p.pos=start+p.heading*p.walked;
+                    game.s.elapsed++;
+                    yield return null;
+                    float support=float.PositiveInfinity;
+                    for(int j=0;j<2;j++)
+                    {
+                        var local=body.InverseTransformPoint(soles[j].position);
+                        float roll=Vector3.Dot(soles[j].forward,body.up);
+                        heel=Max(heel,roll); toe=Max(toe,-roll);
+                        support=Min(support,local.y-.149f*size*Abs(roll));
+                        clearance=Max(clearance,local.y);
+                        if(i>0 && Max(Abs(last[j].y),Abs(local.y))<.0005f)
+                        {
+                            slip=Max(slip,Abs(local.z-last[j].z+p.speed*Season.Dt));
+                            flat++;
+                        }
+                        last[j]=local;
+                    }
+                    miss=Max(miss,Abs(support));
+                }
+                Record($"Walk {g.RiderId(p)}  {flat} flat samples, peak slide {slip:F5} m, contact error {miss:F5} m, swing {clearance:F3} m");
+                Check(flat>=10 && slip<.001f && miss<.003f,"support boot planted");
+                Check(heel>.12f && toe>.22f && clearance>.06f*size,"heel strike, toe push and swing");
+                var frozen=soles[0].position;
+                Chase(80,9,17);
+                yield return wait;
+                Check(body==g.RiderRoot(p) && Vector3.Distance(frozen,soles[0].position)<.001f,"paused stride survives zoom");
+                p.speed=0; p.stay=2;
+                game.s.elapsed+=7;
+                yield return null; yield return null;
+                Check(body==g.RiderRoot(p) && soles.All(t=>Abs(body.InverseTransformPoint(t.position).y)<.001f),
+                    "same guest settles on both feet");
+            }
+        }
+
+        IEnumerable FootbridgeWalk()
+        {
+            var p=OnSlope(false);
+            var map=g.Game.map;
+            var centre=map.Beside(map.towns[2].x,14.44f);
+            p.Enter(Activity.Crossing);
+            p.onSnow=false; p.trip=new Transfer(); p.heading=Vector2.down;
+            p.speed=2.8f; p.walked=0;
+            p.pos=centre+Vector2.up*7.5f;
+            Chase(55,12,5);
+            yield return wait;
+            var soles=g.RiderRoot(p).GetComponentsInChildren<Transform>().Where(n=>n.name is "Sole_L" or "Sole_R").ToArray();
+            float last=g.RiderRoot(p).position.y,step=0,error=0,sink=0;
+            for(int i=1;i<=150;i++)
+            {
+                p.walked=i*.1f;
+                p.pos=centre+Vector2.up*(7.5f-p.walked);
+                g.Game.s.elapsed++;
+                yield return null;
+                float y=g.RiderRoot(p).position.y;
+                step=Max(step,Abs(y-last));
+                if(Abs(7.5f-p.walked)<5.65f) error=Max(error,Abs(y-map.Height(centre)-.55f));
+                last=y;
+                foreach(var sole in soles)
+                for(int end=-1;end<=1;end++)
+                {
+                    var pt=sole.position+sole.forward*(end*.149f);
+                    float z=pt.z-centre.y;
+                    float h=Lerp(.55f,z>0?.142f:0,(Abs(z)-5.68f)/1.4f);
+                    sink=Max(sink,map.Height(centre)+h-pt.y);
+                }
+                if(i==75) Picture("footbridge");
+                if(i==139) Picture("footbridge-ramp");
+            }
+            Record($"Footbridge peak rise or drop per 10 cm {step:F4} m, deck error {error:F4} m, peak boot penetration {sink:F4} m");
+            Check(soles.Length==2 && sink<.015f,"heel and toe follow both ramps");
+            Check(step<.06f && error<.002f,"continuous approaches and level bridge deck");
         }
 
         IEnumerable TerraceVisits()
@@ -161,6 +264,7 @@ namespace Alpenglow
                 g.Follow(p.id); Chase(22,17,6);
                 var stages=new List<string>();
                 Vector3? parked=null;
+                bool sampled=false;
                 for(int i=0;i<100;i++)
                 {
                     game.Advance(4);
@@ -180,6 +284,15 @@ namespace Alpenglow
                     if(p.Dancing)
                     {
                         Check(g.RiderAction(p)=="Dance","dance with same outfit");
+                        if(!sampled && p.time>.55f)
+                        {
+                            sampled=true;
+                            float sole=Min(body.InverseTransformPoint(bones["Sole_L"].position).y,
+                                body.InverseTransformPoint(bones["Sole_R"].position).y);
+                            Check(Abs(sole)<.003f,"floor contact "+g.RiderId(p)+" "+sole);
+                            var clubName=game.clubs[club].Model;
+                            if(!board) Picture("floor-"+clubName+"-"+fit);
+                        }
                         p.recovery=Min(p.recovery,6);
                     }
                     if(!p.Parked && !p.Handling)
@@ -201,7 +314,7 @@ namespace Alpenglow
                         break;
                     }
                 }
-                Check(string.Join(",",stages)=="Approach,Stow,ToFloor,Dance,ToRack,Collect,StepAway,Exit" &&
+                Check(sampled && string.Join(",",stages)=="Approach,Stow,ToFloor,Dance,ToRack,Collect,StepAway,Exit" &&
                     game.s.show.admissions[club]==admissions+1,"one admission and pickup "+string.Join(",",stages));
                 Record("Terrace "+g.RiderId(p)+"  "+string.Join(" ",stages));
             }

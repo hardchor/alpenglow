@@ -18,7 +18,8 @@ namespace Alpenglow
         public int Selected {get; private set;}
         public int Rate {get; private set;}=1;
         public bool Manual {get; private set;}
-        public bool Paused {get; private set;}
+        bool stopped;
+        public bool Paused {get=>stopped || Page=="Menu"; private set=>stopped=value;}
         public bool Title {get; private set;}=true;
         public string Page {get; private set;}
         public string Notice {get; private set;}
@@ -77,9 +78,11 @@ namespace Alpenglow
         {
             panel.RegisterUIReloadCallback(Bind);
             EnableInput();
+            UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering+=RenderChase;
         }
         void OnDisable()
         {
+            UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering-=RenderChase;
             DisableInput();
             panel.UnregisterUIReloadCallback(Bind);
         }
@@ -89,6 +92,7 @@ namespace Alpenglow
         }
         void OnDestroy()
         {
+            if(blur!=null) Destroy(blur.material);
             if(otherView!=null) Destroy(otherView.gameObject);
             DisposeInterface();
             world?.Dispose();
@@ -109,11 +113,13 @@ namespace Alpenglow
         }
         void ResetView()
         {
+            if(Page=="Menu") Page=null;
             titleSettings=false;
             narrator.Stop();
             nextLine=0;
             ambience=1;
             quickSki=false;
+            ResetSkiSession();
             peaks=null;
             ReleaseCap();
             returnTo=null; buildGroup=null; settingsTab=crewTab=pisteTab=0; trails=false;
@@ -234,7 +240,7 @@ namespace Alpenglow
             if(Game==null) return;
             Input();
             Simulate();
-            CameraUpdate(false);
+            if(Page!="Menu") CameraUpdate(false);
             if(!Title)
             {
                 if(Game.Notices!=noticeId)
@@ -260,7 +266,7 @@ namespace Alpenglow
                     Refresh();
                     nextText=Time.unscaledTime+.12f;
                 }
-                Overlay();
+                if(Page!="Menu") Overlay();
             }
         }
         double lastFrame;
@@ -287,7 +293,7 @@ namespace Alpenglow
                     if(replay>=(Race.free?Max(Race.Elapsed,Race.partner?.Elapsed??0):Race.result.raw)) { replay=-1; needsHud=true; }
                     return;
                 }
-                if(Race.Complete) return;
+                if(Race.Complete) { TravelOn(delta); return; }
                 pending+=delta*Season.Hz;
                 while(pending>=1 && !Race.Complete)
                 {
@@ -302,6 +308,7 @@ namespace Alpenglow
                     if(Race.Complete)
                     {
                         peaks?.Record(Game.s,Race);
+                        if(Exploring) FindConnections();
                         needsHud=dirty=true; pending=0;
                     }
                 }

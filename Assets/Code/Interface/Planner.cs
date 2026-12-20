@@ -11,10 +11,14 @@ namespace Alpenglow
         {
             resetScroll=true;
             Selected=(i+map.routes.Length)%map.routes.Length;
+            ShowPlans();
+            Frame(map.routes[Selected],true,true);
+        }
+        void ShowPlans()
+        {
             Open("Plans");
             var q=map.routes[Selected];
             var quote=Game.Plan(Selected);
-            Frame(q,true,true);
             world.Preview(q,quote.lift,quote.run,quote.Valid);
         }
         public void Purchase()

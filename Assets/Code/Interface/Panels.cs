@@ -55,8 +55,10 @@ namespace Alpenglow
             Button(row,"›",()=>ChoosePlan(Selected+1),"small","next");
             Gap(body);
             var peak=Row(body);
-            Label(peak,q.name,"big bold");
+            Label(peak,q.name,"big bold grow");
             Label(peak,Grade(q.grade).ToUpperInvariant(),"badge");
+            Gap(peak);
+            Glyph(peak,"fit","Show route on the mountain",()=>Frame(q,true,true),"locate-plan");
             Note(q.notes);
             Elevation(q);
             Stat("Length  /  Drop",$"{q.distance:0} m  /  {q.drop:0} m");
@@ -76,7 +78,7 @@ namespace Alpenglow
                     buy.SetEnabled(affordable);
                     if(affordable==shortfall) needsHud=true;
                 });
-                if(shortfall) Act("View financing",()=>{ Open("Finance");returnTo=()=>ChoosePlan(Selected); });
+                if(shortfall) Act("View financing",()=>{ Open("Finance");returnTo=()=>ShowPlans(); });
                 else if(!Game.s.opening) Note("Your first connected circuit opens the resort. Guests buy a day pass at the ticket hall.");
             }
             else
@@ -131,7 +133,7 @@ namespace Alpenglow
             }
             if(buildGroup=="village") LinkPage("Village life & suggested sites","village","Village");
             else if(buildGroup=="snow") LinkPage("Grooming & patrol","crew","Crew");
-            else Act("Browse eight complete circuits",()=>ChoosePlan(Selected),"positive");
+            else Act("Browse eight complete circuits",()=>ShowPlans(),"positive");
         }
         void DrawTools()
         {

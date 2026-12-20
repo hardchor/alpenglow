@@ -19,6 +19,10 @@ namespace Alpenglow
         Vector2 den;
         public static Vector2 Pos(Visitor p,float alpha)
             => p.previous && p.lastMode==p.mode?Vector2.Lerp(p.lastPos,p.pos,alpha):p.pos;
+        public static float WalkMetres(Visitor p,float blend)
+            => p.walked-(p.previous && p.lastMode==p.mode?(1-blend)*Vector2.Distance(p.lastPos,p.pos):0);
+        public static float PushPhase(Visitor p,float blend)
+            => Repeat(WalkMetres(p,blend)/(p.board?2.45f:3.1f)+p.id*.137f,1);
         public static Vector2 Direction(Visitor p,float alpha)
         {
             var dir=p.previous && p.lastMode==p.mode?Vector2.Lerp(p.lastHeading,p.heading,alpha):p.heading;
@@ -52,10 +56,16 @@ namespace Alpenglow
             if(p.mode==Activity.Ski && Jump.Pose(p,blend) is {flying:true} air)
                 return new Vector3(point.x,Max(air.height,g.snow.Top(point)),point.y);
             float offset=0;
-            if(p.mode==Activity.Crossing) offset=g.CrossingHeight(p);
+            if(p.mode==Activity.Crossing)
+            {
+                if(!p.onSnow && p.trip?.ski!=true) return new Vector3(point.x,FootCrossing(map,point),point.y);
+                offset=g.CrossingHeight(p);
+            }
+            else if(!p.onSnow && p.plaza>0 && (p.mode is Activity.Visit or Activity.Rejoin) && g.Shop(p.plaza) is Building plaza)
+                offset=SkiContact.PavingHeight(point,plaza,.095f);
             else if(p.mode==Activity.Ski || p.mode==Activity.Fall || p.mode==Activity.Stranded)
                 offset=Snowpack.Skin+g.snow.RiseAt(point);
-            else if(Abs(map.Offset(point))<8.5f) offset=.16f;
+            else if(Abs(map.Offset(point))<8.5f) offset=RiderAnimator.OnFoot(g,p) ? .142f : .16f;
             return map.Ground(point,offset);
         }
         public bool Rendered(Season g,Visitor p)
@@ -70,8 +80,11 @@ namespace Alpenglow
         // foot clears the snow. The imported walking pose starts at full stride.
         static Vector4 Walk(float phase,float pace,float rest,float glance)
         {
-            float lift=Sin(phase)*pace;
-            return new Vector4(Cos(phase)*pace-rest,Max(0,-lift),Max(0,lift),glance);
+            float lift=Sin(phase);
+            // The rigid crowd meshes have a single hip hinge. Keep the
+            // supporting leg close to constant speed, ease through reversal.
+            float swing=Asin(.985f*Cos(phase))/1.3974f;
+            return new Vector4(swing*pace-rest,Max(0,-lift)*pace*.72f,Max(0,lift)*pace*.72f,glance);
         }
 
         // The goggles pose was fitted to the right mitten of both sports in
@@ -115,7 +128,7 @@ namespace Alpenglow
             var dir=Direction(p,blend);
             string pose=p.board?"Snowboarder":"Skier";
             float time=g.Seconds-(1-blend)*Season.Dt;
-            float step=time*6.1f+p.id;
+            float step=p.Skiing?0:WalkMetres(p,blend)*(2*PI/(1.14f*ageScale))+p.id;
             float look=Sin(time*1.36f+1.3f*p.id)*.61f+Sin(time*2.03f+p.id)*.39f;
             Vector4 gesture=default,edges=default;
             var rot=Face(dir);
@@ -127,7 +140,8 @@ namespace Alpenglow
                 pose+="Seated";
                 rot=Face(chair.cable.Uphill);
                 float swing=SmoothStep(0,1,(sole.y-map.Height(p.pos)-.16f)/1.1f)*sit;
-                gesture=new Vector4(Sin(step*.42f)*swing,Sin(step*.42f-.96f)*swing,1-sit,look*sit);
+                float kick=time*2.56f+p.id;
+                gesture=new Vector4(Sin(kick)*swing,Sin(kick-.96f)*swing,1-sit,look*sit);
             }
             else if(p.mode==Activity.Break)
             {
@@ -148,7 +162,13 @@ namespace Alpenglow
                 rot=Slope(p.pos,dir);
                 gesture=new Vector4(style==0?.58f*sway+.25f*accent:Sin(beat-.77f)*.8f,
                     style==2?.59f*accent:-.82f*Sin(beat-.23f),sway,.67f*accent+.26f*sway);
-                if(!p.Dancing) gesture*=.18f;
+                if(!p.Dancing)
+                {
+                    // This guest is between the rack and the dance floor.
+                    // Keep the parked gear in its slot and move with the feet.
+                    float pace=Clamp01(p.speed/1.4f);
+                    gesture=new Vector4(-Sin(step),Sin(step),.38f*Cos(step),.22f*look)*pace;
+                }
                 models.Put(pose,at,rot,CrowdFit.Dancer*ageScale,new ModelBank.Motion(pose:gesture),Jacket(p),p);
                 return;
             }
@@ -217,7 +237,7 @@ namespace Alpenglow
             {
                 // Carry the skis through the doors, including the turns on
                 // the island. Put them on again at the head of the run.
-                gesture=Walk(step,Clamp01(p.speed/3),1,look*.37f);
+                gesture=Walk(step,1.47f*Clamp01(p.speed/1.26f),1,look*.37f);
                 at.y+=Snowpack.Skin-CrowdFit.Boot*size;
                 pose+="Carry";
             }
@@ -225,9 +245,10 @@ namespace Alpenglow
             {
                 pose+="Traverse";
                 float pace=Clamp01(p.speed*.66f);
-                float stroke=Sin(step*.78f)*pace;
+                float push=PushPhase(p,blend)*2*PI;
+                float stroke=Sin(push)*pace;
                 float check=Season.CheckBindings(p,time);
-                gesture=new Vector4(stroke,p.board?Max(0,Cos(step*.78f))*pace:stroke,check,look*.62f*(1-check));
+                gesture=new Vector4(stroke,p.board?Max(0,Cos(push))*pace:stroke,check,look*.62f*(1-check));
                 if(p.mode!=Activity.Crossing && Abs(map.Offset(p.pos))>8.5f)
                     at=SkiContact.Place(g.snow,Pos(p,blend),dir,p.board,out rot,p.plaza>0?g.Shop(p.plaza):null,size);
                 else
@@ -246,7 +267,7 @@ namespace Alpenglow
             {
                 var action=g.Platform(p,blend);
                 bool idle=p.mode==Activity.Waiting && p.speed<=.05f || p.mode==Activity.Rest && p.stay>0;
-                float stride=Min(p.speed*.5f,1);
+                float stride=1.47f*Clamp01(p.speed/1.26f);
                 if(idle)
                 {
                     bool hail=action.wave>.59f,reach=action.adjust>.6f;
@@ -261,7 +282,7 @@ namespace Alpenglow
                     pose+="Carry";
                     gesture=Walk(step,stride,1,look*.58f);
                 }
-                at.y+=(-CrowdFit.Boot+stride*Abs(Sin(step))*.031f)*size;
+                at.y+=(-CrowdFit.Boot+stride*Sin(step)*Sin(step)*.017f)*size;
                 rot*=Quaternion.Euler(0,Sin(step)*stride*3,0);
                 if(idle && action.adjust>.67f && action.wave<=.59f) Handset(at,rot,size,action.adjust,action.photo);
             }

@@ -15,7 +15,7 @@ namespace Alpenglow
         ScrollView scroll;
         string drawnPage;
         float scrollTop;
-        string question,prompt;
+        string question,prompt,confirmText;
         Action accepted;
         string Money(double cash) => (cash<0?"−":"")+"€"+Math.Abs(cash).ToString("N0",CultureInfo.InvariantCulture);
         string Signed(double value) => (value>=0?"+":"")+Money(value);
@@ -74,9 +74,9 @@ namespace Alpenglow
             var fill=Box(Box(body,"swatch"),"fill");
             reads.Add(()=>fill.style.width=Length.Percent(100*Clamp01(read())));
         }
-        void Ask(string title,string details,Action yes)
+        void Ask(string title,string details,Action yes,string confirm="Confirm")
         {
-            question=title; prompt=details; accepted=yes;
+            question=title; prompt=details; accepted=yes; confirmText=confirm;
             needsHud=true;
         }
         void ConfirmBox()
@@ -90,7 +90,7 @@ namespace Alpenglow
             var row=Row(modal);
             Button(row,"Cancel",CancelConfirm,"grow");
             Gap(row);
-            Button(row,"Confirm",()=>{
+            Button(row,confirmText,()=>{
                 var yes=accepted;
                 CancelConfirm();
                 yes?.Invoke();
@@ -104,6 +104,28 @@ namespace Alpenglow
         }
         public void Open(string page)
         {
+            // A pause overlays the current tool. Leave its draft, subject and back stack intact.
+            if(page=="Menu")
+            {
+                if(Page!="Menu")
+                {
+                    pauseOrigin=Page;
+                    pauseScroll=scroll?.scrollOffset.y??0;
+                    Page="Menu";
+                    ResetInput();
+                    settingsTab=0;
+                }
+                ShowPause(PauseView.Home);
+                return;
+            }
+            if(Page=="Menu")
+            {
+                Page=pauseOrigin;
+                ResetInput();
+                needsHud=true;
+                nextText=0;
+                if(page==null) { restoreScroll=pauseScroll; return; }
+            }
             snowProbe=null;
             bool keepSubject=page=="Gallery" && (Page=="Photo" || Reviewing) && watch!=Watch.Photo;
             if(Reviewing && !keepSubject)
@@ -122,7 +144,6 @@ namespace Alpenglow
             if(page!="Follow" && page!="Band" && page!="Photo" && IsTracking && !keepSubject) Unfollow();
             if(page!=Page)
             {
-                if(page=="Menu") settingsTab=0;
                 if(page=="Inspect") pisteTab=0;
                 if(page=="Crew") crewTab=0;
                 returnTo=null;
@@ -146,6 +167,7 @@ namespace Alpenglow
             nameField=null;
             Root.Clear();
             if(Title) TitleScreen();
+            else if(Page=="Menu") PausePanel();
             else
             {
                 holder=Box(Root,"overlay");
@@ -166,7 +188,7 @@ namespace Alpenglow
                 else if(Race!=null) RaceHud();
                 else PhotoHud();
             }
-            toast=Label(Box(Root,"toast-holder"),Notice,"toast bold");
+            toast=Label(Box(Root,Page=="Menu"?"toast-holder paused-toast":"toast-holder"),Notice,"toast bold");
             if(question!=null) ConfirmBox();
             Refresh();
         }
@@ -205,6 +227,8 @@ namespace Alpenglow
                 body=Box(Root,"intro-settings dark capture");
                 Label(body,"SETTINGS","eyebrow gold");
                 DisplaySwitch();
+                MotionBlurSwitch();
+                ChaseLeanSlider();
                 NarrationSwitch();
                 body=null;
             }
@@ -251,6 +275,7 @@ namespace Alpenglow
             var header=Box(Root,"header row");
             var profile=Box(header,"cluster dark row capture");
             var brand=Button(profile,"",()=>{ if(g.InCareer) ShowCareer(); else Open("Goals"); },"plain row identity","resort");
+            Hint(brand,g.InCareer?"Mountain career":"Goals & Glemmtal Cup");
             Logo(brand);
             var identity=Box(brand);
             Label(identity,Visiting?"VISITING":g.InCareer?"CAREER":"ALPENGLOW","brand condensed light");
@@ -265,6 +290,7 @@ namespace Alpenglow
             {
                 Box(profile,"divider");
                 var cell=Button(profile,"",()=>Open(page),"stat plain row",page.ToLowerInvariant());
+                Hint(cell,page=="Finance"?"Finance & passes":page=="Reviews"?"Guest book":"Guest details");
                 Art(cell,icon,"stat-symbol");
                 var numbers=Box(cell);
                 Label(numbers,caption,"eyebrow subtle"); Live(numbers,value,"value "+css);
@@ -275,6 +301,7 @@ namespace Alpenglow
             var right=Box(header,"row");
             var clock=Box(right,"cluster dark row capture");
             var weather=Button(clock,"",()=>Open("Weather"),"stat plain row","weather");
+            Hint(weather,"Forecast");
             var date=Box(weather);
             Live(date,()=>$"DAY {s.day}","eyebrow subtle");
             Live(date,()=>g.Clock,"clock condensed light");
@@ -284,7 +311,7 @@ namespace Alpenglow
             reads.Add(()=>{
                 string next=g.Weather.sun<.35f?"i-snow":g.AfterHours?"i-moon":"sun";
                 if(symbol!=next) { symbol=next; sun.style.backgroundImage=new StyleBackground(Artwork(next)); }
-                weather.tooltip=g.Weather.name+"   /   Week "+s.week+" · Day "+g.WeekDay;
+                weather.tooltip="Forecast   ·   "+g.Weather.name+"   /   Week "+s.week+" · Day "+g.WeekDay;
             });
             Box(clock,"divider");
             var pause=Glyph(clock,"pause","Pause or resume (Space)",Pause,"pause");
@@ -296,9 +323,8 @@ namespace Alpenglow
                     Button(clock,n+"×",()=>Speed(speed),"dial plain","speed"+speed);
                 reads.Add(()=>b.EnableInClassList("running",EffectiveSpeed==speed));
             }
-            var options=Glyph(right,"settings","Settings and saves",()=>Open(Page=="Menu"?null:"Menu"),"menu");
+            var options=Glyph(right,"settings","Game menu (Esc)",()=>Open("Menu"),"menu");
             options.AddToClassList("settings-key");
-            options.EnableInClassList("running",Page=="Menu");
             var corner=Box(Root,"corner row capture");
             if(Visiting) { Button(corner,"Visit & return",()=>Open("Visits"),"invert","visits"); return; }
             var winter=Button(corner,"",()=>Open("Calendar"),"invert","calendar");
@@ -347,7 +373,7 @@ namespace Alpenglow
                 bool on=Page==page && (page!="Build" || buildGroup==group);
                 var b=Button(bar,"",()=>{
                     if(on) Open(null);
-                    else if(page=="Plans") ChoosePlan(Selected);
+                    else if(page=="Plans") ShowPlans();
                     else { Open(page); if(page=="Build") buildGroup=group; }
                 },"plain",icon);
                 b.EnableInClassList("chosen",on || Page==null && page=="Plans" && !Game.s.opening);
@@ -364,6 +390,7 @@ namespace Alpenglow
         void Drawer()
         {
             var drawer=Box(Root,"drawer capture");
+            if(Page=="Manage") drawer.AddToClassList("directory");
             drawer.pickingMode=PickingMode.Position;
             var heading=Box(drawer,"row skyline");
             if(returnTo!=null) Glyph(heading,"back","Back",BackPanel,"back");
@@ -373,16 +400,20 @@ namespace Alpenglow
                 "Facilities"=>"Facilities","Draw"=>item.name,
                 "Crew"=>"Mountain crew","Patrol"=>"Ski patrol","Village"=>"Village life","Map"=>"Glemmtal","Inspect"=>Active?.spec.name,
                 "Transit"=>"Ski buses & bridges","Guests"=>"Guests","Reviews"=>"Guest book","Nightlife"=>"Après-ski","Radio"=>"Resort radio","Sites"=>"Surveyed sites",
-                "Stories"=>"Guest journal","Career"=>"Mountain career","Report"=>"Daily report","Goals"=>"Goals & cup","Calendar"=>"Winter calendar","Race"=>"Slalom","Free"=>"Free skiing","Menu"=>"Settings","Visits"=>Visiting?"Guest valley":"Share & visit",
+                "Stories"=>"Guest journal","Career"=>"Mountain career","Report"=>"Daily report","Goals"=>"Goals & cup","Calendar"=>"Winter calendar","Race"=>"Slalom","Free"=>"Free skiing","Visits"=>Visiting?"Guest valley":"Share & visit",
                 "Camera"=>"Postcards","Gallery"=>"Album","Help"=>"Field guide","Music"=>"Stage music","Finance"=>"Finances","Weather"=>"Forecast", _=>Page
             };
             var title=Label(heading,headingText?.ToUpperInvariant(),"drawer-title condensed grow");
             title.tooltip=headingText;
             Glyph(heading,"close","Close (Esc)",()=>{ if(quickSki) MainMenu(); else Open(null); },"close");
+            ScrollBody(drawer,Panels);
+        }
+        void ScrollBody(VisualElement drawer,Action content)
+        {
             scroll=Add(drawer,new ScrollView(ScrollViewMode.Vertical){horizontalScrollerVisibility=ScrollerVisibility.Hidden},"");
             body=scroll.contentContainer;
             body.AddToClassList("column");
-            Panels();
+            content();
             if(scrollTop>0)
             {
                 var sv=scroll;

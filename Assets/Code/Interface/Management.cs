@@ -12,7 +12,6 @@ namespace Alpenglow
             switch(Page)
             {
                 case "Music": MusicMenu(); break;
-                case "Menu": Menu(); break;
                 case "Play": Activities(); break;
                 case "Facilities": Overview(); break;
                 case "Visits": VisitPanel(); break;
@@ -48,7 +47,7 @@ namespace Alpenglow
             if(Game.net.trips.Count==0)
             {
                 Note("Guests need a lift and a return piste.");
-                Act("Lift plans",()=>ChoosePlan(Selected),"primary large","first-plan");
+                Act("Lift plans",()=>ShowPlans(),"primary large","first-plan");
             }
             else
             {
@@ -72,84 +71,35 @@ namespace Alpenglow
         void DirectoryPanel()
         {
             var s=Game.s;
-            if(Game.InCareer) MenuItem("Mountain career","cup",()=>Browse(()=>ShowCareer()),"to-Career","Winter "+Game.WinterNumber);
-            LinkPage("Goals & Glemmtal Cup","cup","Goals");
-            LinkPage("Winter calendar","calendar","Calendar","Day "+s.day);
-            LinkPage("Resort radio","radio","Radio","I");
-            LinkPage("Forecast","sun","Weather",status:()=>Game.Temperature+"°C");
-            LinkPage("Daily report","finance","Report");
-            Section("Business");
-            LinkPage("Finance & passes","money","Finance",status:()=>Money(s.cash));
-            LinkPage("Guests","people","Guests",status:()=>s.people.Count+" in resort");
+            LinkPage("Daily report","finance","Report",status:()=>Signed(s.books.Profit));
             LinkPage("Bookings & staff","calendar","Bookings",status:()=>s.stays.next.Count+" tomorrow");
-            LinkPage("Village life","village","Village");
             MenuItem("Favourites & ski school","star",()=>Browse(()=>Journal()),"to-Stories",status:()=>s.favourites.Count+" saved");
-            LinkPage("Guest book","guide","Reviews");
-            Section("Mountain");
-            LinkPage("Facilities","lifts","Facilities");
-            LinkPage("Grooming & patrol","crew","Crew",status:()=>Game.Teams==0?"No crew":Game.Busy+" / "+Game.Teams+" busy");
-            LinkPage("Buses & bridges","transit","Transit");
-            LinkPage("Valley map","map","Map");
-        }
-        void Menu()
-        {
-            Tabs("settings",settingsTab,i=>settingsTab=i,"Game","Controls","Saves");
-            if(settingsTab==1)
+            LinkPage("Village sites","village","Village");
+
+            // Only repeat destinations whose usual shortcut isn't on this HUD.
+            if(Game.InCareer) LinkPage("Goals & Glemmtal Cup","cup","Goals");
+            if(Visiting)
             {
-                LinkPage("SpaceMouse","spacemouse","SpaceMouse",controller!=null?"Connected":fly?"Waiting":"Set up","spacemouse");
-                Help();
-                return;
+                LinkPage("Winter calendar","calendar","Calendar");
+                LinkPage("Resort radio","radio","Radio","I");
             }
-            if(settingsTab==2)
-            {
-                Section("Current valley");
-                Label(body,Visiting?"Guest valley":Game.InCareer?"Mountain career":tour?"Saalbach":"My season","big bold");
-                Stat("Day",()=>Game.s.day+"   /   "+Game.Clock);
-                Stat("Balance",()=>Money(Game.s.cash));
-                if(Visiting)
-                {
-                    Note("This visit is temporary. Your home clock is stopped.");
-                    Act("Return home",ReturnHome,"primary","return-home");
-                }
-                else
-                {
-                    Note("Each valley autosaves every minute.");
-                    Act("Save now",()=>Save(),"primary large","save-now");
-                    Act("Save & return to title",()=>{ if(Save(false)) MainMenu(); },"","menu-title");
-                    Section("Saved valleys");
-                    Stat("Mountain career",()=>careerSlot.Exists?"Saved":"No save");
-                    Stat("Sandbox",()=>regular.Exists?"Saved":"No save");
-                    Stat("Saalbach",()=>sample.Exists?"Saved":"No save");
-                }
-                LinkPage(Visiting?"Visit & results":"Share & visit","share","Visits");
-                return;
-            }
-            DisplaySwitch();
-            SoundMenu();
-            Section("Mountain");
-            Switch("Map labels","map",showLabels,()=>{showLabels=!showLabels;StoreSettings();needsHud=true;},"labels");
-            Switch("Compact view","fit",compactView,ToggleCompact,"compact","Hide map, goals and camera tools");
-            Switch("Fast nights","moon",autoNight,()=>{
-                autoNight=!autoNight; StoreSettings(); nightRate=0; needsHud=true;
-            },"fast-night","8× from 23:00 to 07:00");
-            LinkPage("Field guide","guide","Help","?");
-            LinkPage(Visiting?"Visit & return":"Share & visit","share","Visits",null,"share");
+            if(mapCollapsed || compactView) LinkPage("Valley map","map","Map");
         }
         void FieldGuide()
         {
             Section("Open your first slope");
             Note("Choose Plans to preview a lift and its return piste. Check the price, then build both. The first connected loop brings guests to the valley.");
-            Act("Explore lift plans",()=>ChoosePlan(Selected),"primary");
+            Act("Explore lift plans",()=>ShowPlans(),"primary");
             Section("Ski the mountain");
             Note("Free ski pauses the resort. Go to Play or select an open piste. Direct steering lets you slip through the trees. C changes view, R retries, Space pauses and Esc returns.");
             Note("In split screen, use WASD and left Shift for P1. Use the arrows and right Shift for P2. Hold Shift at takeoff for a spin.");
-            Note("Open Play or press F to follow a guest. C takes control on a descent. Steer with A and D, tuck with W and brake with S. Press C again for autopilot.");
+            Note("Open Play or press F to follow a guest. C takes control on a descent. Steer with A and D, tuck with W and brake with S. Release W for tighter turns. Press C again for autopilot.");
             Section("Keep the pistes open");
             Note("Select a piste to find thin snow. Below 16 cm it closes. Place a cannon where it can reach the gap. It runs at −2°C or colder.");
             Note("Grooming smooths worn snow. Buy a snowcat and hire an operator in Crew. Choose Pistes to send them to a run.");
             Section("Plan for closing");
             Note("Check the daily report before committing the last of your balance. Manage opens the forecast, guests, finances and weekly cup.");
-            MenuItem("All controls","controls",()=>{Open("Menu");settingsTab=1;},"guide-controls");
+            MenuItem("All controls","controls",()=>OpenSettings(2),"guide-controls");
             Section("Map credits");
             Note(Resources.Load<TextAsset>("MapCredits").text);
         }
@@ -185,6 +135,7 @@ namespace Alpenglow
             Stat("Steer  /  Throttle  /  Brake","A D  /  W  /  S");
             Note("Gamepad    Left stick or D-pad to steer. Right trigger to tuck, left to brake. South button to skate, north to retry, east to exit. Start pauses.");
             Section("Operations");
+            Stat("Game menu  /  Back","Esc");
             Stat("Pause","Space");
             Stat("1×   2×   4×   8×","1   2   3   4");
             Stat("Crew  /  Radio","J  /  I");
@@ -294,7 +245,7 @@ namespace Alpenglow
                 Note(job.description);
                 Meter(()=>Game.Progress(first)/(float)job.target);
                 Stat("Progress",()=>Min(job.target,Game.Progress(first))+" / "+job.target);
-                if(first==0) Act("Choose a circuit",()=>ChoosePlan(Selected),"primary");
+                if(first==0) Act("Choose a circuit",()=>ShowPlans(),"primary");
                 if(first==2) Act("Find a café site",()=>AllSites("cafe"),"primary");
                 if(first==4) Act("Hire a crew",()=>Open("Crew"),"primary");
             }

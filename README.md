@@ -18,7 +18,9 @@ Follow a guest from the queue to the summit. Take over for the descent, then dri
 |:---:|:---:|
 | [![The resort dashboard above the village, with the Christmas market open beside the river](.github/screenshots/last-lift.png)](.github/screenshots/last-lift.png) | [![A skier lands a 360 while a snowboarder races alongside on the other half of the screen](.github/screenshots/split-screen.png)](.github/screenshots/split-screen.png) |
 
-**Want to ski straight away?** Choose **Free ski → Wild Twelve → Park → Sunset**. Hold Shift as you leave a jump, then watch the replay at the finish. Two players can race on one keyboard.
+**Want to ski straight away?** Choose **Free ski → Explore resort**. At the bottom, press **A** or **D** to choose your next piste. Press **Enter** to board and again to skip the ride. Your points carry over. If you leave the controls alone, the lift departs after six seconds.
+
+Try **Wild Twelve → Park → Sunset** for jumps. Hold Shift at takeoff to spin. Release the tuck before a tight turn. Two players can race on one keyboard.
 
 | On the piste | Solo or player one | Player two |
 |---|---|---|
@@ -38,9 +40,9 @@ Press **C** to change camera, **R** to retry or **Space** to pause. In the resor
 
 Choose **Saalbach** for a working resort or **Sandbox** for an empty valley. If a save exists, click the mode to resume or **New** to start over.
 
-Use the gear on the title screen or **Settings → Game** in a resort to turn off **Fullscreen**. Drag the window edges to resize it. Your Mac remembers the choice next time.
+Press **Esc** in the resort to pause, save or quit. In **Settings → Controls**, adjust chase camera lean. In **Settings → Game**, turn off solo motion blur or **Fullscreen**. Drag the window edges to resize it. Your Mac remembers the choice next time.
 
-Click the speaker or press **V** to mute everything. To silence only the narrator, turn off **Career narration** in settings. The voice plays briefly when you inherit the chairlift, follow a guest downhill and reach last lift.
+Click the speaker or press **V** to mute everything. To silence only the narrator, turn off **Career narration** in **Settings → Audio**. The voice plays briefly when you inherit the chairlift, follow a guest downhill and reach last lift.
 
 Select **Updates…** to check manually. Sparkle asks about automatic checks on the second launch. It verifies the signed feed and full download. Back up important saves before updating.
 

@@ -51,10 +51,11 @@ namespace Alpenglow
             var m=Mouse.current;
             // Editor replay devices are driven by the test runner without a focused Game view.
             bool inactive=!Application.isFocused && (controller.native || !Application.isEditor);
-            if(Title || Race!=null || question!=null || capturing || pressed || stroke ||
+            bool preview=Page=="SpaceMouse" || Page=="Menu" && pauseView==PauseView.Controller;
+            if(Title || Race!=null || Page=="Menu" && !preview || question!=null || capturing || pressed || stroke ||
                inactive || m!=null && (m.leftButton.wasPressedThisFrame ||
                m.leftButton.isPressed || m.rightButton.isPressed || m.middleButton.isPressed) ||
-               Page!=null && Page!="SpaceMouse" && Page!="Photo" && !IsTracking && drawing==null)
+               Page!=null && !preview && Page!="Photo" && !IsTracking && drawing==null)
             {
                 ReleaseCap();
                 return Vector2.zero;
@@ -62,7 +63,7 @@ namespace Alpenglow
             float dt=Min(Time.unscaledDeltaTime,.065f);
             cap.Step(Time.realtimeSinceStartupAsDouble,dt);
             bank=0;
-            if(Page=="SpaceMouse") return Vector2.zero;
+            if(preview) return Vector2.zero;
 
             float seconds=dt*cap.Gain;
             float zoom=Exp(cap[2]*seconds*1.47f);
@@ -118,7 +119,7 @@ namespace Alpenglow
                 });
             }
             Pair("Reset axes",()=>{cap.speed=1; cap.swap=false; cap.inverted=0; StoreSettings(); needsHud=true;},
-                "Controls",()=>{ Open("Menu"); settingsTab=1; });
+                "Controls",()=>OpenSettings(2));
         }
     }
 }

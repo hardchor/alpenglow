@@ -44,7 +44,8 @@ namespace Alpenglow
                 Check(place==camera.position,"SpaceMouse starts disabled");
                 g.Open("Menu");
                 yield return wait;
-                Click("settings-1");
+                Click("options"); yield return wait;
+                Click("settings-2");
                 yield return wait;
                 Click("spacemouse");
                 yield return wait;

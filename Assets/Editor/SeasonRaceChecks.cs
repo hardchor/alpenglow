@@ -27,7 +27,7 @@ namespace Alpenglow
                 float angle=Atan2(wanted-p.side,Max(3,target.metres-d-2));
                 float heading=DeltaAngle(Valley.Yaw(tangent),Valley.Yaw(p.heading))*Deg2Rad;
                 float steer=(angle*1.35f-.35f*heading+ratio*Abs(ratio)*3)/.76f;
-                race.Step(new Control(-1,Clamp(steer,-1,1),true,false));
+                race.Step(new Control(-1,Clamp(steer,-1,1),Abs(steer)<.15f,false));
             }
         }
         static void Races()

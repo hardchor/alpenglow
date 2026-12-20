@@ -76,6 +76,7 @@ namespace Alpenglow
                 MixMachines(eye,p);
                 MixBuildings(eye);
             }
+            else if(Race.ride!=null && !Paused) MixCable(eye,Race.ride.passenger);
             else terminal=ridden=null;
             MixValley(eye);
         }
@@ -83,7 +84,7 @@ namespace Alpenglow
         void SkiSound(Slalom run,string channel,float pan)
         {
             var p=replay>=0?run.ghost:run.rider;
-            bool moving=replay>=0?replay<run.Elapsed:run.count==0 && !run.finished;
+            bool moving=replay>=0?replay<run.Elapsed:run.count==0 && (!run.finished || run.runOut>0 && run.ride==null && p.speed>.5f);
             if(recordings.Enter(channel+"-clip",run.count>0?run:null)) recordings.Shot("gear",.19f);
             if(!moving || p.jump.flying) return;
             float speed=Clamp01(p.speed/16);
@@ -175,7 +176,7 @@ namespace Alpenglow
                 // The watch camera rides around both terminals. No towers on the turns.
                 float travel=Clamp(metres,0,cable.span)+Clamp(metres-cable.span-cable.turn,0,cable.span);
                 int span=FloorToInt(travel/cable.Bay);
-                if(ride==ridden && span>previousSpan && ride.spinning) recordings.Shot("sheaves",.29f);
+                if(ride==ridden && span>previousSpan && (ride.spinning || Race?.ride?.lift==ride)) recordings.Shot("sheaves",.29f);
                 previousSpan=span;
                 if(ride.type=="gondola") recordings.Loop("cabin","cabin",.23f);
             }

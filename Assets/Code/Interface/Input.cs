@@ -90,6 +90,13 @@ namespace Alpenglow
                 return;
             }
             var pad=Gamepad.current;
+            if(Page=="Menu")
+            {
+                if(k?.escapeKey.wasPressedThisFrame==true || pad?.buttonEast.wasPressedThisFrame==true) PauseBack();
+                else if(save || k?.f5Key.wasPressedThisFrame==true) Save();
+                else if(k?.vKey.wasPressedThisFrame==true) ToggleSound();
+                return;
+            }
             if(Race?.free==true || quickSki) { FreeInput(k,pad); return; }
             if(Reviewing)
             {
@@ -143,11 +150,11 @@ namespace Alpenglow
                     if(k.hKey.wasPressedThisFrame) HomeView();
                     if(k.uKey.wasPressedThisFrame) ToggleCompact();
                     if(k.mKey.wasPressedThisFrame) ToggleTrails();
-                    if(k.bKey.wasPressedThisFrame) ChoosePlan(Selected);
+                    if(k.bKey.wasPressedThisFrame) ShowPlans();
                     if(k.gKey.wasPressedThisFrame || k.rKey.wasPressedThisFrame) Open("Race");
                     if(k.jKey.wasPressedThisFrame) Open("Crew");
                     if(k.iKey.wasPressedThisFrame) Open("Radio");
-                    if(k.tabKey.wasPressedThisFrame) { if(Page==null) ChoosePlan(Selected); else Open(null); }
+                    if(k.tabKey.wasPressedThisFrame) { if(Page==null) ShowPlans(); else Open(null); }
                     if((undo || k.backspaceKey.wasPressedThisFrame || Shortcut(k) && k.zKey.wasPressedThisFrame) && drawing!=null) UndoPin();
                     if(k.equalsKey.wasPressedThisFrame || k.numpadPlusKey.wasPressedThisFrame) Wheel(Log(.8f));
                     if(k.minusKey.wasPressedThisFrame || k.numpadMinusKey.wasPressedThisFrame) Wheel(Log(1.25f));

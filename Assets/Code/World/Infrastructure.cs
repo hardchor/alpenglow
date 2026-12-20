@@ -254,7 +254,7 @@ namespace Alpenglow
         static float WheelAngle(float distance,float spacing,float radius,int spokes)
             => 360*distance*Round(spacing*spokes/(2*PI*radius))/(spacing*spokes);
 
-        void MovingInfrastructure(Season g,float blend)
+        void MovingInfrastructure(Season g,float blend,SkiLiftRide ride)
         {
             foreach(var (station,green,red) in readers)
             {
@@ -264,7 +264,7 @@ namespace Alpenglow
             }
             foreach(var (lift,piece,extension) in drives)
             {
-                float d=(float)lift.rope;
+                float d=lift==ride?.lift?ride.passenger.metres:(float)lift.rope;
                 bool pylon=piece.model.id=="Pylon";
                 float wheels=WheelAngle(d,lift.cable.spacing,pylon?.143f:lift.cable.radius,pylon?6:10);
                 models.Put(piece.model,piece.pose,piece.scale,new ModelBank.Motion(wheels,extension:extension),detail:piece.detail);
@@ -276,7 +276,7 @@ namespace Alpenglow
                 float shift=l.spinning?(1-blend)*l.Speed*Season.Dt:0;
                 for(int i=0;i<q.count;i++)
                 {
-                    float d=Repeat(Season.ChairMetres(l,i)-shift,q.length);
+                    float d=Repeat(l==ride?.lift?ride.passenger.metres-i*q.spacing:Season.ChairMetres(l,i)-shift,q.length);
                     d=q.CarrierDistance(d);
                     var pos=q.Rope(d,out var dir);
                     float progress=Repeat(d,q.length*.5f);

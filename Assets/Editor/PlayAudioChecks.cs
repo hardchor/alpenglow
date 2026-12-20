@@ -92,11 +92,15 @@ namespace Alpenglow
                 g.Play(career:true); yield return wait;
                 Check(!Playing("Inheritance"),"Narration off at launch");
                 g.Open("Menu"); yield return wait;
+                Click("options"); yield return wait;
+                Click("settings-1"); yield return wait;
                 Picture("sound-settings"); yield return null;
                 Click("narration"); yield return wait;
                 g.Play(career:true); yield return wait;
                 Check(Playing("Inheritance") && g.Paused,"Opening line before unpausing career");
                 g.Open("Menu"); yield return wait;
+                Click("options"); yield return wait;
+                Click("settings-1"); yield return wait;
                 Click("toggle-sound"); yield return wait;
                 Check(!Playing("Inheritance"),"Mute stops narration");
                 Click("toggle-sound"); yield return wait;
@@ -124,6 +128,16 @@ namespace Alpenglow
                 yield return wait;
                 var song=Playing("first-chair");
                 Check(song && !song.loop && song.spatialBlend==0 && song.volume>0 && song.time>0,"First Chair playback");
+                Animator Member(string id)=>GameObject.Find(id+" placement")?.GetComponentInChildren<Animator>();
+                var drums=Member("StageDrummer");
+                var keys=Member("StageKeytar");
+                var lead=Member("StageGuitarist");
+                Check(drums && keys && lead && new[]{drums,keys,lead}.All(a=>
+                    a.GetComponentsInChildren<SkinnedMeshRenderer>().Length==3 &&
+                    a.GetCurrentAnimatorStateInfo(0).IsName("Verse")),"Live trio and skinned levels");
+                var stick=drums.GetComponentsInChildren<Transform>().First(t=>t.name=="Tip_L");
+                var initial=stick.position;
+                Picture("concert");
                 float start=song.time;
                 double clock=AudioSettings.dspTime;
                 g.Speed(8);
@@ -137,6 +151,8 @@ namespace Alpenglow
                     yield return null;
                 }
                 Check(peak>.0001f,"Music sample output");
+                Check(Vector3.Distance(initial,stick.position)>.001f,"Drumstick follows the recording");
+                Check(Mathf.Abs(drums.GetCurrentAnimatorStateInfo(0).normalizedTime-song.time/4)<.08f,"Band tempo at 8x");
                 Check(song.pitch==1 && System.Math.Abs((song.time-start)-(AudioSettings.dspTime-clock))<.17,"Tempo at 8x");
                 g.Speed(1);
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.V));
@@ -144,12 +160,19 @@ namespace Alpenglow
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState());
                 yield return wait;
                 float offset=song.time;
+                Check(new[]{drums,keys,lead}.All(a=>a.GetCurrentAnimatorStateInfo(0).IsName("Rest")),"Muted musicians rest");
                 Check(!song.isPlaying && offset>0 && !Sources().Any(a=>a.isPlaying),"V mute");
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.V));
                 yield return wait;
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState());
                 yield return wait;
                 Check(song.isPlaying && song.time>offset && song.time<offset+1.5f,"V resumes at offset");
+                song.time=13;
+                yield return wait;
+                Check(drums.GetCurrentAnimatorStateInfo(0).IsName("Break"),"Seek to the First Chair break");
+                song.time=59.22f;
+                yield return wait;
+                Check(drums.GetCurrentAnimatorStateInfo(0).IsName("Rest"),"Silent tail");
                 song.time=song.clip.length-.5f;
                 yield return new WaitForSecondsRealtime(1.35f);
                 Check(Playing("northern-lights")==song && song.time>0,"Next song after natural end");
@@ -157,6 +180,9 @@ namespace Alpenglow
                 g.Speed(0);
                 yield return wait;
                 Check(!Sources().Any(a=>a.isPlaying),"Paused mix");
+                var held=stick.position;
+                yield return wait;
+                Check(Vector3.Distance(held,stick.position)<.00001f && !drums.GetCurrentAnimatorStateInfo(0).IsName("Rest"),"Pause holds the performance");
                 var lift=g.Game.s.lifts.First(l=>l.spinning && l.type=="gondola");
                 g.Inspect(lift.id); yield return wait;
                 Click("terminal-"+lift.id);
@@ -208,7 +234,7 @@ namespace Alpenglow
                 finally { File.Delete(file); }
                 g.Game.s.tick=Season.LastDance;
                 yield return wait;
-                Check(!song.isPlaying,"Curfew");
+                Check(!song.isPlaying && !Member("StageGuitarist") && !Member("StageDrummer") && !Member("StageKeytar"),"Curfew");
                 Check(Sources().Length<=29,"Bounded source count");
                 File.AppendAllText(state,$"{total} recordings, music peak {peak:0.000}, surfaces, set changes, V, tempo, pause, gondola, bus stop, local override, 23:00\n");
             }

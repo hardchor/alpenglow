@@ -96,7 +96,7 @@ namespace Alpenglow
             Stat("Most villages in one tour",()=>book.best+" / "+map.towns.Length);
             Stat("Guest finishes",()=>book.visitors.ToString());
             Note("Each lift base earns a village stamp after the descent. A chosen stop needs a free seat. Start each stage before 17:00.");
-            Act("Back to plans",()=>ChoosePlan(Selected));
+            Act("Back to plans",()=>ShowPlans());
         }
 
         readonly List<TourFork> forks=new();

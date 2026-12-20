@@ -1,0 +1,288 @@
+{
+  "id": "StageDrummer",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Band",
+  "pivots": {
+    "Root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Hips": [
+      0.0,
+      1.017825,
+      -0.033825
+    ],
+    "Spine": [
+      0.0,
+      1.1726,
+      -0.033825
+    ],
+    "Chest": [
+      0.0,
+      1.333525,
+      -0.033825
+    ],
+    "Neck": [
+      0.0,
+      1.5129,
+      -0.033825
+    ],
+    "Head": [
+      0.0,
+      1.6277,
+      -0.021525
+    ],
+    "Clavicle_L": [
+      0.0,
+      1.5129,
+      -0.033825
+    ],
+    "UpperArm_L": [
+      0.222993,
+      1.5129,
+      -0.033825
+    ],
+    "Forearm_L": [
+      0.408518,
+      1.253575,
+      -0.033825
+    ],
+    "Hand_L": [
+      0.550993,
+      1.025,
+      0.0164
+    ],
+    "Grip_L": [
+      0.586171,
+      0.968562,
+      0.028801
+    ],
+    "Thigh_L": [
+      0.114808,
+      1.017825,
+      -0.033825
+    ],
+    "Shin_L": [
+      0.114808,
+      0.58015,
+      -0.033825
+    ],
+    "Foot_L": [
+      0.114808,
+      0.15785,
+      -0.033825
+    ],
+    "Clavicle_R": [
+      0.0,
+      1.5129,
+      -0.033825
+    ],
+    "UpperArm_R": [
+      -0.222993,
+      1.5129,
+      -0.033825
+    ],
+    "Forearm_R": [
+      -0.408518,
+      1.253575,
+      -0.033825
+    ],
+    "Hand_R": [
+      -0.550993,
+      1.025,
+      0.0164
+    ],
+    "Grip_R": [
+      -0.586171,
+      0.968562,
+      0.028801
+    ],
+    "Thigh_R": [
+      -0.114808,
+      1.017825,
+      -0.033825
+    ],
+    "Shin_R": [
+      -0.114808,
+      0.58015,
+      -0.033825
+    ],
+    "Foot_R": [
+      -0.114808,
+      0.15785,
+      -0.033825
+    ],
+    "Stick_L": [
+      0.586171,
+      0.968562,
+      0.028801
+    ],
+    "Stick_R": [
+      -0.586171,
+      0.968562,
+      0.028801
+    ]
+  },
+  "sockets": {
+    "Sole_L": [
+      0.114808,
+      0.062525,
+      0.0
+    ],
+    "Sole_R": [
+      -0.114808,
+      0.062525,
+      0.0
+    ],
+    "Mouth": [
+      0.0,
+      1.6195,
+      0.097375
+    ],
+    "SeatContact": [
+      0.0,
+      0.914975,
+      -0.033825
+    ],
+    "Tip_L": [
+      0.586171,
+      0.968562,
+      0.351676
+    ],
+    "Butt_L": [
+      0.586171,
+      0.968562,
+      -0.069599
+    ],
+    "Tip_R": [
+      -0.586171,
+      0.968562,
+      0.351676
+    ],
+    "Butt_R": [
+      -0.586171,
+      0.968562,
+      -0.069599
+    ]
+  },
+  "parents": {
+    "Hips": "Root",
+    "Spine": "Hips",
+    "Chest": "Spine",
+    "Neck": "Chest",
+    "Head": "Neck",
+    "Clavicle_L": "Chest",
+    "UpperArm_L": "Clavicle_L",
+    "Forearm_L": "UpperArm_L",
+    "Hand_L": "Forearm_L",
+    "Grip_L": "Hand_L",
+    "Thigh_L": "Hips",
+    "Shin_L": "Thigh_L",
+    "Foot_L": "Shin_L",
+    "Sole_L": "Foot_L",
+    "Clavicle_R": "Chest",
+    "UpperArm_R": "Clavicle_R",
+    "Forearm_R": "UpperArm_R",
+    "Hand_R": "Forearm_R",
+    "Grip_R": "Hand_R",
+    "Thigh_R": "Hips",
+    "Shin_R": "Thigh_R",
+    "Foot_R": "Shin_R",
+    "Sole_R": "Foot_R",
+    "Mouth": "Head",
+    "SeatContact": "Hips",
+    "Stick_L": "Grip_L",
+    "Tip_L": "Stick_L",
+    "Butt_L": "Stick_L",
+    "Stick_R": "Grip_R",
+    "Tip_R": "Stick_R",
+    "Butt_R": "Stick_R"
+  },
+  "clips": {
+    "Rest": {
+      "frames": 24,
+      "loop": true,
+      "beats": 0
+    },
+    "Verse": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Chorus": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Break": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    }
+  },
+  "age": "Adult",
+  "style": "flannel",
+  "skeleton": "Alpine-Stage-1",
+  "fps": 24,
+  "role": "drums",
+  "scale": 1.025,
+  "placement": [
+    0,
+    0.79,
+    -0.584
+  ],
+  "bounds": [
+    [
+      -0.635137,
+      0.062857,
+      -0.1968
+    ],
+    [
+      0.635137,
+      1.891317,
+      0.351676
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 14688,
+      "meshes": 1,
+      "webTextureSize": 512,
+      "web": "Web/StageDrummer_LOD0.glb",
+      "unity": "Unity/StageDrummer_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 3904,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/StageDrummer_LOD1.glb",
+      "unity": "Unity/StageDrummer_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1612,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/StageDrummer_LOD2.glb",
+      "unity": "Unity/StageDrummer_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/StageDrummer.blend": "e611743f5d2cb3d4cd4725b75e0e25de930c9d1137a3732381890a9e846c64fb",
+    "Exports/Unity/Textures/StageDrummer_BaseColor.png": "6b2f698e98ad4dc979ee09bda23ab34faab8a9539196c4793d16ab11f28db8a4",
+    "Exports/Unity/Textures/StageDrummer_Emission.png": "6dd7b30ca2443a17023ac30706b5195268943ff4d82c948cfb72ef800e8bbdd5",
+    "Exports/Unity/Textures/StageDrummer_MetalSmooth.png": "2016975a4c239d7ca91ef309cf6de53868c4d4cc49ec9d26195bf38922b41cab",
+    "Exports/Unity/Textures/StageDrummer_Normal.png": "d69a20087cd531970c594c9473b88608e7d40addd55149c5c228c66d26eed1d6",
+    "Exports/Unity/Textures/StageDrummer_Occlusion.png": "e75f2a8ebf384c27ae27f3d3dfc5755aaac228284dd79e428fcdd65fad34cd49",
+    "Exports/Web/StageDrummer_LOD0.glb": "500f80480777650f9ad9014f5d1a9274551c9b847118073d6ed3733304efc3ea",
+    "Exports/Unity/StageDrummer_LOD0.fbx": "b178edcdfcc64f7972062dc315d56a1576d69224ddd8f0fbd0b1990d5f0b8217",
+    "Exports/Web/StageDrummer_LOD1.glb": "b596671aed71bf562c8793d6e812cae1b1da48e8396b807ab37fde9903383a66",
+    "Exports/Unity/StageDrummer_LOD1.fbx": "826e067eff4a70ec47667a39aa98a4349aa3aac982fddb9c0125c1c320fadd38",
+    "Exports/Web/StageDrummer_LOD2.glb": "0410f3718ecb5ade717abfa8fcfbce1b6a9448b9536e3ac9ba699575c6bab4fd",
+    "Exports/Unity/StageDrummer_LOD2.fbx": "7cf312fd403e014814976f3bf517dfe98478ce03b3837e12e81d3344484b2ecb"
+  }
+}

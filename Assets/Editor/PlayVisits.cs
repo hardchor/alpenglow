@@ -66,6 +66,9 @@ namespace Alpenglow
                 if(p.mode==Activity.Rejoin && !p.onSnow && p.time>1 && p.time<=1+Season.Dt)
                 {
                     yield return wait;
+                    var boots=g.RiderRoot(p).position;
+                    float rise=boots.y-game.Terrain.Height(new Vector2(boots.x,boots.z));
+                    Check(rise>=.094f && rise<=.146f,"walking on the restaurant path and plaza paving");
                     Picture("restaurant-walk");
                     yield return null;
                 }

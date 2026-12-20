@@ -12,6 +12,39 @@ namespace Alpenglow
         static void CrowdSizes()
         {
             var game=Resort();
+            var library=Resources.Load<MotionLibrary>("StageLibrary");
+            Check(library && library.entries.Length==12,"stage library in player");
+            string[] clubs={"Pauls","Burgis","Joshs"};
+            for(int i=0;i<clubs.Length;i++)
+            {
+                Check(clubs[i]==game.clubs[i].Model,"toast order "+clubs[i]);
+                foreach(string side in new[]{"A","B"})
+                {
+                    var id="Terrace"+clubs[i]+side;
+                    var entry=library.Find(id);
+                    var member=UnityEngine.Object.Instantiate(entry.levels[0]);
+                    try
+                    {
+                        var performer=new AlpenglowStage(member.GetComponent<Animator>(),AlpenglowStage.Role.Regular,i*2+(side=="A"?0:1));
+                        for(int window=0;window<3;window++)
+                        {
+                            float t=window*2*PI/2.05f;
+                            performer.Sample(true,false,7,120,0,t,Season.Toast(t));
+                            Check((performer.Current=="Toast")==(i==window),id+" toast window "+window);
+                        }
+                        var mesh=new Mesh();
+                        foreach(var skin in member.GetComponentsInChildren<SkinnedMeshRenderer>())
+                        {
+                            skin.BakeMesh(mesh);
+                            float bottom=float.PositiveInfinity;
+                            foreach(var pt in mesh.vertices) bottom=Min(bottom,skin.transform.TransformPoint(pt).y);
+                            Check(Abs(bottom)<.008f,id+" deck contact "+bottom);
+                        }
+                        UnityEngine.Object.DestroyImmediate(mesh);
+                    }
+                    finally { UnityEngine.Object.DestroyImmediate(member); }
+                }
+            }
             for(int lod=0;lod<3;lod++)
             {
                 void Height(string id,float scale,float centre=0,float width=.21f,float target=1.77f,float sole=0)
@@ -40,7 +73,7 @@ namespace Alpenglow
                     var stand=CrowdFit.Regulars(v,club);
                     Check(Abs(stand.m13-game.Rack(i,0).y)<.003f,"regulars stand on the rack deck");
                     foreach(int side in new[]{-1,1})
-                        Height("Regulars"+(i+1),stand.lossyScale.y,side*.92f,.33f);
+                        Height("Regulars"+(i+1),CrowdFit.Regular,side*.92f,.33f);
                 }
                 Height("Villager",CrowdFit.Walker(false));
                 Height("VillageChild",CrowdFit.Walker(true),target:1.26f);

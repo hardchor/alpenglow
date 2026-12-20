@@ -246,7 +246,7 @@ namespace Alpenglow
             }
             else
             {
-                if(s.runs.Count==0) Act("Choose a lift plan",()=>ChoosePlan(Selected),"primary");
+                if(s.runs.Count==0) Act("Choose a lift plan",()=>ShowPlans(),"primary");
                 else Note("Select a piste for its grooming controls.");
                 foreach(var r in s.runs)
                 {

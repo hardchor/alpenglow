@@ -137,10 +137,15 @@ namespace Alpenglow
             if((!manual || p.tour!=null) && !race && OfferPlaza(p,r)) return false;
             int k=p.skill;
             float v=p.speed;
+            bool stopping=manual && input.brake;
+            // A compact stance gives less room to steer. Keep route corrections
+            // independent of steering input, and release the edges on braking.
+            float compact=manual && !stopping?SmoothStep(0,1,p.tuck/.75f)*SmoothStep(0,1,(v-4)/6):0;
+            float steer=input.turn*(1-.55f*compact);
             var tangent=q.Direction(d);
             float axis=Heading(tangent),h=Heading(p.heading);
             float desired=manual && (left>9 || race)?
-                input.turn*(race?.76f:1.12f)-Clamp(ratio*Abs(ratio)*3,-1.45f,1.45f):
+                steer*(race?.76f:1.12f)-Clamp(ratio*Abs(ratio)*3,-1.45f,1.45f):
                 SkiLine(p,r,d,left,axis);
             bool direct=manual && p.technique is {guided:false};
             if(direct)
@@ -148,13 +153,13 @@ namespace Alpenglow
                 // Release the edge gradually. A short countersteer carries the line
                 // across the fall line without snapping back to the painted track.
                 var form=p.technique;
-                form.edge=Lerp(form.edge,input.turn,1-Exp(-Dt*(Abs(input.turn)>.05f?12:5)));
+                form.edge=Lerp(form.edge,steer,1-Exp(-Dt*(Abs(input.turn)>.05f?12:5)));
                 desired=1.28f*form.edge-Clamp(ratio*.13f,-.24f,.24f);
             }
             if(race && left<6) desired=Angle(Heading(q.Centre(leg.end)-p.pos)-axis);
             if(!manual && Abs(ratio)>.31f) desired-=Sign(ratio)*(Abs(ratio)-.31f)*1.6f;
-            bool stopping=manual && input.brake;
             float brake=stopping?1:0;
+            float requested=desired;
             var surface=snow.At(p.pos);
             float rough=surface?.rough??0,ice=surface?.icy??0,bare=surface?.bare??0;
             float caution=Max(ice,rough);
@@ -176,8 +181,14 @@ namespace Alpenglow
             var heading=p.heading;
             float slope=(Terrain.Height(p.pos-heading)-Terrain.Height(p.pos+heading))*.5f;
             float gravity=9.81f*slope/Sqrt(1+slope*slope);
+            // Holding tuck commits to a broad arc. Rise a little to edge,
+            // but only stand up fully on release, braking or a safety correction.
+            bool correcting=desired!=requested || brake>0 || left<9;
+            // Guided runs still follow a bend in the piste with the stick centred.
+            float steering=correcting?0:direct?1:SmoothStep(0,1,Abs(input.turn)/.25f);
+            compact*=steering;
             float tuck=manual && input.tuck && !stopping ?
-                (1-SmoothStep(0,1,Abs(diff)/.85f)*.7f)*(1-.68f*Abs(input.turn))*
+                (1-SmoothStep(0,1,Abs(diff)/.85f)*Lerp(.7f,.09f,steering))*(1-.21f*Abs(input.turn))*
                 (1-SmoothStep(0,1,brake*2.5f))*SmoothStep(0,1,v/4):0;
             p.tuck=Lerp(p.tuck,tuck,1-Exp(-Dt*(tuck>p.tuck?6:11)));
             float low=manual && !stopping?p.tuck*(1-brake):0;
@@ -203,6 +214,7 @@ namespace Alpenglow
             float acceleration=gravity-drag-8.8f*(1-.36f*ice)*brake-Max(0,v-cruise)*2.7f-Abs(diff)*.46f;
             float grip=(snow.PracticePowder?.82f:1)*(1-.31f*ice)*(p.board?1.06f:1);
             float limit=Min(2.65f,(manual?12+5*k:k==0?4.8f:k==1?9.6f:19.8f)*grip/Max(v,2));
+            limit*=1-.62f*compact;
             float yaw=Clamp(diff*3.35f,-limit,limit);
             // Lateral acceleration loads the edges. At rest or traversing
             // straight there is no lean, even with the steering key held.
