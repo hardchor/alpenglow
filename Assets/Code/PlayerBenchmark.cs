@@ -88,6 +88,84 @@ namespace Alpenglow
             Application.Quit(passed?0:1);
         }
 
+        IEnumerator SurfaceTest(string folder,WaitForEndOfFrame end)
+        {
+            int frame=0;
+            bool film=Array.IndexOf(Environment.GetCommandLineArgs(),"-alpenglowFilm")>=0;
+            if(film) Time.captureDeltaTime=Season.Dt;
+            foreach(var key in new[]{"tbar","platter","carpet","coveredCarpet"})
+            {
+                Play();
+                Speed(0);
+                bool belt=Route.IsCarpet(key);
+                var a=belt?new Vector2(150,198):map.routes[0].bottom;
+                CentreOn(a,85,0,45);
+                Open("Build");
+                buildGroup="lifts";
+                if(key=="tbar")
+                {
+                    while(Time.realtimeSinceStartup<3) yield return end;
+                    for(int i=0;i<20;i++) yield return end;
+                    ScreenCapture.CaptureScreenshot(Path.Combine(folder,"catalogue.png"));
+                    yield return end;
+                }
+                BeginDraft(key);
+                if(key=="tbar") SuggestSurface();
+                else
+                {
+                    DraftAt(a,true);
+                    DraftAt(a+Vector2.up*(belt?26:88),true);
+                }
+                ConfirmDraft();
+                if(Game.s.lifts.Count!=1) throw new InvalidOperationException(key+" "+draftIssue);
+                var lift=Game.s.lifts[0];
+                var q=lift.cable;
+                DrawReturn(lift);
+                ConfirmDraft();
+                if(Game.net.trips.Count==0) throw new InvalidOperationException(key+" return "+draftIssue);
+                Open(null);
+                compactView=true;
+                Game.s.opening=true;
+                for(int i=0;i<8;i++)
+                {
+                    int lane=i%q.seats;
+                    float depth=5.75f+(i/q.seats)*2;
+                    Game.s.people.Add(new Visitor{id=++Game.s.visitorId,mode=Activity.Queue,pace=1,
+                        plan=Game.net.trips[0].legs,ticket=++Game.s.tickets,lane=lane,onSnow=true,line=depth,
+                        pos=q.Station(q.LaneX(lane),depth),heading=q.Uphill,board=i%2==1 || key=="platter"});
+                }
+                var first=Game.s.people[0];
+                for(int i=0;i<320 && first.mode==Activity.Queue;i++) Game.Step();
+                if(first.mode!=Activity.Lift) throw new InvalidOperationException(key+" failed to board");
+                int step=0;
+                foreach(float d in new[]{2f,belt?11f:18f,q.RideLength+.01f})
+                {
+                    for(int i=0;i<2400 && first.mode==Activity.Lift && first.metres<d;i++) Game.Step();
+                    CentreOn(first.pos,step==0?13:step==1?(key=="coveredCarpet"?23:7):15,step==0?-55:step==1?119:75,step==1?16:27);
+                    focusHeight=1.2f;
+                    if(step==2)
+                    {
+                        for(int i=0;i<34;i++) Game.Step();
+                    }
+                    toastUntil=0;
+                    for(int i=0;i<10;i++) yield return end;
+                    Debug.Log($"SURFACE {key} {first.mode} {first.metres} m, {lift.boardedToday} riders");
+                    ScreenCapture.CaptureScreenshot(Path.Combine(folder,$"{key}-{step++}.png"));
+                    for(int i=0;i<3;i++) yield return end;
+                    if(!film || !(step==2 || step==1 && key=="tbar" || step==3 && key=="coveredCarpet")) continue;
+                    for(int i=0;i<84;i++)
+                    {
+                        if(step==2 && key!="coveredCarpet") centre=first.pos;
+                        ScreenCapture.CaptureScreenshot(Path.Combine(folder,$"frame-{frame++:D4}.png"));
+                        Game.Step();
+                        yield return end;
+                    }
+                }
+            }
+            for(int i=0;i<3;i++) yield return end;
+            Application.Quit();
+        }
+
         IEnumerator Start()
         {
             if(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ALPENGLOW_PLAYTEST")) ||
@@ -99,6 +177,11 @@ namespace Alpenglow
             var samples=new FrameSample[15000];
             var end=new WaitForEndOfFrame();
             yield return end;
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-alpenglowSurface")>=0)
+            {
+                yield return SurfaceTest(folder,end);
+                yield break;
+            }
             if(Array.IndexOf(Environment.GetCommandLineArgs(),"-alpenglowPan")>=0)
             {
                 yield return PanTest(folder,end);

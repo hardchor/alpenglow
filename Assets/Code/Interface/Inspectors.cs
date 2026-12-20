@@ -87,7 +87,7 @@ namespace Alpenglow
             if(Game.InCareer) LiftService(l);
             Stat("Wind  /  Limit",()=>$"{Game.WindAt(l)}   /   {Season.WindLimit(l.type)} km/h");
             if(l.windHold) Note("High winds have stopped boarding. Anyone already riding continues to the top.");
-            Stat("Seats  /  Speed",$"{l.cable.seats}  /  {l.Speed:0.0} m/s");
+            Stat(l.cable.SurfaceLift?"Riders  /  Speed":"Seats  /  Speed",$"{l.cable.seats}  /  {l.Speed:0.0} m/s");
             if(!Game.net.active.Contains(l.id) && l.Open)
             {
                 Note("Guests need a route up and a downhill return to a village.");
@@ -95,7 +95,7 @@ namespace Alpenglow
             }
             Pair("Base",()=>Inspect(l.id),"Summit",()=>CentreOn(l.top,52,Valley.Yaw(l.cable.Uphill)+166,27));
             Pair("Whole line",()=>Inspect(l.id,true),"Ride along",()=>Track(Watch.Lift,l.id));
-            Act("Watch the turnaround",()=>StationView(l.id),"primary","terminal-"+l.id);
+            Act(l.cable.SurfaceLift?"Watch boarding":"Watch the turnaround",()=>StationView(l.id),"primary","terminal-"+l.id);
             foreach(var run in Game.s.runs)
                 if(Game.net.trips.Exists(t=>t.Includes(l.id) && t.Includes(run.id)))
                     Line(run.name,Grade(run.type)+" run",()=>Inspect(run.id),"positive");

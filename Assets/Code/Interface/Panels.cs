@@ -118,11 +118,11 @@ namespace Alpenglow
                 _=>"Choose an item, then place it on the mountain. Drag to pan. Scroll to zoom."
             });
             string current=null;
-            foreach(var p in map.products)
+            foreach(var p in map.Catalogue)
             {
                 if(p.key=="gate") continue;
                 if(buildGroup!=null && buildGroup!=Category(p)) continue;
-                string group=p.IsLift?"Uphill":p.IsTrail?"Pistes":p.key is "cannon" or "pine" or "flag" or "bench"?"Outdoors":"Hospitality";
+                string group=Route.IsSurface(p.key)?"Surface lifts":p.IsLift?"Uphill":p.IsTrail?"Pistes":p.key is "cannon" or "pine" or "flag" or "bench"?"Outdoors":"Hospitality";
                 if(group!=current) { current=group; Section(group); }
                 void Place()
                 {
@@ -137,9 +137,16 @@ namespace Alpenglow
         }
         void DrawTools()
         {
-            Note(item.IsLift?"Click the base, then the summit. Drag to pan. Place both stations on the same bank.":
+            Note(Route.IsCarpet(item.key)?"Click the base, then the top. Choose a gentle slope, 14–120 m long. One rider at a time.":
+                Route.IsSurface(item.key)?$"Click the base, then the top. Leave a clear tow path, 24–420 m long. {(item.size==2?"Two riders per bar.":"One rider per disc.")}":
+                item.IsLift?"Click the base, then the summit. Drag to pan. Place both stations on the same bank.":
                 item.IsTrail?"Click bends or drag downhill. Hold Shift to pan. Connect to a station or piste. Enter builds the pinned route.":
                 "Click a plot to fix the position. Click elsewhere to move it.");
+            if(Route.IsSurface(item.key))
+            {
+                if(pins.Count==0) Act("Find a slope",SuggestSurface,"positive","find-surface");
+                Stat("Lift",Money(item.cost)+" + "+Money(item.MetrePrice)+" / m");
+            }
             if(item.IsTrail)
                 Steps("Width",()=>$"{width:0} m",()=>ChangeWidth(-1),()=>ChangeWidth(1));
             if(!item.IsLift && !item.IsTrail)

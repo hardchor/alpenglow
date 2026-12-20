@@ -15,11 +15,12 @@ namespace Alpenglow
         const float Wheel=5.7f, Tread=Snowpack.Skin+.004f;
         public float Foundation(bool summit)
         {
+            if(SurfaceLift) return BedHeight(summit?span:0);
             var values=designMasts??masts;
             return (summit?values[^1]:values[0])-Wheel;
         }
         public Vector3 Terminal(bool summit) =>
-            Valley.Flat(summit?top:bottom)+Vector3.up*((summit?masts[^1]:masts[0])-Wheel);
+            Valley.Flat(summit?top:bottom)+Vector3.up*((summit?masts[^1]:masts[0])-(Carpet?0:SurfaceLift?TowHeight:Wheel));
 
         public float Bay => span/(masts.Length-1);
         public float Guide => Min(7.15f,Bay*.58f);
@@ -63,6 +64,7 @@ namespace Alpenglow
         // neighbouring station is removed. Cable phase, pitch and fares stay fixed.
         internal Route FitCable(Valley ground)
         {
+            if(SurfaceLift) return this;
             var q=(Route)MemberwiseClone();
             q.designMasts=designMasts??masts;
             q.masts=(float[])q.designMasts.Clone();

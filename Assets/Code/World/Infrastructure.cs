@@ -89,6 +89,11 @@ namespace Alpenglow
                 var cable=l.cable;
                 float yaw=Yaw(cable.Uphill);
                 Quaternion rotation=Quaternion.Euler(0,yaw,0);
+                if(cable.SurfaceLift)
+                {
+                    SurfaceStation(l,fixedArt,rotation);
+                    continue;
+                }
                 carriers.Add(l.id,(models.Get(l.Model+"Carrier"),new ModelDetail[cable.count]));
                 for(int i=0;i<2;i++)
                 {
@@ -230,7 +235,7 @@ namespace Alpenglow
             // A uniform step could put the visible rope below the grip at a crest.
             for(int side=0;side<2;side++)
             {
-                float start=side*q.length*.5f;
+                float start=side*q.length*.5f-(q.SurfaceLift?Route.LoadOffset+Route.TowLead:0);
                 int previous=-1;
                 void Join(float d)
                 {
@@ -243,7 +248,7 @@ namespace Alpenglow
                     for(int j=0;j<sides;j++)
                     {
                         float angle=j*(2*PI/sides);
-                        m.Add(p+.037f*(right*Cos(angle)+up*Sin(angle)),0x394550);
+                        m.Add(p+(q.SurfaceLift?.02f:.037f)*(right*Cos(angle)+up*Sin(angle)),0x394550);
                         if(previous<0) continue;
                         int k=(j+1)%sides;
                         m.Face(previous+j,previous+k,ring+j);
@@ -252,6 +257,17 @@ namespace Alpenglow
                     previous=ring;
                 }
                 Join(0);
+                if(q.SurfaceLift)
+                {
+                    for(int i=1;i<q.masts.Length;i++)
+                    {
+                        Join((i-1)*q.Bay+.72f);
+                        Join(i*q.Bay-.72f);
+                    }
+                    Join(q.span);
+                    for(int i=1;i<=32;i++) Join(q.span+q.turn*i/32);
+                    continue;
+                }
                 Join(q.Guide);
                 int n=q.masts.Length-1;
                 for(int i=0;i<n;i++)
@@ -292,6 +308,7 @@ namespace Alpenglow
             foreach(var l in g.s.lifts)
             {
                 var q=l.cable;
+                if(q.SurfaceLift) { SurfaceMachinery(l,blend,ride); continue; }
                 var (model,cabins)=carriers[l.id];
                 for(int i=0;i<q.count;i++)
                 {

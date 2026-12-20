@@ -11,7 +11,7 @@ namespace Alpenglow
         struct Swing
         {
             public int passengers;
-            public float angle,velocity;
+            public float angle,velocity,size;
             public Quaternion tilt;
         }
         readonly Dictionary<int,Swing[]> lines=new();
@@ -19,8 +19,14 @@ namespace Alpenglow
         SkiLiftRide transfer;
         double previous;
 
+        public float TowSize(Lift lift,int carrier)
+        {
+            if(!lines.TryGetValue(lift.id,out var line) || line[carrier].passengers==0) return 0;
+            return line[carrier].size/line[carrier].passengers;
+        }
+
         public Quaternion Tilt(Lift lift,int carrier) =>
-            lines.TryGetValue(lift.id,out var line) ? line[carrier].tilt : Quaternion.identity;
+            !lift.cable.SurfaceLift && lines.TryGetValue(lift.id,out var line) ? line[carrier].tilt : Quaternion.identity;
 
         public static float Distance(Lift lift,int carrier,float blend,SkiLiftRide ride)
         {
@@ -49,22 +55,29 @@ namespace Alpenglow
                 int n=lift.cable.count;
                 if(!lines.TryGetValue(lift.id,out var line) || line.Length!=n)
                     lines[lift.id]=new Swing[n];
-                else for(int i=0;i<n;i++) line[i].passengers=0;
+                else for(int i=0;i<n;i++) { line[i].passengers=0; line[i].size=0; }
             }
             if(lines.Count>g.s.lifts.Count)
                 foreach(int id in new List<int>(lines.Keys))
                     if(g.Chair(id)==null) lines.Remove(id);
 
             // Free ski draws a private transfer in place of the resort's guests.
-            if(ride!=null) lines[ride.lift.id][ride.passenger.seatCode].passengers=1;
+            void Board(Visitor p)
+            {
+                ref var slot=ref lines[p.Leg.lift][p.seatCode];
+                slot.passengers++;
+                slot.size+=AlpineWorld.GuestScale(p);
+            }
+            if(ride!=null) Board(ride.passenger);
             else foreach(var p in g.s.people)
-                if(p.mode==Activity.Lift) lines[p.Leg.lift][p.seatCode].passengers++;
+                if(p.mode==Activity.Lift) Board(p);
 
             float direction=g.Weather.direction;
             var wind=new Vector2(Cos(direction),-Sin(direction));
             foreach(var lift in g.s.lifts)
             {
                 var q=lift.cable;
+                if(q.SurfaceLift) continue;
                 float cross=Vector2.Dot(Valley.Right(q.Uphill),wind)*g.WindAt(lift);
                 float strength=Clamp01(Abs(cross)/Season.WindLimit(lift.type));
                 float limit=q.seats==6?9:12;

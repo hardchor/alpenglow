@@ -200,7 +200,7 @@ namespace Alpenglow
 
         public void Show(Season g,Visitor p,float blend,float time,float beat,Vector3 position,Quaternion rotation,
             float projected,Lift chair,float distance,Building plaza,bool snow,Jump jump,
-            Dictionary<string,Transform> floor)
+            Dictionary<string,Transform> floor,float towSize=0)
         {
             bool reset=Owner!=p;
             if(reset)
@@ -216,7 +216,9 @@ namespace Alpenglow
             float seated=0;
             bool walking=OnFoot(g,p);
             bool fallen=p.mode==Activity.Fall || p.mode==Activity.Stranded && p.injured;
-            if(chair!=null)
+            bool surface=chair?.cable.SurfaceLift==true;
+            if(surface) Loop(Take.Glide,1,clock);
+            else if(chair!=null)
             {
                 var cable=chair.cable;
                 float near=Min(distance,cable.span-distance);
@@ -252,7 +254,7 @@ namespace Alpenglow
             placement.SetPositionAndRotation(position,rotation);
             float walkDelta=reset || weights[(int)Take.Dance]==0?-1:time-last;
             float elapsed=reset || !p.previous || p.lastMode!=Activity.Ski ? -1 : time-last;
-            Evaluate(reset,time,chair!=null || walking || weights[(int)Take.Dance]>0);
+            Evaluate(reset,time,chair!=null && !surface || walking || weights[(int)Take.Dance]>0);
             Gap=0;
             if(walking)
             {
@@ -262,7 +264,7 @@ namespace Alpenglow
             }
             if(p.mode==Activity.Queue)
                 walk.Wait(clock,weights[(int)Take.Skate],Season.CheckBindings(p,time));
-            if(chair!=null)
+            if(chair!=null && !surface)
             {
                 var cable=chair.cable;
                 var targetSeat=cable.Carrier(distance,out _)+rotation*(Season.ChairAnchor(cable.seats,p.seat)+offset);
@@ -276,6 +278,8 @@ namespace Alpenglow
                 Gap=contact.Ground(placement,g.snow,plaza,fallen,weights[(int)Take.Skate],jump.flying);
                 if(p.mode==Activity.Ski) walk.Balance(p,jump,g.snow,blend,elapsed,contact.SkiOffsets,weights[(int)Take.Tuck]);
             }
+            if(towSize>0)
+                walk.Tow(g.Terrain,chair.cable,p.seat,distance,towSize);
             contact.Attach(board?weights[(int)Take.Skate]+weights[(int)Take.ChairBoard]+
                 weights[(int)Take.ChairRide]+weights[(int)Take.ChairUnload]:0,snow && !fallen && !jump.flying?g.snow:null);
         }

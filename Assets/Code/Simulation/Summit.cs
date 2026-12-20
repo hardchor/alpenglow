@@ -53,6 +53,7 @@ namespace Alpenglow
         // heading far enough ahead to start edging before reaching a post.
         internal float PastStation(Vector2 position,float axis,float desired,float speed)
         {
+            if(SurfaceLift) return desired;
             var start=OnDeck(position);
             float reach=Max(3.2f,speed*.96f);
             float gap=DeckGap(start);
@@ -82,6 +83,11 @@ namespace Alpenglow
             var start=OnDeck(p.platform);
             var centre=run.path.Centre(metres);
             var direction=run.path.Direction(metres);
+            if(SurfaceLift)
+            {
+                float side=seats==2?(p.seat==0?-.95f:.95f):0;
+                return centre+Right(direction)*side;
+            }
             var outgoing=OnDeck(top+direction*5);
             float preferred=Clamp((p.seat%3-1)*3.3f,-run.width*.23f,run.width*.23f);
             for(int i=0;i<55;i++)

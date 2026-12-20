@@ -243,7 +243,7 @@ namespace Alpenglow
                     heading=TerraceHeading(Game.Shop(p.service),p.seat);
                     target=world.Position(Game,p,blend)+Vector3.up*.68f;
                 }
-                if(p.mode==Activity.Lift && Game.Chair(p.Leg.lift).type!="gondola") target.y-=.87f;
+                if(p.mode==Activity.Lift && Game.Chair(p.Leg.lift).type is "chair" or "quad") target.y-=.87f;
                 if(p.mode==Activity.Ski) target+=Flat(dir)*Lerp(.12f,1.6f,InverseLerp(5,13,followRange));
                 return true;
             }
@@ -274,12 +274,18 @@ namespace Alpenglow
                     heading=Yaw(station.cable.Uphill);
                     // Face the unloading side so the cutaway also clears the operator's hut.
                     var end=summit?station.top-Right(station.cable.Uphill)*1.62f:station.bottom;
-                    target=watch==Watch.Queue?Game.Terrain.Ground(station.cable.Station(0,8.35f),1.85f):
+                    target=watch==Watch.Queue?Game.Terrain.Ground(station.cable.Station(station.cable.QueueX,8.35f),1.85f):
                         Game.Terrain.Ground(end,summit?2.16f:2.77f);
                     return true;
                 case Watch.Lift:
                     var l=Game.Chair(watchId);
                     if(l==null) return false;
+                    if(l.cable.Carpet)
+                    {
+                        target=l.cable.SurfaceFoot(0,(float)(l.surfaceTravel%l.cable.RideLength))+Vector3.up;
+                        heading=Yaw(l.cable.Uphill);
+                        return true;
+                    }
                     target=l.cable.Carrier((float)l.rope,out var h)-Vector3.up*1.72f;
                     heading=Yaw(h);
                     return true;
@@ -351,7 +357,7 @@ namespace Alpenglow
             drivingTour=Following?.tour?.player==true;
             var ride=Passenger?Game.Chair(Following.Leg.lift).cable:null;
             float threshold=ride?.seats==6?ride.DoorRun:4;
-            bool cabin=ride!=null && Following.metres>threshold && Following.metres<ride.span-threshold;
+            bool cabin=ride!=null && Following.metres>threshold && Following.metres<ride.RideLength-threshold;
             if(aboard!=cabin) { snapView=true; aboard=cabin; }
             var landing=Following?.mode==Activity.Unload?Game.Chair(Following.lastLift):
                 Passenger && !cabin && Following.metres>threshold?Game.Chair(Following.Leg.lift):null;
@@ -396,8 +402,9 @@ namespace Alpenglow
                         // Bias the view toward the next span. A short steep
                         // departure and a level arrival need different horizons.
                         float d=Following.metres;
-                        float ahead=Clamp(d+sign*26,0,cable.span);
-                        float rise=(cable.Rope(ahead,out _).y-cable.Rope(d,out _).y)/Abs(ahead-d);
+                        float ahead=Clamp(d+sign*26,0,cable.RideLength);
+                        float rise=cable.SurfaceLift?(cable.SurfaceFoot(0,ahead).y-cable.SurfaceFoot(0,d).y)/(ahead-d):
+                            (cable.Rope(ahead,out _).y-cable.Rope(d,out _).y)/Abs(ahead-d);
                         var gaze=forward*sign+Vector3.up*Clamp(rise*.76f-.14f,-.89f,.89f);
                         view.fieldOfView=67;
                         v.SetPositionAndRotation(eye,Quaternion.LookRotation(gaze));
@@ -460,6 +467,7 @@ namespace Alpenglow
                     // the drive wheel. Follow just under the beam and ease back
                     // to the chosen distance as the skier clears the platform.
                     var departure=Following?.mode==Activity.Ski?Game.Chair(Following.lastLift):null;
+                    if(departure?.cable.SurfaceLift==true) departure=null;
                     if(departure!=null)
                     {
                         float away=Vector2.Distance(Following.pos,departure.top);

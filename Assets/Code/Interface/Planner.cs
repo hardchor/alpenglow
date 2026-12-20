@@ -159,11 +159,12 @@ namespace Alpenglow
             if(item.IsTrail)
                 foreach(var l in Game.s.lifts)
                 {
-                    Test(l.top,l.name+" summit"); Test(l.bottom,l.name+" base");
+                    Test(l.cable.SurfaceLift?l.cable.ReturnPin(true):l.top,l.name+" summit");
+                    Test(l.cable.SurfaceLift?l.cable.ReturnPin(false):l.bottom,l.name+" base");
                 }
             foreach(var r in Game.s.runs)
             {
-                if(!r.path.Near(p,closest)) continue;
+                if(Route.IsSurface(item.key) || !r.path.Near(p,closest)) continue;
                 var hit=r.path.Closest(p);
                 Test(hit.metres<4?r.Start:r.path.distance-hit.metres<4?r.Finish:hit.point,r.name);
             }
@@ -239,10 +240,31 @@ namespace Alpenglow
             Focused=f.id;
             Open("Inspect");
         }
+        void SuggestSurface()
+        {
+            var line=Game.SurfaceSite(drawing,centre);
+            if(line==null) { Notify("No clear slope found. Try placing the stations by hand."); return; }
+            history.Push(pins.ToArray());
+            pins.Clear();
+            pins.Add(line.bottom);
+            pins.Add(line.top);
+            snapped=null;
+            locked=true;
+            Frame(line,true,false);
+            Calculate(false);
+            needsHud=true;
+        }
+
         void DrawReturn(Lift lift)
         {
             BeginDraft("easy");
-            pins.Add(lift.top);
+            if(lift.cable.SurfaceLift)
+            {
+                width=Route.ReturnWidth;
+                pins.Add(lift.cable.ReturnPin(true));
+                pins.Add(lift.cable.ReturnPin(false));
+            }
+            else pins.Add(lift.top);
             Frame(lift.cable,true,false);
             Calculate(false);
         }

@@ -38,6 +38,7 @@ namespace Alpenglow
         }
         static bool Obstructs(Route cable,Vector2 p,float radius,bool plaza=false)
         {
+            if(cable.SurfaceLift) return cable.Footprint(p)<radius+1.8f || cable.CableDistance(p)<radius+3.4f;
             if(cable.Footprint(p)<radius+1.8f || Dist(cable.top,p)<radius+7 || Dist(cable.Hut(true),p)<radius+3.45f ||
                plaza && cable.CableDistance(p)<radius+2.9f) return true;
             for(int i=1;i<cable.masts.Length-1;i++)
@@ -46,19 +47,45 @@ namespace Alpenglow
         }
         static bool IntersectsPen(Route run,Route lift)
         {
-            var p=lift.Station(0,9);
+            if(lift.SurfaceLift)
+            {
+                foreach(var point in run.line)
+                    if(lift.CableDistance(point)<Max(4.2f,run.width*.5f+(lift.Carpet?1.5f:2.6f))) return true;
+            }
+            var p=lift.Station(lift.QueueX,9);
             if(!run.Near(p,run.width*.35f)) return false;
             Snap q=run.Closest(p);
             return q.gap<run.width*.35f && q.metres>15 && q.metres<run.distance-15;
         }
         public string CheckLift(Route l)
         {
-            if(l==null || l.span<24) return "Space stations at least 24 m apart";
-            if(map.Height(l.top)-map.Height(l.bottom)<7) return "Find at least 7 m of rise";
+            if(l==null) return "Choose two stations";
+            int minimum=l.Carpet?14:24;
+            if(l.span<minimum) return $"Space stations at least {minimum} m apart";
+            float rise=l.Carpet?1.5f:l.SurfaceLift?3:7;
+            if(map.Height(l.top)-map.Height(l.bottom)<rise) return $"Find at least {rise} m of rise";
+            if(l.SurfaceLift)
+            {
+                int limit=l.Carpet?120:420;
+                if(l.span>limit) return $"Shorten this lift to {limit} m or less";
+                for(int i=1;i<l.masts.Length;i++)
+                {
+                    float slope=(l.masts[i]-l.masts[i-1])/l.Bay;
+                    if(slope<-.03f || slope>(l.Carpet?.24f:.58f)) return "Choose a gentler, continuous climb";
+                }
+                for(float d=0;d<l.span;d+=2)
+                {
+                    var p=l.bottom+l.Uphill*d;
+                    if(map.Reserved(p,4)) return RoadIssue;
+                    if(Abs(map.Height(p)-l.BedHeight(d))>(l.Carpet?1.2f:1.9f)) return "Avoid humps and hollows";
+                    foreach(var other in s.lifts)
+                        if(Obstructs(other.cable,p,3)) return "Keep the uphill track clear";
+                }
+            }
             if(!map.Inside(l.bottom) || !map.Inside(l.top)) return EdgeIssue;
             int right=MissingRight(l);
             if(right>=0) return LandName(right)+" rights needed";
-            if(map.Reserved(l.bottom,9)||map.Reserved(l.top,7)||map.Reserved(l.Station(0,16.75f),l.PenWidth+2))
+            if(map.Reserved(l.bottom,9)||map.Reserved(l.top,7)||map.Reserved(l.Station(l.QueueX,16.75f),l.PenWidth+2))
                 return RoadIssue;
             if(map.Bank(l.bottom)!=map.Bank(l.top)) return "Keep both stations on one bank";
             for(int i=1;i<l.masts.Length-1;i++) if(map.Reserved(l.Mast(i),2)) return RoadIssue;
@@ -70,7 +97,11 @@ namespace Alpenglow
                    o.cable.Footprint(l.top)<6 || o.cable.Footprint(l.bottom)<6 ||
                    Dist(o.bottom,l.top)<11 || Dist(o.top,l.top)<11 || Dist(o.bottom,l.bottom)<11 || Dist(o.top,l.bottom)<11)
                     return "Leave 11 m between stations";
-            foreach(var r in s.runs) if(IntersectsPen(r.path,l)) return QueueIssue;
+            foreach(var other in s.lifts)
+                if(other.cable.SurfaceLift)
+                    for(float d=0;d<other.cable.span;d+=2)
+                        if(Obstructs(l,other.bottom+other.cable.Uphill*d,3)) return "Keep the uphill track clear";
+            foreach(var r in s.runs) if(IntersectsPen(r.path,l)) return l.SurfaceLift?"Keep the lift beside the piste":QueueIssue;
             foreach(var work in s.jobs)
                 foreach(var lane in work.lanes)
                     foreach(var pos in lane.path) if(Obstructs(l,pos,7.2f)) return "Wait for the snowcat to return";
@@ -91,7 +122,7 @@ namespace Alpenglow
             }
             foreach(var c in map.village) if(TooClose(path,c.at,c.radius+path.width*.44f)) return BuildingIssue;
             foreach(var site in Sites()) if(TooClose(path,site.point,site.radius+path.width*.44f)) return BuildingIssue;
-            foreach(var lift in s.lifts) if(IntersectsPen(path,lift.cable)) return QueueIssue;
+            foreach(var lift in s.lifts) if(IntersectsPen(path,lift.cable)) return lift.cable.SurfaceLift?"Route the piste beside the lift":QueueIssue;
             return null;
         }
         public Quote Plan(int i)

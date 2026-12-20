@@ -47,6 +47,26 @@ namespace Alpenglow
             }
             foreach(var l in lifts)
             {
+                var q=l.cable;
+                if(q.SurfaceLift)
+                {
+                    // Align the terrain triangles under both skis and across the belt.
+                    // Feather the cut into untouched snow outside the right of way.
+                    var lo=Vector2.Min(q.bottom,q.top)-Vector2.one*15;
+                    var hi=Vector2.Max(q.bottom,q.top)+Vector2.one*15;
+                    for(int j=Max(0,FloorToInt((halfZ-hi.y)/cell));j<=Min(nz,CeilToInt((halfZ-lo.y)/cell));j++)
+                    for(int i=Max(0,FloorToInt((halfX+lo.x)/cell));i<=Min(nx,CeilToInt((halfX+hi.x)/cell));i++)
+                    {
+                        var point=new Vector2(i*cell-halfX,halfZ-j*cell);
+                        float d=q.CableDistance(point);
+                        if(d>=14 || Reserved(point,0)) continue;
+                        int k=j*(nx+1)+i;
+                        if(closest.TryGetValue(k,out float prior) && prior<=d) continue;
+                        closest[k]=d;
+                        ground.terrain[k]=Lerp(q.BedHeight(-q.Pen(point).y),terrain[k],SmoothStep(0,1,(d-6.6f)/7.4f));
+                    }
+                    continue;
+                }
                 Platform(l.cable,false);
                 Platform(l.cable,true);
             }

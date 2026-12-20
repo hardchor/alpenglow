@@ -67,7 +67,7 @@ namespace Alpenglow
         static int Outfit(Visitor p)=>Fit(p)+(p.board?4:0);
         static string RiderName(Visitor p)=>riderIds[Outfit(p)];
         static int Jacket(Visitor p)=>riderColours[Outfit(p)];
-        static float GuestScale(Visitor p)=>Fit(p) switch {1=>.72f,2=>.925f,3=>.96f,_=>1};
+        internal static float GuestScale(Visitor p)=>Fit(p) switch {1=>.72f,2=>.925f,3=>.96f,_=>1};
 
         bool Collect(Season g,Visitor p,Vector3 at)
         {
@@ -129,7 +129,8 @@ namespace Alpenglow
                 bool walking=RiderAnimator.OnFoot(g,p);
                 if(walking && p.onSnow && Abs(map.Offset(pos))>8.5f)
                     point.y+=Snowpack.Skin+g.snow.RiseAt(pos);
-                bool snow=chair==null && !walking && p.mode!=Activity.Crossing &&
+                bool surface=chair?.cable.SurfaceLift==true;
+                bool snow=(chair==null || surface && !chair.cable.Carpet) && !walking && p.mode!=Activity.Crossing &&
                     (p.Skiing || Abs(map.Offset(pos))>8.5f);
                 var plaza=p.plaza>0?g.Shop(p.plaza):null;
                 var rotation=snow?SkiContact.Plane(g.snow,pos,dir,p.board?.25f:.31f,plaza):Slope(pos,dir);
@@ -137,13 +138,15 @@ namespace Alpenglow
                 if(p.mode==Activity.Ski)
                     rotation=jump.flying?FlightPitch(dir,p.speed,jump):SkiContact.Balance(rotation,p.bank,p.Wedge);
                 float distance=chair==null?0:Travel(p,chair,blend);
-                if(chair!=null) rotation=Wind.Tilt(chair,p.seatCode)*Face(chair.cable.Uphill);
+                if(surface && chair.cable.Carpet)
+                    rotation=Quaternion.LookRotation(chair.cable.Terminal(true)-chair.cable.Terminal(false));
+                else if(chair!=null && !surface) rotation=Wind.Tilt(chair,p.seatCode)*Face(chair.cable.Uphill);
                 // Keep the soles on the tread until clear of the terminal.
                 if(chair==null && (p.mode==Activity.Unload || p.mode==Activity.Queue && p.loading))
                 {
                     bool unloading=p.mode==Activity.Unload;
                     var cable=g.Chair(unloading?p.lastLift:p.Leg.lift)?.cable;
-                    if(cable!=null)
+                    if(cable!=null && !cable.SurfaceLift)
                     {
                         float gap=Vector2.Distance(pos,unloading?p.platform:cable.Pickup(Max(0,p.lane)));
                         float platform=SmoothStep(0,1,(3.8f-gap)/2.8f);
@@ -167,7 +170,8 @@ namespace Alpenglow
                     }
                 }
                 actor.Helmet(Helmet && p.technique!=null);
-                actor.Show(g,p,blend,clock,floorBeat,point,rotation,height,chair,distance,plaza,snow,jump,Dance(p));
+                actor.Show(g,p,blend,clock,floorBeat,point,rotation,height,chair,distance,plaza,snow,jump,Dance(p),
+                    surface && !chair.cable.Carpet?Wind.TowSize(chair,p.seatCode):0);
                 if(walking && height>.055f)
                 {
                     float ageScale=GuestScale(p);

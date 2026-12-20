@@ -6,6 +6,33 @@ namespace Alpenglow
 {
     public sealed partial class Season
     {
+        // Search outwards from the current view. Validate the uphill
+        // and downhill paths before offering a site, without spending or editing.
+        public Route SurfaceSite(string key,Vector2 near)
+        {
+            if(!Route.IsSurface(key)) return null;
+            int side=map.Bank(near);
+            float length=Route.IsCarpet(key)?26:88;
+            for(int i=0;i<120;i++)
+            {
+                float x=Round(near.x/30)*30+(i%2==0?1:-1)*((i+1)/2)*30;
+                if(Abs(x)>1050) continue;
+                for(int bank=0;bank<2;bank++)
+                {
+                    int sign=bank==0?side:-side;
+                    var a=map.Beside(x,sign*72);
+                    var b=a-Vector2.up*(sign*length);
+                    var q=Route.Cable(map,a,b,key);
+                    if(CheckLift(q)==null && map.Base(q.ReturnPin(false)))
+                    {
+                        var run=Route.Draw(map,new[]{q.ReturnPin(true),q.ReturnPin(false)},"easy",Route.ReturnWidth);
+                        if(CheckPiste(run)==null && !IntersectsPen(run,q)) return q;
+                    }
+                }
+            }
+            return null;
+        }
+
         public string Connection(Piste r)
         {
             bool partial=false;

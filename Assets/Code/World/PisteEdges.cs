@@ -43,7 +43,7 @@ namespace Alpenglow
             {
                 var q=lift.cable;
                 if(q.Footprint(p)<2 || (q.top-p).sqrMagnitude<64 ||
-                   tall && q.CableDistance(p)<4.4f) return false;
+                   (tall || q.SurfaceLift) && q.CableDistance(p)<4.4f) return false;
             }
             foreach(var c in g.map.village)
                 if((c.at-p).sqrMagnitude<(c.radius+1)*(c.radius+1)) return false;

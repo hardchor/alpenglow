@@ -104,8 +104,9 @@ namespace Alpenglow
             }
             foreach(var l in lifts)
             {
-                var a=Get(l.bottom,6);
-                var b=Get(l.top,6);
+                float reach=l.cable.SurfaceLift?12:6;
+                var a=Get(l.bottom,reach);
+                var b=Get(l.top,reach);
                 foreach(var run in runs) { Connect(run,a); Connect(run,b); }
                 if (!l.Open) continue;
                 var entry=new Edge(a,b,new Leg{lift=l.id});

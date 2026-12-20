@@ -24,7 +24,7 @@ namespace Alpenglow
     public sealed class Lift : Facility
     {
         public Vector2 bottom, top;
-        public double rope;
+        public double rope, surfaceTravel;
         public int boardedToday,wear;
         [NonSerialized] public List<Visitor>[] lines;
         [NonSerialized] public Route cable;
