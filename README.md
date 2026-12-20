@@ -2,9 +2,9 @@
 
 Build a ski resort in Austria’s Glemmtal, then ski or snowboard down the pistes you designed.
 
-**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.74.0-beta.7400/Alpenglow-0.74.0-7400-arm64.zip)** · Apple Silicon · macOS 12+ · 223 MiB
+**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.75.0-beta.7500/Alpenglow-0.75.0-7500-arm64.zip)** · Apple Silicon · macOS 12+ · 224 MiB
 
-[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.74.0-beta.7400) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
+[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.75.0-beta.7500) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
 
 ![A snowboarder follows fresh tracks down to Saalbach, with the river and village below](.github/screenshots/saalbach.jpg)
 
@@ -38,7 +38,7 @@ In the resort, press **?** for the field guide or **P** to take a postcard like 
 
 ## Install on Mac
 
-1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.74.0-beta.7400). Check its SHA-256 checksum against the release notes.
+1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.75.0-beta.7500). Check its SHA-256 checksum against the release notes.
 2. Unzip it and move **Alpenglow Season** to Applications before opening it.
 
 > [!IMPORTANT]
@@ -50,7 +50,7 @@ Press **Esc** in the resort to pause, save or quit. In **Settings → Controls**
 
 Click the speaker or press **V** to mute everything. To silence only the narrator, turn off **Career narration** in **Settings → Audio**. The voice plays briefly when you inherit the chairlift, follow a guest downhill and reach last lift.
 
-Select **Updates…** to check manually. Sparkle asks about automatic checks on the second launch. It verifies the signed feed and full download. Back up important saves before updating.
+Select **Updates…** to check manually. Sparkle asks about automatic checks on the second launch. It verifies the signed feed and full download. Back up important saves before updating. Older builds can’t open a resort saved with a surface lift.
 
 ## Build from source
 
