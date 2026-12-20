@@ -20,12 +20,13 @@ namespace Alpenglow
             public readonly int platform;
             public readonly WorkOrder job;
             public readonly RaceFrame frame;
+            public readonly AlpenglowStage drums;
             public readonly Vector4 pose,edges;
             public Motion(float wheels=0,float open=0,float clock=0,float rock=0,float lift=0,
-                float extension=0,int platform=0,WorkOrder job=null,Vector4 pose=default,RaceFrame frame=null,Vector4 edges=default)
+                float extension=0,int platform=0,WorkOrder job=null,Vector4 pose=default,RaceFrame frame=null,Vector4 edges=default,AlpenglowStage drums=null)
             {
                 this.wheels=wheels; this.open=open; this.clock=clock; this.rock=rock;
-                this.lift=lift; this.extension=extension; this.platform=platform; this.job=job; this.pose=pose; this.frame=frame; this.edges=edges;
+                this.lift=lift; this.extension=extension; this.platform=platform; this.job=job; this.pose=pose; this.frame=frame; this.edges=edges; this.drums=drums;
             }
         }
         sealed class Batch
@@ -105,13 +106,14 @@ namespace Alpenglow
         enum Part
         {
             Fixed, Wheel, Sheave, Bull, Cabin, DoorA, DoorB, Rotor, Beacon, Tiller, Restraint, Yoke, Ski, Trailer,
-            Suspension, Hour, Minute, Pen, Tower, Canopy, Track, Paving, Tables, Spot, Cymbal, Mic, GatePole
+            Suspension, Hour, Minute, Pen, Tower, Canopy, Track, Paving, Tables, Rig, GatePole
         }
         sealed class Piece
         {
             public Matrix4x4 local;
             public Vector3 pivot;
             public Part part;
+            public string pivotName;
             public float front;
             public bool plaza,transparent;
             public byte[] groups;
@@ -126,13 +128,10 @@ namespace Alpenglow
                 var result=local;
                 switch(part)
                 {
-                    case Part.Cymbal:
-                        float hit=Repeat(m.clock+(pivot.x>0?0:.5f),1);
-                        return Around(pivot,Vector3.forward,Sin(hit*38)*Exp(-hit*8)*14)*local;
-                    case Part.Mic: return Around(pivot,Vector3.up,6*Sin(m.clock*PI*.5f))*local;
+                    case Part.Rig:
+                        return Around(pivot,pivotName=="MirrorBall"?Vector3.up:Vector3.right,
+                            m.drums?.RigDegrees(pivotName,m.clock)??0)*local;
                     case Part.GatePole: return m.frame.Pole(local,m.clock);
-                    case Part.Spot: return Around(pivot,Vector3.right,
-                        17+14*Sin(m.clock*PI*.5f+pivot.x))*local;
                     case Part.Wheel:
                         return Around(pivot,Vector3.right,m.wheels)*local;
                     case Part.Sheave:
@@ -270,9 +269,8 @@ namespace Alpenglow
             if(id=="Church" && name.StartsWith("Hour_")) return Part.Hour;
             if(id=="Church" && name.StartsWith("Minute_")) return Part.Minute;
             if(id=="AG660" && name.StartsWith("Track_")) return Part.Track;
-            if(id=="BandStage" && name.StartsWith("Cymbal_")) return Part.Cymbal;
-            if(id=="BandStage" && name=="Boom") return Part.Mic;
-            if(id=="StageLights" && name.StartsWith("Spot_")) return Part.Spot;
+            if(id=="BandStage" && name is "Cymbal_L" or "Cymbal_R" or "MirrorBall") return Part.Rig;
+            if(id=="StageLights" && name.StartsWith("Spot_")) return Part.Rig;
             if(name=="Canopy") return Part.Canopy;
             if(name=="Suspension") return Part.Suspension;
             if(name.StartsWith("Wheel_")) return Part.Wheel;
@@ -347,6 +345,7 @@ namespace Alpenglow
                         batches.Add(batch);
                         var piece=new Piece{batch=batch,local=local,pivot=local.MultiplyPoint3x4(Vector3.zero),part=part,
                             transparent=batch.material.renderQueue>2500};
+                        if(part==Part.Rig) piece.pivotName=renderer.name.Substring(id.Length+1);
                         if(part==Part.Tables)
                         {
                             var nodes=renderer.transform.parent.GetComponentsInChildren<Transform>();

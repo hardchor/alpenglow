@@ -97,7 +97,7 @@ namespace Alpenglow
                 ModelBank.Motion motion=default;
                 if(item.model.id=="Church") motion=new(clock:scene.Hours);
                 else if(item.model.id=="StageLights" || item.model.id=="BandStage")
-                    motion=new(clock:scene.s.tick<Season.LastDance?Beat:0);
+                    motion=new(clock:Beat,drums:drummer);
                 else if(group==raceProps && item.model.id.StartsWith("RaceSpectator",StringComparison.Ordinal))
                 {
                     float t=(match.Elapsed-match.count*Season.Dt)*6.7f+item.pose.m03;

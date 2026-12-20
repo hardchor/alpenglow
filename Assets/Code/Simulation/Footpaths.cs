@@ -197,7 +197,8 @@ namespace Alpenglow
             p.speed=WalkingSpeed(p.speed,pace);
             p.heading=Vector2.Lerp(p.heading,forward,.34f).normalized;
             float length=Min(Dt*p.speed,Dist(p.pos,aim));
-            if(!p.onSnow) p.walked+=length;
+            // Render-only odometer for walking, shuffling in lift lines and skating.
+            p.walked+=length;
             p.pos+=forward*length;
             return (p.pos-destination).sqrMagnitude<=arrive*arrive;
         }

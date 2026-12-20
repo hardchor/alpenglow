@@ -86,7 +86,8 @@ namespace Alpenglow
             int category=(raceBoard?1:0)+(direct?2:0)+(quickSki?4*practiceSurface:run.park?12:0);
             var best=run.records?.Find(a=>a.category==category);
             if(best!=null) Label(head,$"Best   {best.seconds:0.00} s     /     {best.points} pts","mint bold");
-            Act(paired?"Start together":"Start descent",StartFree,"primary large","free-start");
+            Act(paired?"Start together":"Explore resort",StartFree,"primary large","free-start");
+            if(!paired) Note("Keep skiing after each run. A / D picks the next lift.");
             if(quickSki)
             {
                 int bestStars=paired?Game.s.teamStars:Game.s.soloStars;
@@ -110,6 +111,9 @@ namespace Alpenglow
                 if(blockedRecords) Note("Could not read the record book. This session will leave it untouched.");
             }
             else Note("Resort paused. Snow and finances stay unchanged.");
+            Section("Chase camera");
+            ChaseLeanSlider();
+            MotionBlurSwitch();
             Section("Pistes   /   "+runs.Count);
             foreach(var r in runs)
             {
@@ -120,7 +124,7 @@ namespace Alpenglow
             Section("Controls");
             Note(paired?"P1   WASD + left Shift     P2   Arrows + right Shift\nOr use two controllers.":
                 "A / D   Turn      W   Tuck      S   Brake\nOr use arrows, or a stick and triggers.");
-            Note("Link turns for up to 5×. Hold Shift or the bottom face button at takeoff to spin.");
+            Note("Release tuck for tighter turns. Link turns for up to 5×. Hold Shift or the bottom face button at takeoff to spin.");
             Note("C   Camera     Space   Pause     R   Retry     Esc   Back");
             Act(quickSki?"Main menu":"Back to resort",()=>{if(quickSki) MainMenu(); else BackPanel();},"","free-back");
         }
@@ -129,7 +133,8 @@ namespace Alpenglow
             var run=Game.Trail(freeRun);
             var session=Game.FreeSki(run,raceBoard,!direct,paired,secondBoard,quickSki?practiceSurface:run?.park==true?3:0);
             if(session==null) { Notify("Choose an open piste"); return; }
-            if(Race==null) wasPaused=Paused;
+            if(Race==null) { wasPaused=Paused; ResetSkiSession(); }
+            connections.Clear();
             Unfollow();
             Open("RaceLive");
             Race=session;
@@ -156,6 +161,11 @@ namespace Alpenglow
             if(Race==null)
             {
                 if(enter || pad?.buttonSouth.wasPressedThisFrame==true) StartFree();
+                return;
+            }
+            if(AtBase && k?.rKey.wasPressedThisFrame!=true && pad?.buttonNorth.wasPressedThisFrame!=true)
+            {
+                TransferInput(k,pad);
                 return;
             }
             if(k?.rKey.wasPressedThisFrame==true || pad?.buttonNorth.wasPressedThisFrame==true || enter && Race.Complete)
@@ -187,6 +197,7 @@ namespace Alpenglow
             if(first.Complete && replay<0)
             {
                 if(peaks!=null) { PeaksResult(first); return; }
+                if(AtBase) { TransferHud(); return; }
                 var panel=Box(Box(Root,"overlay center"),"dialog capture");
                 body=panel;
                 Label(panel,first.course.run.name.ToUpperInvariant()+"     /     FREE SKI","eyebrow mint");
@@ -225,13 +236,22 @@ namespace Alpenglow
                     half.style.left=Length.Percent(two?50:0);
                 }
                 var head=Box(half,"ski-time dark tray");
-                Label(head,(split?two?"P2    /    ":"P1    /    ":first.course.run.name.ToUpperInvariant()+"    /    ")+
-                    (replay>=0?"REPLAY":run.rider.Gear.ToUpperInvariant()),"eyebrow "+(two?"gold":"mint"));
-                Live(head,()=>replay>=0?$"{Min(run.Elapsed,replay):0.0} s":$"{run.Score:0.0} s    {run.rider.speed*3.6f:0} km/h","clock condensed");
-                if(replay<0)
+                bool playback=replay>=0;
+                var top=Row(head);
+                string name=split?(two?"P2":"P1"):first.course.run.name.ToUpperInvariant();
+                Label(top,name,"eyebrow "+(two?"gold":"mint"));
+                Live(top,()=>playback?$"REPLAY   {Min(run.Elapsed,replay):0.0} s":$"{run.Score:0.0} s","mini bold");
+                var counters=Box(head,"row ski-counters");
+                string suffix=two?"-2":"";
+                Live(counters,()=>(!playback && (run.count>0 || run.finished)?0:RoundToInt((playback?run.ghost:run.rider).speed*3.6f)).ToString(),"condensed ski-reading").name="ski-speed"+suffix;
+                Label(counters,"km/h","bold mini grow");
+                if(!playback)
                 {
+                    Live(counters,()=>(bankedPoints+run.Form.points).ToString(),"gold condensed ski-reading").name="ski-points"+suffix;
+                    Label(counters,"pts","gold bold mini");
                     if(peaks!=null) Label(head,peaks.Goal,"mini gold");
-                    Live(head,()=>$"{run.Form.points} pts    {run.Form.turns} turns    {run.Form.spins} spins","bold");
+                    string prefix=Exploring?$"Run {completedRuns+1}    ·    ":run.rider.Gear+"    ·    ";
+                    Live(head,()=>prefix+$"Turns {run.Form.turns}    ·    Spins {run.Form.spins}","mini subtle");
                     var fill=Box(Box(head,"swatch"),"fill");
                     reads.Add(()=>fill.style.width=Length.Percent(run.Progress*100));
                 }
@@ -256,6 +276,13 @@ namespace Alpenglow
             reads.Add(()=>pause.text=Paused?"Resume":"Pause");
             Gap(tools); Button(tools,"Retry",StartFree,"invert","free-retry");
             Gap(tools); Button(tools,"Exit",EndRace,"invert","free-exit");
+            if(freeView==0)
+            {
+                var comfort=Box(Root,"ski-comfort row");
+                reads.Add(()=>comfort.style.display=Paused?DisplayStyle.Flex:DisplayStyle.None);
+                Button(comfort,skiRoll?$"Lean {leanStrength}%":"Lean off",ToggleSkiRoll,"invert","toggle-lean");
+                if(!split) Button(comfort,skiBlur?"Blur on":"Blur off",ToggleSkiBlur,"invert","toggle-blur");
+            }
         }
     }
 }

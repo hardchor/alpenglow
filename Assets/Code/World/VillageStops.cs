@@ -13,6 +13,21 @@ namespace Alpenglow
 
     internal sealed partial class AlpineWorld
     {
+        // The Footbridge planks sit 0.525 m above the imported origin.
+        const float BridgeHalf=5.68f, BridgeRise=.525f+.025f, ApproachLength=1.4f;
+        static Vector2 Footbridge(Valley map,int townIndex)=>map.Beside(map.towns[townIndex].x,14.44f);
+        internal static float FootCrossing(Valley map,Vector2 point)
+        {
+            float d=Abs(map.Offset(point));
+            float ground=map.Height(point)+SmoothStep(.142f,0,(d-7.75f)/.5f);
+            if(d<6 || d>23) return ground;
+            var centre=Footbridge(map,map.District(point.x));
+            float end=Abs(point.y-centre.y)-BridgeHalf;
+            if(end>=ApproachLength || Abs(point.x-centre.x)>2.35f) return ground;
+            float foot=point.y>centre.y?.142f:0;
+            return map.Height(centre)+Lerp(BridgeRise,foot,end/ApproachLength);
+        }
+
         // The compound VillageSquare contains Lengau's particular alignment. For
         // the other curves, build from the same shelters, footbridge and signals.
         void Stop(Geometry paving,int i)
@@ -24,9 +39,14 @@ namespace Alpenglow
                 paving.Quad(AtRoad(a,z1),AtRoad(b,z1),AtRoad(b,z2),AtRoad(a,z2),0xfff9ea);
             }
             for(int j=-5;j<=5;j++) Paint(-2.43f,2.43f,j*.72f-.195f,j*.72f+.195f);
-            At(town,"Footbridge",map.Beside(x,14.44f),180,1,.025f);
+            var bridge=Footbridge(map,i);
+            At(town,"Footbridge",bridge,180,1,.025f);
             for(int side=-1;side<=1;side+=2)
             {
+                var lip=map.Ground(bridge,BridgeRise)+Vector3.forward*(side*BridgeHalf);
+                var run=new Vector3(0,(side>0?.142f:0)-BridgeRise,side*ApproachLength);
+                var ramp=Quaternion.LookRotation(run);
+                paving.Box(lip+run*.5f-ramp*Vector3.up*.053f,new(4.7f,.106f,run.magnitude),0x926042,ramp);
                 Paint(side*6-.18f,side*6+.18f,-4.2f,4.2f);
                 var p=map.Shelter(i,side);
                 var rot=Slope(p,map.ShelterAxis(i,side));
@@ -93,35 +113,46 @@ namespace Alpenglow
                     // Sample the instructor's earlier footsteps along the opposite bank.
                     for(int j=0;j<5;j++)
                     {
-                        float span=i==0?89:54;
-                        float step=Repeat(time*2.1f-j*2.15f,4*span);
-                        int dir=step<2*span?1:-1;
-                        var p=map.Beside(t.x+span-Abs(step-2*span),22.6f+dir*.86f);
-                        Walker(p,dir,time,j,j!=0,false,j==0?0xd43b36:0xffab22);
+                        float metres=time*1.52f-j*2.15f;
+                        Walker(t.x,i==0?89:54,.86f,metres,time,j,j!=0,false,j==0?0xd43b36:0xffab22);
                     }
                     break;
                 }
             }
             for(int j=0;j<13;j++)
             {
-                float cycle=Repeat(time*(.01f+j%3*.0009f)+j*.416f,2);
-                float dx=(Abs(cycle-1)-.5f)*(i==0?122:216);
-                int dir=cycle<1?-1:1;
-                // Residents stay on the promenade or on the far side of the river.
-                bool north=j%2==0;
-                float z=north?-6.65f:22.45f;
-                if(north) z+=1.38f*SmoothStep(0,1,1-Abs(dx+14)/10);
-                var p=map.Beside(t.x+dx,z+dir*.43f);
-                Walker(p,dir,time,j,j%4==0,north,jackets[(3*i+5*j)%jackets.Length]);
+                float half=i==0?61:108;
+                float metres=time*(1.12f+.12f*(j%5))+j*.416f*(2*half+PI*.43f);
+                Walker(t.x,half,.43f,metres,time,j,j%4==0,j%2==0,jackets[(3*i+5*j)%jackets.Length]);
             }
         }
-        void Walker(Vector2 p,int dir,float time,int j,bool child,bool north,int coat)
+
+        // Join the two lanes with a semicircle. The class uses a common
+        // distance along this path so pupils follow through the turn.
+        void Walker(float centre,float half,float radius,float metres,float time,int j,bool child,bool north,int coat)
         {
-            float phase=time*(child?9.8f:7.3f)+j;
+            float straight=2*half,lap=straight+PI*radius;
+            float d=Repeat(metres,2*lap);
+            float sign=d<lap?1:-1;
+            if(d>=lap) d-=lap;
+            float angle=Max(0,d-straight)/radius;
+            float dx=sign*(Min(d,straight)-half+radius*Sin(angle));
+            float z=north?-6.65f:22.45f;
+            float slope=0;
+            if(north)
+            {
+                float u=Clamp01(1-Abs(dx+14)/10);
+                z+=1.38f*SmoothStep(0,1,u);
+                slope=1.38f*.6f*u*(1-u)*Sign(dx+14);
+            }
+            var p=map.Beside(centre+dx,z+sign*radius*Cos(angle));
+            var road=map.AlongRoad(p.x);
+            var heading=(road/road.x+Vector2.up*slope)*Cos(angle)+Vector2.up*Sin(angle);
             float scale=CrowdFit.Walker(child);
-            var at=map.Ground(p,(north?.163f:.019f)+.026f*scale*Abs(Sin(phase)));
-            var facing=Face(map.AlongRoad(p.x)*dir)*Quaternion.Euler(0,(child?-83.5f:-77)+3*Sin(phase),0);
-            var gait=Walk(phase,1,child?0:-1,Sin(time*1.34f+j));
+            float phase=metres*(2*PI/(child?.83f:1.12f))+j;
+            var at=map.Ground(p,(north?.145f:.012f)+.024f*scale*Sin(phase)*Sin(phase));
+            var facing=Face(heading*sign)*Quaternion.Euler(0,(child?-83.5f:-77)+3*Cos(phase),0);
+            var gait=Walk(phase,1.48f,child?0:-1,Sin(time*1.34f+j));
             models.Put(child?"VillageChild":"Villager",at,facing,scale,new ModelBank.Motion(pose:gait),coat);
         }
     }

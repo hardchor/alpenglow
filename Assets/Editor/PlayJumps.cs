@@ -42,12 +42,46 @@ namespace Alpenglow
             Check(Vector3.Distance(hip,Joint("Hips"))<.001f,"extend again on smooth snow");
         }
 
+        IEnumerable TuckChecks(bool board)
+        {
+            var p=OnSlope(board);
+            p.speed=18;
+            p.technique=new Technique();
+            yield return wait;
+            var root=g.RiderRoot(p);
+            var bones=root.GetComponentInChildren<SkinnedMeshRenderer>().bones.ToDictionary(b=>b.name);
+            Vector3 Joint(string name)=>root.InverseTransformPoint(bones[name].position);
+            float Knee(string side)=>Vector3.Angle(Joint("Shin"+side)-Joint("Thigh"+side),Joint("Foot"+side)-Joint("Shin"+side));
+            foreach(float bank in new[]{0f,-.48f,.48f})
+            {
+                p.bank=bank;
+                p.tuck=0;
+                yield return null; yield return null;
+                float hip=Joint("Hips").y,head=Joint("Head").y;
+                float left=Knee("_L"),right=Knee("_R");
+                p.tuck=bank==0?1:.8f;
+                yield return null; yield return null;
+                var low=Joint("Head");
+                float drop=head-low.y;
+                Record($"Tuck {p.Gear} bank {bank:F2} head drop {drop:F3} m hip drop {hip-Joint("Hips").y:F3} m knees {Knee("_L"):F1}/{Knee("_R"):F1}");
+                Check(drop>(bank==0?.45f:.19f) && hip-Joint("Hips").y>(bank==0?.26f:.11f),"low through the turn");
+                Check(Knee("_L")>left+10 && Knee("_R")>right+10,"both knees flex in tuck");
+                Check(Abs(Lowest(root,g.Game.snow,0))<.055f,"tucked equipment grounded");
+                yield return wait;
+                Check(Vector3.Distance(low,Joint("Head"))<.001f,"tuck holds without drift");
+                p.tuck=0;
+                yield return null; yield return null;
+                Check(Abs(head-Joint("Head").y)<.001f,"release restores stance");
+            }
+        }
+
         // Freeze the line, camera, clip time and clearance so differences
         // between poses come from the reaction rather than the terrain.
         IEnumerable JumpChecks()
         {
             foreach(bool board in new[]{false,true})
             {
+                foreach(var frame in TuckChecks(board)) yield return frame;
                 foreach(var frame in BumpChecks(board)) yield return frame;
                 var p=OnSlope(board);
                 var snow=g.Game.snow;

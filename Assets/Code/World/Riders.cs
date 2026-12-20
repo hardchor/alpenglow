@@ -21,8 +21,8 @@ namespace Alpenglow
         {
             // Move with the barrel and deck without inheriting building size.
             var facing=Quaternion.Euler(0,house.yaw,0);
-            var stand=map.Ground(house.at)+facing*new Vector3(2.2f,.3405f,7.52f)*house.scale;
-            return Matrix4x4.TRS(stand,facing,Vector3.one*Regular);
+            var stand=map.Ground(house.at)+facing*new Vector3(2.2f,.3405f,7.91f)*house.scale;
+            return Matrix4x4.TRS(stand,facing,Vector3.one);
         }
 
         // Spectators carry flags of different heights. Use the boot and
@@ -74,10 +74,8 @@ namespace Alpenglow
 #if UNITY_EDITOR
             if(!RigsEnabled) return false;
 #endif
-            if(p.mode==Activity.Break || !(p.onSnow || RiderAnimator.OnFoot(p) || p.mode is Activity.Ski or Activity.Lift or
+            if(p.mode==Activity.Break || !(p.onSnow || RiderAnimator.OnFoot(g,p) || p.mode is Activity.Ski or Activity.Lift or
                 Activity.Fall or Activity.Party or Activity.Stranded or Activity.Unload)) return false;
-            if(p.mode==Activity.Queue && g.Chair(p.Leg.lift)?.type=="gondola" ||
-               p.mode==Activity.Unload && g.Chair(p.lastLift)?.type=="gondola") return false;
             float sq=(at-eye).sqrMagnitude;
             if(PartnerCamera!=null) sq=Min(sq,(at-PartnerCamera.transform.position).sqrMagnitude);
             float reach=Min(66,projection*51)*(active.ContainsKey(p)?1.1f:1);
@@ -128,10 +126,14 @@ namespace Alpenglow
                 var pos=Pos(p,blend);
                 var dir=Direction(p,blend);
                 var chair=p.mode==Activity.Lift?g.Chair(p.Leg.lift):null;
-                bool snow=chair==null && !RiderAnimator.OnFoot(p) && p.mode!=Activity.Crossing &&
+                bool walking=RiderAnimator.OnFoot(g,p);
+                if(walking && p.onSnow && Abs(map.Offset(pos))>8.5f)
+                    point.y+=Snowpack.Skin+g.snow.RiseAt(pos);
+                bool snow=chair==null && !walking && p.mode!=Activity.Crossing &&
                     (p.Skiing || Abs(map.Offset(pos))>8.5f);
                 var plaza=p.plaza>0?g.Shop(p.plaza):null;
                 var rotation=snow?SkiContact.Plane(g.snow,pos,dir,p.board?.25f:.31f,plaza):Slope(pos,dir);
+                if(walking && p.mode==Activity.Crossing) rotation=Face(dir);
                 if(p.mode==Activity.Ski)
                     rotation=jump.flying?FlightPitch(dir,p.speed,jump):SkiContact.Balance(rotation,p.bank,p.Wedge);
                 float distance=chair==null?0:Travel(p,chair,blend);
@@ -146,7 +148,7 @@ namespace Alpenglow
                         float platform=SmoothStep(0,1,(3.8f-gap)/2.8f);
                         if(platform>0)
                         {
-                            if(unloading) point+=Valley.Flat(cable.Uphill)*(.68f*SmoothStep(0,1,1-gap/3));
+                            if(unloading && !walking) point+=Valley.Flat(cable.Uphill)*(.68f*SmoothStep(0,1,1-gap/3));
                             point.y=Lerp(point.y,cable.Terminal(unloading).y+(unloading?.2665f:.223f),platform);
                             rotation=Quaternion.Slerp(rotation,Face(dir),platform);
                             snow=false;
@@ -163,7 +165,14 @@ namespace Alpenglow
                         rotation=Quaternion.AngleAxis(spin,Vector3.up)*rotation;
                     }
                 }
-                actor.Show(g,p,blend,clock,Beat,point,rotation,height,chair,distance,plaza,snow,jump);
+                actor.Show(g,p,blend,clock,Beat,point,rotation,height,chair,distance,plaza,snow,jump,Dance(g,p));
+                if(walking && height>.055f)
+                {
+                    float ageScale=GuestScale(p);
+                    bool crossing=p.mode==Activity.Crossing;
+                    BootShadow(actor.LeftSole,actor.Root,ageScale,crossing);
+                    BootShadow(actor.RightSole,actor.Root,ageScale,crossing);
+                }
 #if UNITY_EDITOR
                 models.Report?.Invoke(actor.Id,actor.Level);
 #endif

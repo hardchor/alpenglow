@@ -3,7 +3,6 @@ using System.Collections;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Networking;
-using UnityEngine.UIElements;
 using static UnityEngine.Mathf;
 
 namespace Alpenglow
@@ -131,9 +130,17 @@ namespace Alpenglow
         partial void AudioUpdate()
         {
             if(!song) return;
-            if(!Paused) world.Beat=song.isPlaying && !personal?recordings.songs[track].bpm/60f*SongTime:
-                Repeat(world.Beat+2*Time.unscaledDeltaTime,1024);
-            if(Time.unscaledTime<nextMix) return;
+            if(Time.unscaledTime>=nextMix) MixAudio();
+            var clip=song.clip;
+            bool enabled=clip && !muted && volume>0 && music>0 && (Title || ambience>0) && !loadingSong;
+            int chart=personal && !Title || !clip?-1:clip.name switch {
+                "last-run-home"=>0, "first-chair"=>1, "northern-lights"=>2, "valley-two-step"=>3, "last-bus"=>4, _=>-1
+            };
+            world.Music(enabled && song.isPlaying && song.volume>0,enabled && Paused && !Title,
+                clip?song.timeSamples/(double)clip.frequency:0,chart<0 || Title?120:recordings.songs[track].bpm,chart);
+        }
+        void MixAudio()
+        {
             nextMix=Time.unscaledTime+.041f;
             var g=Game; var s=g.s;
             bool focused=Application.isFocused;
@@ -234,25 +241,19 @@ namespace Alpenglow
         string MusicDir => Path.Combine(Path.GetDirectoryName(regular.path),"Music");
         partial void SoundMenu()
         {
-            Section("Audio");
             Switch("Sound","sound",!muted,ToggleSound,"toggle-sound");
             NarrationSwitch();
             void Volume(string title,float start,Action<float> apply)
             {
                 var value=start;
                 Stat(title,()=>RoundToInt(100*value)+"%");
-                var slider=Add(body,new SliderInt(0,100){value=RoundToInt(start*100),name="volume-"+title,tooltip=title+" volume"},"volume capture");
-                var track=slider.Q<VisualElement>(className:"unity-base-slider__tracker");
-                var fill=Box(track,"volume-fill");
-                fill.style.width=Length.Percent(slider.value);
-                slider.RegisterValueChangedCallback(e=>{
-                    fill.style.width=Length.Percent(e.newValue);
-                    value=e.newValue*.01f; apply(value); StoreSettings(); nextMix=nextText=0;
+                PercentSlider("volume-"+title,title+" volume",RoundToInt(start*100),percent=>{
+                    value=percent*.01f; apply(value); nextMix=0;
                 });
             }
             Volume("Master",volume,n=>volume=n);
             Volume("Band",music,n=>music=n);
-            LinkPage("Stage music","sound","Music");
+            MenuItem("Stage music","sound",()=>ShowPause(PauseView.Music),"to-Music");
         }
         void MusicMenu()
         {
@@ -292,7 +293,7 @@ namespace Alpenglow
                 catch(IOException) { Note("Music folder unavailable."); }
                 catch(UnauthorizedAccessException) { Note("No read access to Music."); }
             }
-            Act("Sound settings",()=>Open("Menu"));
+            if(Page!="Menu") Act("Sound settings",()=>OpenSettings(1));
         }
         // An .ogg container may hold FLAC or Opus. Check its first packet
         // before asking Unity's Vorbis decoder to open it.

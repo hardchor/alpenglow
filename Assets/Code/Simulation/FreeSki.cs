@@ -83,8 +83,69 @@ namespace Alpenglow
         }
     }
 
+    // A transfer is local to the skier. Never advance the resort's rope, clock or passengers.
+    public sealed class SkiLiftRide
+    {
+        public readonly Lift lift;
+        public readonly Visitor passenger;
+        public float seconds;
+        public float Progress=>Clamp01(seconds/Duration);
+        float Duration=>Clamp(lift.cable.span/24,8,16);
+
+        public SkiLiftRide(Lift lift,Visitor skier)
+        {
+            this.lift=lift;
+            passenger=new Visitor{mode=Activity.Lift,id=skier.id,profile=skier.profile,jacket=skier.jacket,
+                board=skier.board,seat=0,plan=new[]{new Leg{lift=lift.id}},heading=lift.cable.Uphill};
+            Advance(0);
+        }
+
+        public void Advance(float dt)
+        {
+            seconds+=dt;
+            // Cut the walk between stations. Follow an actual carrier on the open span.
+            var cable=lift.cable;
+            float margin=Min(12,cable.span*.18f);
+            passenger.metres=Lerp(margin,cable.span-margin,Progress);
+            var grip=cable.Carrier(passenger.metres,out _);
+            passenger.pos=new Vector2(grip.x,grip.z);
+        }
+    }
+
     public sealed partial class Slalom
     {
+        public SkiLiftRide ride;
+        public float runOut { get; private set; }
+
+        // Stop beyond the timing line, inside the terminal clearance reserved by
+        // Descent. The race time, recorded samples and score are already final.
+        public void Coast(float dt)
+        {
+            if(runOut>=1.4f) return;
+            var p=rider;
+            p.previous=false;
+            runOut+=dt;
+            float brake=SmoothStep(0,1,runOut/.45f);
+            float room=Min(8,(course.run.path.distance-course.leg.end)*.75f);
+            float remaining=Max(0,room-course.finish.Along(p.pos));
+            float speed=p.speed;
+            p.speed=Max(0,speed-dt*Max(8,speed*speed/(2*Max(.05f,remaining))));
+            float step=Min(remaining,(p.speed+speed)*.5f*dt);
+            p.pos+=course.finish.dir*step;
+            if(remaining<=step || runOut>=1.4f) p.speed=0;
+            p.bank*=Exp(-7*dt);
+            p.tuck=p.push=0;
+            p.braking=brake*(1-SmoothStep(0,1,(runOut-.65f)/.65f));
+            p.heading=Vector2.Lerp(p.heading,course.finish.dir,1-Exp(-6*dt)).normalized;
+            if(p.jump.flying)
+            {
+                p.jump.vertical-=Jump.Gravity*dt;
+                p.jump.height+=p.jump.vertical*dt;
+                if(p.jump.height<=game.snow.Top(p.pos)) p.jump=new Jump{landing=1};
+            }
+            else p.jump.landing=Max(0,p.jump.landing-dt/Jump.Recovery);
+        }
+
         public readonly bool free;
         public Slalom partner;
         public bool Complete=>finished && (partner==null || partner.finished);

@@ -1,4 +1,4 @@
-// Put in Assets/Editor in an isolated Unity project with one folder per export.
+// Rigid models only. AlpenglowMotion.Verify and StageImport.Verify check the skinned libraries separately.
 // Unity -batchmode -nographics -quit -projectPath ... -executeMethod CheckImports.Run
 using UnityEditor;
 using UnityEngine;
@@ -35,7 +35,7 @@ public static class CheckImports
 
     public static void RunWithPalettes()
     {
-        AlpenglowPalettes.BindFolder("Assets");
+        AlpenglowPalettes.BindFolder("Assets/Models");
         Verify(true);
     }
 
@@ -44,7 +44,7 @@ public static class CheckImports
     static void Verify(bool checkMaps)
     {
         using var report = new StreamWriter("Library/imports.tsv");
-        foreach (var path in Directory.GetFiles("Assets", "*_LOD*.fbx", SearchOption.AllDirectories).OrderBy(x => x))
+        foreach (var path in Directory.GetFiles("Assets/Models", "*_LOD*.fbx", SearchOption.AllDirectories).OrderBy(x => x))
         {
             if (Path.GetFileName(path).StartsWith("AG660_")) continue;
             var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);

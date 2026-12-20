@@ -1,0 +1,278 @@
+{
+  "id": "TerraceBurgisA",
+  "axes": "Web metres, Y up, +Z forward. Unity reverses X. Blender Z up, -Y forward.",
+  "category": "Terrace",
+  "pivots": {
+    "Root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Hips": [
+      0.0,
+      1.00293,
+      -0.03333
+    ],
+    "Spine": [
+      0.0,
+      1.15544,
+      -0.03333
+    ],
+    "Chest": [
+      0.0,
+      1.31401,
+      -0.03333
+    ],
+    "Neck": [
+      0.0,
+      1.49076,
+      -0.03333
+    ],
+    "Head": [
+      0.0,
+      1.60388,
+      -0.02121
+    ],
+    "Clavicle_L": [
+      0.0,
+      1.49076,
+      -0.03333
+    ],
+    "UpperArm_L": [
+      0.212181,
+      1.49076,
+      -0.03333
+    ],
+    "Forearm_L": [
+      0.394991,
+      1.23523,
+      -0.03333
+    ],
+    "Hand_L": [
+      0.535381,
+      1.01,
+      0.01616
+    ],
+    "Grip_L": [
+      0.570045,
+      0.954388,
+      0.02838
+    ],
+    "Thigh_L": [
+      0.109242,
+      1.00293,
+      -0.03333
+    ],
+    "Shin_L": [
+      0.109242,
+      0.57166,
+      -0.03333
+    ],
+    "Foot_L": [
+      0.109242,
+      0.15554,
+      -0.03333
+    ],
+    "Clavicle_R": [
+      0.0,
+      1.49076,
+      -0.03333
+    ],
+    "UpperArm_R": [
+      -0.212181,
+      1.49076,
+      -0.03333
+    ],
+    "Forearm_R": [
+      -0.394991,
+      1.23523,
+      -0.03333
+    ],
+    "Hand_R": [
+      -0.535381,
+      1.01,
+      0.01616
+    ],
+    "Thigh_R": [
+      -0.109242,
+      1.00293,
+      -0.03333
+    ],
+    "Shin_R": [
+      -0.109242,
+      0.57166,
+      -0.03333
+    ],
+    "Foot_R": [
+      -0.109242,
+      0.15554,
+      -0.03333
+    ],
+    "Mug": [
+      0.679125,
+      0.954388,
+      0.02838
+    ]
+  },
+  "sockets": {
+    "Sole_L": [
+      0.109242,
+      0.06161,
+      0.0
+    ],
+    "Grip_R": [
+      -0.570045,
+      0.954388,
+      0.02838
+    ],
+    "Sole_R": [
+      -0.109242,
+      0.06161,
+      0.0
+    ],
+    "Mouth": [
+      0.0,
+      1.5958,
+      0.09595
+    ],
+    "Rim": [
+      0.679125,
+      1.054378,
+      0.02838
+    ]
+  },
+  "parents": {
+    "Hips": "Root",
+    "Spine": "Hips",
+    "Chest": "Spine",
+    "Neck": "Chest",
+    "Head": "Neck",
+    "Clavicle_L": "Chest",
+    "UpperArm_L": "Clavicle_L",
+    "Forearm_L": "UpperArm_L",
+    "Hand_L": "Forearm_L",
+    "Grip_L": "Hand_L",
+    "Thigh_L": "Hips",
+    "Shin_L": "Thigh_L",
+    "Foot_L": "Shin_L",
+    "Sole_L": "Foot_L",
+    "Clavicle_R": "Chest",
+    "UpperArm_R": "Clavicle_R",
+    "Forearm_R": "UpperArm_R",
+    "Hand_R": "Forearm_R",
+    "Grip_R": "Hand_R",
+    "Thigh_R": "Hips",
+    "Shin_R": "Thigh_R",
+    "Foot_R": "Shin_R",
+    "Sole_R": "Foot_R",
+    "Mouth": "Head",
+    "Mug": "Grip_L",
+    "Rim": "Mug"
+  },
+  "clips": {
+    "Rest": {
+      "frames": 24,
+      "loop": true,
+      "beats": 0
+    },
+    "Verse": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Chorus": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Break": {
+      "frames": 96,
+      "loop": true,
+      "beats": 8
+    },
+    "Talk": {
+      "frames": 110,
+      "loop": true,
+      "beats": 0
+    },
+    "Listen": {
+      "frames": 128,
+      "loop": true,
+      "beats": 0
+    },
+    "Toast": {
+      "frames": 48,
+      "loop": false,
+      "beats": 0
+    },
+    "Sip": {
+      "frames": 80,
+      "loop": true,
+      "beats": 0
+    }
+  },
+  "age": "Adult",
+  "style": "shades",
+  "skeleton": "Alpine-Stage-1",
+  "fps": 24,
+  "role": "regular",
+  "scale": 1.01,
+  "placement": [
+    -0.704,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.618294,
+      0.061937,
+      -0.219612
+    ],
+    [
+      0.760935,
+      1.863639,
+      0.172128
+    ]
+  ],
+  "textureSize": 512,
+  "levels": [
+    {
+      "lod": 0,
+      "triangles": 16255,
+      "meshes": 1,
+      "webTextureSize": 512,
+      "web": "Web/TerraceBurgisA_LOD0.glb",
+      "unity": "Unity/TerraceBurgisA_LOD0.fbx"
+    },
+    {
+      "lod": 1,
+      "triangles": 2782,
+      "meshes": 1,
+      "webTextureSize": 256,
+      "web": "Web/TerraceBurgisA_LOD1.glb",
+      "unity": "Unity/TerraceBurgisA_LOD1.fbx"
+    },
+    {
+      "lod": 2,
+      "triangles": 1474,
+      "meshes": 1,
+      "webTextureSize": 128,
+      "web": "Web/TerraceBurgisA_LOD2.glb",
+      "unity": "Unity/TerraceBurgisA_LOD2.fbx"
+    }
+  ],
+  "sha256": {
+    "Blender/TerraceBurgisA.blend": "c03fe5d66940f50758cd845f7d8a916e558f71df094918aeb19eb45c7c131f10",
+    "Exports/Unity/Textures/TerraceBurgisA_BaseColor.png": "b4d5d09b6e1535fda0fccb44137f3e08ae5d7417520fa602257305c28d9ebefa",
+    "Exports/Unity/Textures/TerraceBurgisA_Emission.png": "6dd7b30ca2443a17023ac30706b5195268943ff4d82c948cfb72ef800e8bbdd5",
+    "Exports/Unity/Textures/TerraceBurgisA_MetalSmooth.png": "0b2b26b0780a66ece5d2745d4fd52af32ee0147a9e90a40da9afad40cadc0aa1",
+    "Exports/Unity/Textures/TerraceBurgisA_Normal.png": "ebaceba30552d40304f38054c4a9afb66df0c89d08b73e88c591649f263efe16",
+    "Exports/Unity/Textures/TerraceBurgisA_Occlusion.png": "99d339adfee914e4ab52dd3a82e048c1fa7d325659f5008e79b2c55ab336e2d3",
+    "Exports/Web/TerraceBurgisA_LOD0.glb": "223d58b47d9b9f7c1745e39dc86a24ad6b5de3aecdc3a7627ea968c9b2d1590e",
+    "Exports/Unity/TerraceBurgisA_LOD0.fbx": "25b0c7e3f3acdb356f807976febce816b09896834593201b46d158606c71472f",
+    "Exports/Web/TerraceBurgisA_LOD1.glb": "fee4c35a183d123e720e69944b3dca2e592d7bd7505a43e7bf2dbe85ed4d40c3",
+    "Exports/Unity/TerraceBurgisA_LOD1.fbx": "d740283ca734e569d028d80bb7182fa6c2fb63e51d72fd410aa54cca558a8386",
+    "Exports/Web/TerraceBurgisA_LOD2.glb": "e852e9ad040107963a825435a53e13ad742633897f1c0706e202e2e2b69196e2",
+    "Exports/Unity/TerraceBurgisA_LOD2.fbx": "b8080dfbdd1204d53239f09bfe159d84a51d797d3161e04792f155d31b66885c"
+  }
+}

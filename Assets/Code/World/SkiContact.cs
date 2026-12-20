@@ -88,14 +88,16 @@ namespace Alpenglow
         }
 
         const float Length=.87f;
+        internal static float PavingHeight(Vector2 pt,Building plaza,float path)
+            => SmoothStep(path,.145f,(9.55f-Vector2.Distance(pt,plaza.pos))/.45f);
+
         internal static float Surface(Snowpack snow,Vector2 pt,Building plaza)
         {
             float y=snow.Top(pt);
             if(plaza==null) return y;
             // The walk back to a piste crosses the radial paving and snow
             // path. Follow the top of the stones through the change of kit.
-            float d=Vector2.Distance(pt,plaza.pos);
-            float rise=SmoothStep(.06f,.145f,(9.55f-d)/.45f);
+            float rise=PavingHeight(pt,plaza,.06f);
             return y+Max(0,rise-Snowpack.Skin-snow.RiseAt(pt));
         }
 

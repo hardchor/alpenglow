@@ -76,8 +76,22 @@ namespace Alpenglow
             start.rotation=Quaternion.Slerp(Quaternion.identity,turn,weight)*start.rotation;
         }
 
+        public Vector3 LeftSole => left.sole.position;
+        public Vector3 RightSole => right.sole.position;
+
+        // Glance along the line between pushes, then down at the bindings.
+        // Only move the upper body so the skis and board stay put.
+        public void Wait(float clock,float skate,float check)
+        {
+            float still=1-skate;
+            float glance=Sin(clock*.93f)*SmoothStep(0,1,(Sin(clock*1.71f)+.36f)*.9f)*(1-check);
+            chest.rotation=Quaternion.AngleAxis(5*glance*still,root.up)*chest.rotation;
+            neck.rotation=Quaternion.AngleAxis(16*glance*still,root.up)*
+                Quaternion.AngleAxis((23*check+2*Sin(clock*2.35f))*still,root.right)*neck.rotation;
+        }
+
         float compression;
-        public void Balance(Visitor p,Jump jump,Snowpack snow,float blend,float elapsed,Vector2 skiOffsets)
+        public void Balance(Visitor p,Jump jump,Snowpack snow,float blend,float elapsed,Vector2 skiOffsets,float tuckWeight)
         {
             // Sample the mound along the running surface. The nose starts to
             // rise before the feet reach the crest. In flight, sample the lip
@@ -88,7 +102,16 @@ namespace Alpenglow
             float front=snow.RiseAt(at+dir*.87f),back=snow.RiseAt(at-dir*.87f);
             float rise=(front+2*snow.RiseAt(at)+back)*.25f;
             if(elapsed<0) compression=0;
-            if(rise<=0 && compression<.001f && !jump.flying && jump.landing<=0) return;
+            // Carry the hips inside a loaded turn while the ski/board contacts
+            // stay planted. The same leg solve absorbs bumps and the inside knee.
+            float carve=0;
+            if(!jump.flying && (p.technique!=null || p.skill>0))
+            {
+                float bank=p.previous?Lerp(p.lastBank,p.bank,blend):p.bank;
+                carve=Sign(bank)*SmoothStep(0,1,Abs(bank))*SmoothStep(0,1,p.speed/10)*(1-p.braking);
+                if(p.technique==null) carve*=p.skill==1?.34f:.65f;
+            }
+            if(tuckWeight==0 && carve==0 && rise<=0 && compression<.001f && !jump.flying && jump.landing<=0) return;
             var pose=new JumpReaction(p,jump);
             float load=SmoothStep(0,1,p.speed/5)*(1-.4f*p.tuck)*(1-p.push);
             float travel=Min(.205f,rise*.39f)*load;
@@ -101,10 +124,12 @@ namespace Alpenglow
             }
             // Smooth the load across snow cells and touchdown. Pausing must
             // freeze the legs, even while the camera moves.
-            float target=Max(pose.compression,travel);
+            float target=Max(pose.compression,travel+Abs(carve)*.072f);
             compression=elapsed<0?target:Lerp(compression,target,1-Exp(-elapsed*24));
-            if(compression>0)
+            if(compression>0 || tuckWeight>0)
             {
+                var bootA=left.foot.rotation;
+                var bootB=right.foot.rotation;
                 var bendA=left.shin.position-(left.thigh.position+left.foot.position)*.5f;
                 var bendB=right.shin.position-(right.thigh.position+right.foot.position)*.5f;
                 var a=left.foot.position+Vector3.up*skiOffsets.x;
@@ -114,23 +139,52 @@ namespace Alpenglow
                 var axis=root.right;
                 var hinge=deck?axis*.48f-root.forward*.877f:axis;
                 float fold=compression*43;
+                if(tuckWeight>0)
+                {
+                    // Hinge over the thighs on skis. Sit toward the heel edge
+                    // on a board, keeping weight between the two bindings.
+                    var sink=deck?root.forward*.09f-axis*.075f-root.up*.13f:
+                        -root.forward*.04f-root.up*.10f;
+                    hips.position+=sink*(size*tuckWeight);
+                    var lean=Quaternion.AngleAxis((deck?23:30)*tuckWeight,hinge);
+                    hips.rotation=lean*hips.rotation;
+                    neck.rotation=Quaternion.Inverse(lean)*neck.rotation;
+                    TuckArm(left);
+                    TuckArm(right);
+                }
+                if(carve!=0)
+                {
+                    hips.position+=root.right*(size*carve*(deck?.086f:.117f));
+                    spine.rotation=Quaternion.AngleAxis(-carve*(deck?6:8),root.forward)*spine.rotation;
+                    neck.rotation=Quaternion.AngleAxis(carve*4,root.forward)*neck.rotation;
+                }
                 hips.position+=size*(root.forward*(pitch*.005f)-(root.up+Vector3.Cross(hinge,root.up)*.24f)*compression);
                 hips.rotation=Quaternion.AngleAxis(pitch*.68f,axis)*hips.rotation;
                 spine.rotation=Quaternion.AngleAxis(pitch*.19f,axis)*Quaternion.AngleAxis(fold,hinge)*spine.rotation;
                 neck.rotation=Quaternion.AngleAxis(-fold*.8f,hinge)*neck.rotation;
-                Flex(left,a,bendA);
-                Flex(right,b,bendB);
+                Flex(left,a,bendA,bootA);
+                Flex(right,b,bendB,bootB);
             }
             if(pose.weight<=0) return;
             chest.rotation=Quaternion.AngleAxis(pose.twist,root.up)*chest.rotation;
             Arm(left);
             Arm(right);
 
-            void Flex(Side side,Vector3 foot,Vector3 bend)
+            void Flex(Side side,Vector3 foot,Vector3 bend,Quaternion boot)
             {
-                var boot=side.foot.rotation;
                 Reach(side.thigh,side.shin,side.foot.localPosition.y,foot,bend,keepTwist:true);
                 side.foot.rotation=boot;
+            }
+
+            void TuckArm(Side side)
+            {
+                if(!deck)
+                {
+                    Aim(side.elbow,side.hand,new Vector3(-side.sign*.35f,.48f,1),tuckWeight);
+                    return;
+                }
+                Aim(side.arm,side.elbow,new Vector3(-.25f,-1,-side.sign*.65f),tuckWeight);
+                Aim(side.elbow,side.hand,new Vector3(.8f,-.5f,-side.sign*.38f),tuckWeight);
             }
 
             void Arm(Side side)
@@ -148,25 +202,79 @@ namespace Alpenglow
             }
         }
 
-        void Step(Side side,float cycle,float stride,float dock,float hold)
+        float cycle,previousMetres,pace;
+        // A full cycle is two steps. Integrate changes of pace instead of
+        // rescaling the entire journey when a guest slows at a corner.
+        float Advance(Visitor p,float blend,float elapsed)
         {
-            // The stance foot travels backwards exactly as fast as the body.
+            float metres=AlpineWorld.WalkMetres(p,blend);
+            float speed=Min(3.6f,p.speed);
+            float delta=metres-previousMetres;
+            previousMetres=metres;
+            bool reset=elapsed<0 || elapsed>.35f || delta<-.001f || delta>1.5f;
+            pace=reset?speed:MoveTowards(pace,speed,elapsed*13);
+            float length=leg*Clamp(.69f+.65f*pace/size,.72f,1.94f);
+            length*=SmoothStep(0,1,pace/(.81f*size));
+            float period=Max(.23f*leg,length);
+            cycle=Repeat(reset?metres/period+(p.id%23)*.137f:cycle+delta/period,1);
+            return length;
+        }
+
+        // Roll a rigid boot around its heel on arrival, then the toe on
+        // departure. In between, the sole stays fixed in the world. The
+        // swing joins the stance at the same velocity at both ends.
+        Vector3 Foot(Side side,float length,float weight,float hurry,Valley crossing,out Quaternion boot)
+        {
             float t=Repeat(cycle+(side==left?.5f:0),1);
-            float swing=Max(0,2*t-1);
-            float reach=t<.5f?1-4*t:2*SmoothStep(0,1,swing)-1;
-            float lift=Sin(PI*swing)*stride;
-            var sole=new Vector3(side.thigh.localPosition.x,.105f*leg*lift,.36f*leg*reach*stride);
-            var boot=root.rotation*Quaternion.Euler(14*lift*(1-2*swing),side.sign*5,0)*
-                Quaternion.Inverse(side.sole.localRotation);
-            var ankle=root.TransformPoint(sole)-boot*side.sole.localPosition;
-            Reach(side.thigh,side.shin,side.foot.localPosition.y,ankle,root.forward);
+            float stance=Lerp(.60f,.50f,hurry);
+            float swing=Clamp01((t-stance)/(1-stance));
+            float forward=length*(stance*.5f-t+SmoothStep(0,1,swing));
+            float lift=Sin(PI*swing);
+            float toe=SmoothStep(0,1,(t-stance+.13f)/.21f)*(1-SmoothStep(0,1,(swing-.22f)/.50f));
+            float heel=1-SmoothStep(0,1,t/.12f)+SmoothStep(0,1,(swing-.70f)/.30f);
+            float pitch=((deck?24:17)*toe-11*heel)*weight;
+            float pivot=Sign(pitch)*.149f*size;
+            float roll=pitch*Deg2Rad;
+            float y=pivot*Sin(roll)+leg*lift*lift*(.073f+.047f*hurry)*weight;
+            float x=side.thigh.localPosition.x+side.sign*size*.024f*lift*weight;
+            var yaw=Quaternion.Euler(0,side.sign*5,0);
+            var sole=new Vector3(x,y,forward)+yaw*Vector3.forward*(pivot*(1-Cos(roll)));
+            var at=root.TransformPoint(sole);
+            var facing=root.rotation*yaw;
+            if(crossing!=null)
+            {
+                // A step can span the flat deck and the ramp. Fit the boot
+                // between heel and toe without pitching the entire rider.
+                var mid=new Vector2(at.x,at.z);
+                var axis=facing*Vector3.forward;
+                var half=new Vector2(axis.x,axis.z)*(.149f*size);
+                float heelY=AlpineWorld.FootCrossing(crossing,mid-half);
+                float toeY=AlpineWorld.FootCrossing(crossing,mid+half);
+                at.y=Max(AlpineWorld.FootCrossing(crossing,mid),.5f*(heelY+toeY))+y;
+                pitch+=Atan2(heelY-toeY,.298f*size)*Rad2Deg;
+            }
+            boot=facing*Quaternion.Euler(pitch,0,0)*Quaternion.Inverse(side.sole.localRotation);
+            return at-boot*side.sole.localPosition;
+        }
+
+        // Lower the pelvis before a long step would pull a boot off the floor.
+        float Excess(Side side,Vector3 ankle)
+        {
+            var gap=side.thigh.position-ankle;
+            float h=Vector3.Dot(gap,root.up);
+            return h-Sqrt(Max(0,(leg-.004f)*(leg-.004f)-gap.sqrMagnitude+h*h));
+        }
+
+        void Step(Side side,Vector3 ankle,Quaternion boot,float armSwing,float dock,float hold)
+        {
+            Reach(side.thigh,side.shin,side.foot.localPosition.y,ankle,root.forward+root.right*(side.sign*.085f));
             side.foot.rotation=boot;
 
-            float armSwing=-reach*stride;
-            var palm=new Vector3(.322f*side.sign,-.585f,.06f+.205f*armSwing);
+            var palm=new Vector3(.316f*side.sign,-.583f+.071f*Max(0,armSwing),.06f+.253f*armSwing);
             if(hold>0 && (side==right || !deck))
             {
-                var grip=new Vector3(.37f*side.sign,side==right && deck?-.46f:-.31f,.263f+.03f*armSwing);
+                var grip=new Vector3(.374f*side.sign,(side==right && deck?-.46f:-.31f)+.024f*armSwing,
+                    (deck?.125f:.235f)+(deck?.065f:.052f)*armSwing);
                 var rackGrip=new Vector3(side==right?.19f:.07f,-.21f,.47f);
                 palm=Vector3.Lerp(palm,Vector3.Lerp(grip,rackGrip,dock),hold);
             }
@@ -178,7 +286,7 @@ namespace Alpenglow
 
         // The clip hides Gear. Keep these same skis, poles and board at a
         // world-space slot even while the rider moves or changes detail.
-        void Equipment(Season g,Visitor p,float dock)
+        void Equipment(Season g,Visitor p,float dock,float swing=0)
         {
             gear.localScale=Vector3.one;
             var grip=right.grip.position;
@@ -187,7 +295,7 @@ namespace Alpenglow
             var resting=anchor+rack*Vector3.up*tail;
             if(deck)
             {
-                var flat=root.rotation*Quaternion.Euler(-8,0,-90)*Quaternion.Euler(-90,180,0);
+                var flat=root.rotation*Quaternion.Euler(-8+4*swing,2*swing,-90)*Quaternion.Euler(-90,180,0);
                 var centre=Vector3.Lerp(grip-root.up*(.135f*size),resting,dock);
                 deck.SetPositionAndRotation(centre,Quaternion.Slerp(flat,rack,dock));
                 return;
@@ -196,22 +304,31 @@ namespace Alpenglow
             {
                 float sign=side.sign;
                 var point=Vector3.Lerp(grip-root.up*(.16f*size),resting,dock);
-                var tilt=Quaternion.Slerp(root.rotation*Quaternion.Euler(0,0,-7),rack,dock);
+                var tilt=Quaternion.Slerp(root.rotation*Quaternion.Euler(-4*swing,0,-7),rack,dock);
                 var axis=Vector3.right*(Lerp(.022f,.08f,dock)*sign);
                 side.ski.SetPositionAndRotation(point+tilt*(axis*size),tilt*Quaternion.Euler(0,sign*90*(1-dock),0));
                 var pole=left.grip.position+root.right*(sign*.023f*size);
                 var parked=anchor+rack*new Vector3(sign*.034f,1.075f,-.074f)*size;
-                var swing=root.rotation*Quaternion.Euler(32,0,0);
-                side.pole.SetPositionAndRotation(Vector3.Lerp(pole,parked,dock),Quaternion.Slerp(swing,rack,dock)*down);
+                var trail=root.rotation*Quaternion.Euler(38+7*swing,0,0);
+                side.pole.SetPositionAndRotation(Vector3.Lerp(pole,parked,dock),Quaternion.Slerp(trail,rack,dock)*down);
             }
             Pair(left); Pair(right);
         }
 
-        public void Pose(Season g,Visitor p,float blend)
+        public void Pose(Season g,Visitor p,float blend,Dictionary<string,Transform> floor,float time,float elapsed)
         {
             float mix=p.Dancing?SmoothStep(0,1,p.time/.42f):
                 p.rack==RackStep.ToRack?1-SmoothStep(0,1,p.rackTime/.34f):0;
+            if(mix>0 && floor!=null)
+            {
+                // Both skeletons share the same local axes. Never copy limb lengths.
+                foreach(var joint in joints) joint.localRotation=floor[joint.name].localRotation;
+                hips.localPosition=floor["Hips"].localPosition*(spine.localPosition.y/floor["Spine"].localPosition.y);
+                float bottom=Min(root.InverseTransformPoint(left.sole.position).y,root.InverseTransformPoint(right.sole.position).y);
+                hips.position-=root.up*bottom;
+            }
             if(p.Parked && p.party>=0) Equipment(g,p,1);
+            float length=Advance(p,blend,elapsed);
             if(mix>=1) return;
             var hipPose=hips.localPosition;
             if(mix>0)
@@ -225,21 +342,30 @@ namespace Alpenglow
                 dock=SmoothStep(0,1,t/.75f);
                 hold=1-SmoothStep(0,1,(t-.75f)*4);
             }
-            float distance=p.walked-(p.previous?(1-blend)*Vector2.Distance(p.lastPos,p.pos):0);
-            float cycle=distance/(1.44f*leg)+p.id*.137f;
-            float stride=Clamp01(p.speed/1.45f);
-            float sway=Sin(cycle*2*PI)*stride;
-            float twist=Cos(cycle*2*PI)*stride;
+            float weight=SmoothStep(0,1,pace/(.81f*size));
+            float hurry=SmoothStep(0,1,(pace/size-1.08f)/1.44f);
+            float phase=(cycle-.033f)*2*PI;
+            float sway=Sin(phase)*weight,twist=Cos(phase)*weight;
+            float breath=Sin(time*2.35f+p.id);
+            float idle=(1-weight)*(1-dock);
+            float look=Sin(time*1.04f+p.id)*(.38f+.62f*idle)*(1-dock);
             float lean=hold*dock;
-            float height=leg*(.98f-.066f*twist*twist)+size*(.093f-.034f*lean);
-            hips.SetPositionAndRotation(root.TransformPoint(.029f*size*sway,height,-.033f*size),
-                root.rotation*Quaternion.Euler(0,4*twist,0));
-            spine.rotation=root.rotation*Quaternion.Euler(4+9*lean,-3*twist,-1.7f*sway);
-            chest.rotation=root.rotation*Quaternion.Euler(5+11*lean,-6*twist,-2*sway);
-            neck.rotation=head.rotation=root.rotation*Quaternion.Euler(1+12*lean,-3*twist,0);
-            Step(left,cycle,stride,dock,hold);
-            Step(right,cycle,stride,dock,hold);
-            if(!p.Parked) Equipment(g,p,dock);
+            float load=.5f+.5f*Cos(2*phase-.5f);
+            float height=leg*(.969f-weight*(.045f+.017f*hurry)*load)+size*(.093f-.034f*lean+.004f*breath);
+            hips.SetPositionAndRotation(root.TransformPoint(size*(.035f*sway+.015f*look*idle),height,-.033f*size),
+                root.rotation*Quaternion.Euler(0,-6*twist,2.1f*sway));
+            var crossing=p.mode==Activity.Crossing?g.Terrain:null;
+            var a=Foot(left,length,weight,hurry,crossing,out var bootA);
+            var b=Foot(right,length,weight,hurry,crossing,out var bootB);
+            hips.position-=root.up*Max(0,Max(Excess(left,a),Excess(right,b)));
+            float incline=3+5*hurry+11*lean+weight*load;
+            spine.rotation=root.rotation*Quaternion.Euler(incline,3*twist,-1.7f*sway);
+            chest.rotation=root.rotation*Quaternion.Euler(incline+1+.7f*breath,7*twist+2*look,-3*sway);
+            neck.rotation=head.rotation=root.rotation*Quaternion.Euler(1+12*lean+1.4f*load*weight,9*look+1.7f*twist,-sway);
+            float swing=Cos(phase-.24f)*weight;
+            Step(left,a,bootA,swing,dock,hold);
+            Step(right,b,bootB,-swing,dock,hold);
+            if(!p.Parked) Equipment(g,p,dock,swing);
             if(mix<=0) return;
             hips.localPosition=Vector3.Lerp(hips.localPosition,hipPose,mix);
             for(int i=0;i<joints.Length;i++)

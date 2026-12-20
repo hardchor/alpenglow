@@ -11,6 +11,7 @@ namespace Alpenglow
             public string id;
             public GameObject[] levels;
             public Vector3 chairOffset;
+            public Vector3 placement;
         }
         public Entry[] entries;
         public Entry Find(string id)

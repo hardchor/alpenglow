@@ -50,8 +50,8 @@ namespace Alpenglow
                     while(!first.Complete)
                     {
                         float turn=heat==0?(first.ticks%60<30?.72f:-.72f):0;
-                        first.Step(new Control(-1,turn,true,false,heat==1));
-                        first.partner?.Step(new Control(-3,-turn,true,false,heat==1));
+                        first.Step(new Control(-1,turn,heat!=0,false,heat==1));
+                        first.partner?.Step(new Control(-3,-turn,heat!=0,false,heat==1));
                     }
                     cup.Record(g.s,first);
                     int stars=cup.Combined(first);
@@ -97,14 +97,14 @@ namespace Alpenglow
             Check(other.rider.board && !duel.rider.board && other.count==duel.count,"pair start");
             for(int i=0;i<120;i++)
             {
-                duel.Step(new Control(-1,-.8f,true,false));
+                duel.Step(new Control(-1,i<108?0:-.8f,true,false));
                 other.Step(new Control(-3,.6f,false,true));
             }
             Check(duel.rider.speed>other.rider.speed && duel.rider.side<other.rider.side && duel.rider.tuck>other.rider.tuck && duel.rider.bank<other.rider.bank,$"independent controls {duel.rider.speed} {other.rider.speed} {duel.rider.bank} {other.rider.bank}");
             for(int i=0;i<5300 && !duel.Complete;i++)
             {
                 float side=i%60<30?.58f:-.58f;
-                duel.Step(new Control(-1,side,true,false));
+                duel.Step(new Control(-1,side,false,false));
                 other.Step(new Control(-3,0,false,false));
             }
             Check(duel.Complete && !other.timeout && !duel.timeout && duel.Form.turns>=2 && duel.Form.points>0,"carve and finish together");

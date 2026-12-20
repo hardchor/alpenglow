@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6099c7fd0415d4537b3a617c523a9533, type: 3}
+  m_Name: StageLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Alpenglow.MotionLibrary
+  entries:
+  - id: FloorGroove
+    levels:
+    - {fileID: 4738729608669870170, guid: 411d2b3d04a154d28a4421485fb088ff, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: -0, y: 0, z: 0}
+  - id: FloorShuffle
+    levels:
+    - {fileID: 4000027236498186611, guid: d6a8c08f9392b4902af8edee58c71e44, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: -0, y: 0, z: 0}
+  - id: FloorSwing
+    levels:
+    - {fileID: 4664090217341995396, guid: 0232e0a257ff844bfaf41ecd30af722c, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: -0, y: 0, z: 0}
+  - id: StageDrummer
+    levels:
+    - {fileID: 2301256307190742206, guid: 26a3fba767932426cb4e16222cf956a0, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: -0, y: 0.79, z: -0.584}
+  - id: StageGuitarist
+    levels:
+    - {fileID: 5391393172813832517, guid: cb88735819e65432481c858f040b5dac, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: 1.55, y: 0.79, z: 0.855}
+  - id: StageKeytar
+    levels:
+    - {fileID: 5318941284990753846, guid: 971a0bbdfd887435d99c2190ec056893, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: -1.46, y: 0.79, z: 0.666}
+  - id: TerraceBurgisA
+    levels:
+    - {fileID: 1742597824827484997, guid: 5293dc6a7e11747c88e48612f4190a08, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: 0.704, y: 0, z: 0}
+  - id: TerraceBurgisB
+    levels:
+    - {fileID: 2107369830896648746, guid: f554e06b98cd545cd8c1fb88323f4951, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: -0.704, y: 0, z: 0}
+  - id: TerraceJoshsA
+    levels:
+    - {fileID: 7046543894682754534, guid: 0188679ed496e431e88afb95e55500de, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: 0.704, y: 0, z: 0}
+  - id: TerraceJoshsB
+    levels:
+    - {fileID: 4990120802127428208, guid: 4d10d1f0a873a418a94a51dffdb72379, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: -0.704, y: 0, z: 0}
+  - id: TerracePaulsA
+    levels:
+    - {fileID: 997547992272124266, guid: 80af90d07f7264dc691cb3a2ce8bd548, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: 0.704, y: 0, z: 0}
+  - id: TerracePaulsB
+    levels:
+    - {fileID: 3771739413982811970, guid: 9cca0aa6c41374bbe9971d8ed3b0798e, type: 3}
+    chairOffset: {x: 0, y: 0, z: 0}
+    placement: {x: -0.704, y: 0, z: 0}

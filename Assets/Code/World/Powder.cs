@@ -73,12 +73,26 @@ namespace Alpenglow
         }
         void Puff(Vector3 p,float size,float alpha)=>Particle(p,size,alpha,powderTint);
         void Particle(Vector3 p,float size,float alpha,Color tint,float seed=0,float age=0)
+            => SoftQuad(p,across*size,vertical*size,alpha,tint,seed,age);
+
+        // A small pool of shade stays on the pavement as the boot lifts.
+        // Reuse the transparent snow mesh and its soft radial falloff.
+        void BootShadow(Vector3 sole,Transform root,float size,bool crossing)
+        {
+            var up=root.up;
+            float lift=crossing?sole.y-FootCrossing(map,new Vector2(sole.x,sole.z)):Vector3.Dot(sole-root.position,up);
+            float contact=1-SmoothStep(0,1,lift/(size*.16f));
+            var p=sole-up*(lift-.006f);
+            SoftQuad(p,root.right*(.145f*size),root.forward*(.275f*size),
+                .39f*contact,new Color(.049f,.073f,.12f),0,0);
+        }
+
+        void SoftQuad(Vector3 p,Vector3 x,Vector3 y,float alpha,Color tint,float seed,float age)
         {
             if(alpha<.016f || flakes.Count>63400) return;
             tint.a=Clamp01(alpha);
             Color32 c=tint;
             int k=flakes.Count;
-            var x=across*size; var y=vertical*size;
             flakes.Add(p-x-y); flakes.Add(p+x-y); flakes.Add(p+x+y); flakes.Add(p-x+y);
             corners.Add(new(-1,-1,seed,age)); corners.Add(new(1,-1,seed,age));
             corners.Add(new(1,1,seed,age)); corners.Add(new(-1,1,seed,age));

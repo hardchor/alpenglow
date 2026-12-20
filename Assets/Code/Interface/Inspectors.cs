@@ -32,7 +32,7 @@ namespace Alpenglow
             Stat("Daily costs",()=>Money(Game.Daily));
             Note("Select a facility to inspect it. Selling a piste is under Route.");
             if(s.lifts.Count==0 && s.runs.Count==0)
-                Act("Build the first circuit",()=>ChoosePlan(Selected),"primary");
+                Act("Build the first circuit",()=>ShowPlans(),"primary");
             void List(Facility f)
             {
                 var b=Act("",()=>Browse(()=>Inspect(f.id)),"row spread","facility-"+f.id);

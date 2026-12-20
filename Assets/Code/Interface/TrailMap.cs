@@ -49,7 +49,7 @@ namespace Alpenglow
             var frame=Box(Root,(large?"bigmap":"map")+" dark capture");
             frame.pickingMode=PickingMode.Position;
             var title=Row(frame);
-            Button(title,"GLEMMTAL",()=>Open(large?null:"Map"),"compact plain","toggle-map");
+            Hint(Button(title,"GLEMMTAL",()=>Open(large?null:"Map"),"compact plain","toggle-map"),large?"Close map":"Valley map");
             Label(title,"N  ↑","eyebrow mint");
             Button(title,large?"×":"−",()=>{
                 if(large) Open(null); else {mapCollapsed=true;StoreSettings();needsHud=true;}

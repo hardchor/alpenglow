@@ -13,7 +13,6 @@ namespace Alpenglow
         Vector2 centre;
         float range=310,yaw,pitch=50,focusHeight=5,followRange=14,followYaw,followPitch=22;
         bool snapView,aboard,atTable,drivingTour,atSummit;
-        float FrameShift => Page!=null && Page!="Follow" && Page!="Photo" && Page!="Band" && Page!="Ride" && Page!="RaceLive" && Page!="RaceResult"? .122f:0;
         public void SeeTown(int town)
         {
             Unfollow();
@@ -480,8 +479,8 @@ namespace Alpenglow
                 if(!incident) Notify("Back to the valley");
             }
             var rotation=Quaternion.Euler(pitch,yaw,0);
-            float offset=FrameShift*2*Tan(view.fieldOfView*Deg2Rad*.5f)*view.aspect;
-            var focus=Game.Terrain.Ground(centre,focusHeight)-rotation*Vector3.right*(range*offset);
+            // Opening a panel never changes the map projection or the point under the cursor.
+            var focus=Game.Terrain.Ground(centre,focusHeight);
             Vector3 position=focus-rotation*Vector3.forward*range;
             position.y=Max(position.y,Game.Terrain.Height(new Vector2(position.x,position.z))+3);
             var facing=Quaternion.LookRotation(focus-position);

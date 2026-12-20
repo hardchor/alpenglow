@@ -19,6 +19,13 @@ namespace Alpenglow
         Button Glyph(VisualElement parent,string icon,string label,Action click,string id)
         {
             var b=Button(parent,"",click,"dial capture",id);
+            Hint(b,label);
+            Art(b,"i-"+icon,"glyph");
+            return b;
+        }
+
+        void Hint(Button b,string label)
+        {
             b.tooltip=label;
             Label hint=null;
             b.RegisterCallback<PointerEnterEvent>(_=>{
@@ -34,8 +41,6 @@ namespace Alpenglow
                 hint?.RemoveFromHierarchy();
                 hint=null;
             });
-            Art(b,"i-"+icon,"glyph");
-            return b;
         }
         string PanelIcon() => Page switch {
             "Menu"=>"settings","Play"=>"skis","Manage" or "Facilities"=>"manage","Plans"=>"lifts",
@@ -133,7 +138,7 @@ namespace Alpenglow
                 if(g.AfterHours) { Open("Report"); return; }
                 switch(s.goals)
                 {
-                    case 0: case 3: case 6: ChoosePlan(Selected); break;
+                    case 0: case 3: case 6: ShowPlans(); break;
                     case 2: case 7: Open("Village"); break;
                     case 4: Open("Crew"); break;
                     case 5: case 9: Open("Transit"); break;

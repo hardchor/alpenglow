@@ -130,7 +130,7 @@ namespace Alpenglow
             if(options.Count==0)
             {
                 Note("A course needs a connected, open piste with at least 94 m of downhill skiing.");
-                Act("Build a circuit",()=>ChoosePlan(Selected),"primary");
+                Act("Build a circuit",()=>ShowPlans(),"primary");
                 return;
             }
             var course=options.Find(c=>c.run.id==racingRun)??options.Find(c=>c.run.id==s.show.run)??options[0];
@@ -200,7 +200,7 @@ namespace Alpenglow
             if(Race==null) return;
             var run=Race.course.run;
             bool free=Race.free;
-            if(free) ResetSkiCamera();
+            if(free) { ResetSkiCamera(); ResetSkiSession(); }
             if(peaks!=null) { LeavePeaks(); run=Game.Trail(freeRun); }
             Race=null; replay=-1; pending=0; Paused=wasPaused;
             Frame(run.path,false,true);
