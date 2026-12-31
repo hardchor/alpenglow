@@ -92,6 +92,7 @@ namespace Alpenglow
         }
         void OnDestroy()
         {
+            room?.Dispose();
             if(blur!=null) Destroy(blur.material);
             if(otherView!=null) Destroy(otherView.gameObject);
             DisposeInterface();
@@ -114,6 +115,7 @@ namespace Alpenglow
         void ResetView()
         {
             if(Page=="Menu") Page=null;
+            CloseDay();
             titleSettings=false;
             narrator.Stop();
             nextLine=0;
@@ -241,7 +243,7 @@ namespace Alpenglow
             Input();
             Simulate();
             float blend=Paused?1:Clamp01((float)pending);
-            world.Wind.Update(Game,blend,Race?.ride);
+            world.Wind.Update(Game,blend,Race?.ride,world.Day);
             if(Page!="Menu") CameraUpdate(false);
             if(!Title)
             {
@@ -282,6 +284,7 @@ namespace Alpenglow
             double now=Time.realtimeSinceStartupAsDouble;
             float delta=lastFrame==0?0:Clamp((float)(now-lastFrame),0,(float)MaxCatchUp);
             lastFrame=now;
+            if(room!=null) { DayUpdate(delta); return; }
 #if UNITY_EDITOR
             // Recording a fixed-rate clip can take longer than one physics tick
             // per frame. Use the capture clock only for these editor recordings.

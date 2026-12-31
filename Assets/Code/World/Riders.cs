@@ -65,8 +65,12 @@ namespace Alpenglow
             "AlpineSnowboarder","AlpineSnowboarderJunior","AlpineSnowboarderTeen","AlpineSnowboarderSenior"};
         static readonly int[] riderColours={0xed4126,0xffaf21,0x315cc8,0x8f2340,0x008b84,0xc84170,0x8355bb,0x225881};
         static int Outfit(Visitor p)=>Fit(p)+(p.board?4:0);
-        static string RiderName(Visitor p)=>riderIds[Outfit(p)];
-        static int Jacket(Visitor p)=>riderColours[Outfit(p)];
+        MotionLibrary dayRiders;
+        string RiderName(Visitor p)=>Day?.RiderFor(p)?.Name??riderIds[Outfit(p)];
+        int Jacket(Visitor p)=>Day?.RiderFor(p)?.slot switch
+        {
+            0=>0x1C2431, 1=>0x79824A, 2=>0xE82726, _=>riderColours[Outfit(p)]
+        };
         internal static float GuestScale(Visitor p)=>Fit(p) switch {1=>.72f,2=>.925f,3=>.96f,_=>1};
 
         bool Collect(Season g,Visitor p,Vector3 at)
@@ -116,7 +120,8 @@ namespace Alpenglow
                         if(spare.Owner==null && spare.Id==id) { actor=spare; break; }
                     if(actor==null)
                     {
-                        actor=new RiderAnimator(motion.Find(id),root,p.board);
+                        var kits=Day?.RiderFor(p)==null?motion:(dayRiders??=Resources.Load<MotionLibrary>("DayRiders"));
+                        actor=new RiderAnimator(kits.Find(id),root,p.board);
                         actors.Add(actor);
                     }
                     active.Add(p,actor);
@@ -169,7 +174,7 @@ namespace Alpenglow
                         rotation=Quaternion.AngleAxis(spin,Vector3.up)*rotation;
                     }
                 }
-                actor.Helmet(Helmet && p.technique!=null);
+                actor.Helmet(Helmet && (Day==null?p.technique!=null:p==helmetSubject),p.Dancing);
                 actor.Show(g,p,blend,clock,floorBeat,point,rotation,height,chair,distance,plaza,snow,jump,Dance(p),
                     surface && !chair.cable.Carpet?Wind.TowSize(chair,p.seatCode):0);
                 if(walking && height>.055f)

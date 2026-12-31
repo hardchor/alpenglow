@@ -27,11 +27,12 @@ namespace Alpenglow
 
         // Keep the original skin and bindings. Filter triangles only once on
         // entering Helmet, so the tips still skate, carve and rise over bumps.
-        public void Helmet(bool on)
+        public void Helmet(bool on,bool dancing=false)
         {
             if(!on)
             {
-                if(equipment && uniform.sharedMesh!=full) uniform.sharedMesh=full;
+                var skin=dancing && partyOutfit?partyOutfit:full;
+                if(uniform.sharedMesh!=skin) uniform.sharedMesh=skin;
                 return;
             }
             if(!equipment)
@@ -58,6 +59,7 @@ namespace Alpenglow
         readonly RiderWalk walk;
         readonly Vector3 offset;
         readonly LODGroup group;
+        readonly Mesh partyOutfit;
         readonly bool board;
         readonly float[] previousTarget=new float[(int)Take.Count];
         float last;
@@ -83,11 +85,12 @@ namespace Alpenglow
             foreach(var node in prefab.GetComponentsInChildren<Transform>()) nodes[node.name]=node;
             seat=nodes["SeatContact"];
             goggles=nodes["GoggleView"];
-            uniform=prefab.GetComponentInChildren<SkinnedMeshRenderer>();
+            group=prefab.GetComponent<LODGroup>();
+            partyOutfit=source.party;
+            uniform=(SkinnedMeshRenderer)group.GetLODs()[0].renderers[0];
             full=uniform.sharedMesh;
             contact=new RiderContact(nodes,board);
             walk=new RiderWalk(nodes,placement,board);
-            group=prefab.GetComponent<LODGroup>();
             var animator=prefab.GetComponent<Animator>();
             var clips=animator.runtimeAnimatorController.animationClips;
             animator.runtimeAnimatorController=null;
@@ -210,6 +213,8 @@ namespace Alpenglow
             }
             int level=projected>(!reset && Level==0?.173f:.202f)?0:
                 projected>(!reset && Level<=1?.058f:.073f)?1:2;
+            // The bare head shares the near mesh's bone order.
+            if(partyOutfit && p.Dancing) level=0;
             if(level!=Level) group.ForceLOD(Level=level);
             Array.Clear(target,0,target.Length);
             float clock=time+p.id*.331f;

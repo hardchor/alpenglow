@@ -147,6 +147,7 @@ namespace Alpenglow
             }
             foreach(var bus in Game.s.road) if(bus.Bus) Dot(bus.Position(map),width*1.1f,Tangerine);
             foreach(var j in Game.s.jobs) if(j.Visible) Dot(j.pos,2*width,Tangerine);
+            if(room!=null) return;
             Vector2 f=Valley.Forward(yaw),rgt=Valley.Right(f);
             float d=Max(39,range*.62f);
             Start(centre-f*d*.45f-rgt*d*.37f,Ink,1.3f);

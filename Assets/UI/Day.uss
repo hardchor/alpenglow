@@ -366,3 +366,18 @@ Button.ticket:hover { background-color: #fff1cd; }
 .cab-brand { width: 230px; height: 75px; }
 .cab-logo { color: #e0ebf0; font-size: 19px; letter-spacing: 1px; }
 .cab-driven { padding: 8px 14px; }
+
+.day-score, .day-tools, .day-board, .day-tag, .day-pin { position: absolute; }
+.day-score { top: 16px; left: 18px; padding: 10px 15px; }
+.day-tools { top: 16px; right: 18px; padding: 6px; }
+.day-tools Button { margin-left: 2px; margin-right: 2px; }
+.day-board { top: 113px; right: 18px; width: 335px; padding: 14px; }
+.day-board .chart { margin-top: 8px; margin-bottom: 8px; background-size: 100% 100%; }
+.day-pin { margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; border-radius: 10px; -unity-text-align: middle-center; }
+.day-pin.selected { background-color: rgb(245, 90, 35); color: white; }
+.day-tag { padding: 3px 8px; font-size: 13px; -unity-text-align: middle-center; min-width: 90px; }
+.day-news { padding: 8px 14px; margin-bottom: 6px; }
+.day-lobby Button { margin-top: 7px; }
+.day-lobby Label { margin-bottom: 4px; }
+.day-hint { white-space: normal; margin-top: 6px; margin-bottom: 4px; }
+.day-choice Button { margin-left: 2px; margin-right: 2px; }

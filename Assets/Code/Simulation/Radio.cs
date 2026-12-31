@@ -118,7 +118,7 @@ namespace Alpenglow
                 if(!net.active.Contains(f.id) || !f.Open || avalanche!=(f is Piste)) continue;
                 float score=f is Piste r ? (float)LoadRisk(r)*4+r.path.Peak*2+Min(34,r.path.drop*.25f)+(100-r.quality)*.16f+
                     (r.Grade==2?8:0)-(r.id==s.lastSlide?25:0) : f.visits+((Lift)f).cable.span*.28f;
-                if(score>best) { best=score; risk=f; }
+                if(score>best || score==best && risk!=null && f.id<risk.id) { best=score; risk=f; }
             }
             if(risk==null) return;
             var e=s.incident=new Incident{facility=risk.id,avalanche=avalanche,phase="Warning",ticks=92*Hz};

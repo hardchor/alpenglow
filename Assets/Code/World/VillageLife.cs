@@ -134,6 +134,7 @@ namespace Alpenglow
             if(!ghost && !distant && Collect(g,p,at)) return;
             var dir=Direction(p,blend);
             string pose=p.board?"Snowboarder":"Skier";
+            bool customLunch=false;
             float time=g.Seconds-(1-blend)*Season.Dt;
             float step=p.Skiing?0:WalkMetres(p,blend)*(2*PI/(1.14f*ageScale))+p.id;
             float look=Sin(time*1.36f+1.3f*p.id)*.61f+Sin(time*2.03f+p.id)*.39f;
@@ -162,7 +163,9 @@ namespace Alpenglow
             {
                 var b=g.Shop(p.service);
                 size=ageScale;
-                pose+="Lunch";
+                var friend=Day?.RiderFor(p);
+                customLunch=friend!=null;
+                pose=(friend?.Name??pose)+"Lunch";
                 rot=Face(-b.Forward*b.SeatSide(p.seat));
                 gesture=new Vector4(Season.Sip(g.Seconds,p.id),Max(0,look),CrowdFit.LunchDrop(size),0);
             }
@@ -301,7 +304,7 @@ namespace Alpenglow
                 rot*=Quaternion.Euler(0,Sin(step)*stride*3,0);
                 if(idle && action.adjust>.67f && action.wave<=.59f) Handset(at,rot,size,action.adjust,action.photo);
             }
-            models.Put(pose,at,rot,size,new ModelBank.Motion(pose:gesture,edges:edges),ghost?0:Jacket(p),p);
+            models.Put(pose,at,rot,size,new ModelBank.Motion(pose:gesture,edges:edges),ghost || customLunch?0:Jacket(p),p);
         }
         void Traffic(Season g,float blend)
         {

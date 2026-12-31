@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6099c7fd0415d4537b3a617c523a9533, type: 3}
+  m_Name: DayRiders
+  m_EditorClassIdentifier: Assembly-CSharp::Alpenglow.MotionLibrary
+  entries:
+  - id: Josh
+    levels:
+    - {fileID: 8068346058365179164, guid: edabcb2d4bdf84cad932136c33aa7e23, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.124}
+    placement: {x: 0, y: 0, z: 0}
+    party: {fileID: 3663671539952255886, guid: a407b477668e7479c967a0945be55cb0, type: 3}
+  - id: Paul
+    levels:
+    - {fileID: 1905544444489370628, guid: de9357347515a4bbdbce4c717fc40576, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.124}
+    placement: {x: 0, y: 0, z: 0}
+    party: {fileID: 3663671539952255886, guid: a372f3600675f44a0ab85efec4b03925, type: 3}
+  - id: Burkhard
+    levels:
+    - {fileID: 1587928597818038283, guid: b5b2afbe424094a16b5043445494d261, type: 3}
+    chairOffset: {x: -0, y: 0, z: 0.124}
+    placement: {x: 0, y: 0, z: 0}
+    party: {fileID: 3663671539952255886, guid: baf2faabdf4d54ed39eaab9f216933bf, type: 3}

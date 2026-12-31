@@ -300,7 +300,8 @@ namespace Alpenglow
             }
             foreach(var (lift,piece,extension,grade) in drives)
             {
-                float d=lift==ride?.lift?ride.passenger.metres:(float)lift.rope;
+                var moving=Day?.RideFor(lift)??ride;
+                float d=lift==moving?.lift?moving.passenger.metres:(float)lift.rope;
                 bool pylon=piece.model.id=="Pylon";
                 float wheels=WheelAngle(d,lift.cable.spacing,pylon?.143f:lift.cable.radius,pylon?6:10);
                 models.Put(piece.model,piece.pose,piece.scale,new ModelBank.Motion(wheels,extension:extension,grade:grade),detail:piece.detail);
@@ -308,6 +309,7 @@ namespace Alpenglow
             foreach(var l in g.s.lifts)
             {
                 var q=l.cable;
+                if(Day!=null) ride=Day.RideFor(l);
                 if(q.SurfaceLift) { SurfaceMachinery(l,blend,ride); continue; }
                 var (model,cabins)=carriers[l.id];
                 for(int i=0;i<q.count;i++)

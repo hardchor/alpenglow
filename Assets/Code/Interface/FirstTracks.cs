@@ -54,6 +54,11 @@ namespace Alpenglow
         }
         void FreeMenu()
         {
+            if(quickSki)
+            {
+                if(dayMenu) { FriendsMenu(); return; }
+                Line("Ski day with friends","Up to 3",()=>{ dayMenu=resetScroll=needsHud=true; },"positive","ski-day");
+            }
             var runs=Game.s.runs.FindAll(r=>{ var l=Game.FreeLeg(r); return l.end-l.start>=14; });
             if(runs.Count==0)
             {
@@ -192,6 +197,7 @@ namespace Alpenglow
 
         void FreeHud()
         {
+            if(room!=null) { DayHud(); return; }
             var first=Race; var second=first.partner;
             bool split=second!=null;
             if(first.Complete && replay<0)
@@ -251,14 +257,14 @@ namespace Alpenglow
                     Label(counters,"pts","gold bold mini");
                     if(peaks!=null) Label(head,peaks.Goal,"mini gold");
                     string prefix=Exploring?$"Run {completedRuns+1}    ·    ":run.rider.Gear+"    ·    ";
-                    Live(head,()=>prefix+$"Turns {run.Form.turns}    ·    Spins {run.Form.spins}","mini subtle");
+                    Live(head,()=>prefix+$"Turns {run.Form.turns}   ·   Clean {run.Longest:0} m   ·   Falls {run.Falls}","mini subtle");
                     var fill=Box(Box(head,"swatch"),"fill");
                     reads.Add(()=>fill.style.width=Length.Percent(run.Progress*100));
                 }
                 var overlay=Box(half,"overlay center");
                 var cue=Live(overlay,()=>Paused?"Paused":replay>=0?"":run.finished?run.timeout?"Time up":"Finish":
                     run.count>0?CeilToInt(run.count/30f).ToString():run.Elapsed<.58f?"Go!":
-                    run.flashUntil>run.Elapsed?run.flash:run.Form.glade>1?$"Glade   {run.Form.glade:0} m":"","ski-flash dark bold");
+                    run.BalanceHint!=""?run.BalanceHint:run.flashUntil>run.Elapsed?run.flash:run.Form.glade>1?$"Glade   {run.Form.glade:0} m":"","ski-flash dark bold");
                 reads.Add(()=>cue.style.opacity=cue.text==""?0:1);
                 if(replay<0)
                 {

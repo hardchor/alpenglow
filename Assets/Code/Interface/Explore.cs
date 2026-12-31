@@ -10,7 +10,7 @@ namespace Alpenglow
     {
         const float Departure=6;
         int bankedPoints,completedRuns,destination;
-        float departureTime;
+        float departureTime,bestClean;
         readonly HashSet<int> skied=new();
         readonly List<(Piste piste,Lift lift)> connections=new();
         bool Exploring=>Race?.free==true && Race.partner==null && peaks==null;
@@ -19,6 +19,7 @@ namespace Alpenglow
         void ResetSkiSession()
         {
             completedRuns=bankedPoints=0;
+            bestClean=0;
             skied.Clear();
             connections.Clear();
         }
@@ -84,6 +85,7 @@ namespace Alpenglow
         {
             if(!AtBase || Race.ride==null) return;
             bankedPoints+=Race.Form.points;
+            bestClean=Max(bestClean,Race.Longest);
             completedRuns++;
             freeRun=connections[destination].piste.id;
             StartFree();
@@ -128,6 +130,7 @@ namespace Alpenglow
                 Label(title,run.improved?"PERSONAL BEST":"FINISH","eyebrow mint grow");
                 Label(title,$"{run.Score:0.00} s     {run.peak*3.6f:0} km/h     +{run.Form.points} pts","bold");
                 Label(box,$"{run.course.run.name}    ·    Turns {run.Form.turns}    ·    Jumps {run.Form.jumps}    ·    {bankedPoints+run.Form.points} pts total","mini subtle");
+                Label(box,$"Falls {run.Falls}   ·   Clean {run.Longest:0} m   ·   Session best {Max(bestClean,run.Longest):0} m","mini mint");
                 var select=Row(box);
                 if(connections.Count>1) Button(select,"‹",()=>ChooseDestination(-1),"piste-step","previous-destination");
                 Label(select,next.lift.name+"   /   "+next.piste.name,"bold grow ski-destination").name="next-piste-name";

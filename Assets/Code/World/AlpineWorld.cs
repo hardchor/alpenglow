@@ -176,8 +176,11 @@ namespace Alpenglow
 
         public Camera PartnerCamera { get=>models.Partner; set=>models.Partner=value; }
         public bool Helmet {get; set;}
+        public SkiDay Day;
+        Visitor helmetSubject;
         public void Draw(Season g,float blend=1,Slalom race=null,float replay=-1,Visitor watched=null,TourFork fork=default)
         {
+            helmetSubject=race?.ride?.passenger??race?.rider;
             Infrastructure(g);
             bool pastFinish=race!=null && race.runOut>.23f && replay<0;
             SlalomArt(pastFinish || race?.ride!=null?null:race);
@@ -211,6 +214,15 @@ namespace Alpenglow
                 SnowHistory();
                 foreach(var person in g.s.people) Person(g,person,blend);
             }
+            else if(Day!=null)
+            {
+                if(!race.finished) Submit(raceProps);
+                foreach(var friend in Day.team) if(Day.Here(friend.slot))
+                {
+                    if(!friend.run.finished) Tracks(friend.Body);
+                    Person(g,friend.Body,friend.run.finished?1:blend);
+                }
+            }
             else if(race.ride!=null) Person(g,race.ride.passenger,1);
             else if(pastFinish)
             {
@@ -242,7 +254,7 @@ namespace Alpenglow
                     if(race.GhostAt(race.Elapsed)) Person(g,race.ghost,1,true);
                 }
             }
-            float clock=race==null?g.Seconds-(1-blend)*Season.Dt:
+            float clock=race==null || Day!=null?g.Seconds-(1-blend)*Season.Dt:
                 replay>=0?replay:race.ride?.seconds??(Max(race.Elapsed,race.partner?.Elapsed??0)+race.runOut);
             DrawRiders(g,race?.ride!=null?1:blend,clock);
             StowProps();
