@@ -208,7 +208,8 @@ namespace Alpenglow
             if(rough>.01f || surface is { jumpHeight:>.01f }) gravity+=(snow.RiseAt(p.pos-heading)-snow.RiseAt(p.pos+heading))*2.45f;
             float drag=.17f+(k==0?.0095f:k==1?.0074f:.0058f)*(1-.38f*low)*v*v+rough*(1.14f-.23f*k)-ice*.48f+bare*2.4f;
             float pace=manual?(k==0?6.45f:k==1?11.6f:18.5f):(k==0?5.95f:k==1?10.1f:16.4f)*p.pace;
-            if(snow.PracticePowder) drag+=.008f*v*v+.2f*Abs(input.turn);
+            bool powder=snow.PracticePowder || snow.Mixed && r.plan is 3 or 7;
+            if(powder) drag+=.008f*v*v+.2f*Abs(input.turn);
             if(direct && Abs(ratio)>.5f) drag+=.72f+.0075f*v*v;
             float cruise=pace*(p.board?.96f:1)*(1+.2f*low);
             if(p.school>0 && !manual) cruise=LessonPace(p,cruise);
@@ -221,7 +222,7 @@ namespace Alpenglow
             }
             else if(!launch && brake==0 && slope>=0) gravity+=Clamp((4.5f+k-v)*1.7f,0,4.8f);
             float acceleration=gravity-drag-8.8f*(1-.36f*ice)*brake-Max(0,v-cruise)*2.7f-Abs(diff)*.46f;
-            float grip=(snow.PracticePowder?.82f:1)*(1-.31f*ice)*(p.board?1.06f:1);
+            float grip=(powder?.82f:1)*(1-.31f*ice)*(p.board?1.06f:1);
             float limit=Min(2.65f,(manual?12+5*k:k==0?4.8f:k==1?9.6f:19.8f)*grip/Max(v,2));
             limit*=1-.62f*compact;
             float yaw=direct?limit*diff:Clamp(diff*3.35f,-limit,limit);

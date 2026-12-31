@@ -98,6 +98,7 @@ namespace Alpenglow
                 else if(k?.vKey.wasPressedThisFrame==true) ToggleSound();
                 return;
             }
+            if(room!=null || dayMenu) { DayInput(k,pad); return; }
             if(Race?.free==true || quickSki) { FreeInput(k,pad); return; }
             if(Reviewing)
             {

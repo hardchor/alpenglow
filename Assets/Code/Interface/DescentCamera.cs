@@ -87,18 +87,47 @@ namespace Alpenglow
             }
         }
 
+        float chairLook;
         void RideCamera(SkiLiftRide ride)
         {
             world.Helmet=false;
             var cable=ride.lift.cable;
             var grip=cable.Carrier(ride.passenger.metres,out var heading);
             var focus=cable.SurfaceLift?cable.SurfaceFoot(0,ride.passenger.metres)+Vector3.up:grip-Vector3.up*2.35f;
+            if(room!=null && freeView==1 && !cable.SurfaceLift && ride.lift.type!="gondola")
+            {
+                world.Helmet=true;
+                var forward=Valley.Flat(cable.Uphill);
+                chairLook=Lerp(chairLook,ReadControl(-1).turn*85,1-Exp(-7*Time.unscaledDeltaTime));
+                var eye=world.Position(Game,ride.passenger)+Vector3.up*.77f+forward*.19f;
+                view.transform.SetPositionAndRotation(eye,Quaternion.AngleAxis(chairLook,Vector3.up)*Quaternion.LookRotation(forward-Vector3.up*.16f));
+                view.fieldOfView=78;
+                centre=ride.passenger.pos;
+                world.Subject=eye;
+                return;
+            }
             var back=Valley.Flat(heading);
             var side=Vector3.Cross(Vector3.up,back);
             var from=focus-back*8-side*5+Vector3.up*2.6f;
-            from.y=Max(from.y,Game.snow.Top(new Vector2(from.x,from.z))+3);
+            // The high seat back hides the whole group. Keep Wide behind the
+            // carrier and use the other external view for the riders.
+            bool friends=room!=null && freeView==0 && !cable.SurfaceLift && ride.lift.type!="gondola";
+            if(friends)
+            {
+                var seats=Vector3.zero;
+                int count=0;
+                foreach(var member in Day.team)
+                    if(Day.Here(member.slot) && member.run.ride?.lift==ride.lift)
+                    {
+                        seats+=world.Position(Game,member.Body);
+                        count++;
+                    }
+                focus=seats/Max(1,count)+Vector3.up*.32f;
+                from=focus+back*3.65f+side*.55f+Vector3.up*.25f;
+            }
+            from.y=Max(from.y,Game.snow.Top(new Vector2(from.x,from.z))+(friends?1.5f:3));
             view.transform.SetPositionAndRotation(from,Quaternion.LookRotation(focus-from));
-            view.fieldOfView=55;
+            view.fieldOfView=friends?46:55;
             centre=ride.passenger.pos;
             world.Subject=focus;
         }
@@ -116,7 +145,39 @@ namespace Alpenglow
 
         void SkiCamera(bool snap)
         {
+            if(room!=null && (Local.stop!=null || Local.queue!=null))
+            {
+                world.Helmet=false; SpeedBlur(0);
+                var p=Local.Body;
+                centre=p.pos;
+                var target=world.Position(Game,p)+Vector3.up;
+                var dir=Valley.Flat(p.heading);
+                var origin=target-dir*4+Vector3.Cross(Vector3.up,dir)*2+Vector3.up*1.65f;
+                if(p.mode==Activity.Break)
+                {
+                    // Look down the length of one table from inside the wind screens.
+                    var cafe=Day.hut;
+                    var point=cafe.Table(p.seat);
+                    target=new Vector3(point.x,target.y-.39f,point.y);
+                    origin=target-Valley.Flat(Valley.Right(cafe.Forward))*2.35f+Vector3.up*.71f;
+                }
+                else
+                {
+                    if(p.Dancing)
+                    {
+                        var floor=Game.Terrace(1,1);
+                        target=map.Ground(floor,1);
+                        origin=target-Valley.Flat((Game.StageCentre-floor).normalized)*5+Vector3.up*1.65f;
+                    }
+                    origin.y=Max(origin.y,Game.snow.Top(new Vector2(origin.x,origin.z))+2);
+                }
+                view.transform.SetPositionAndRotation(origin,Quaternion.LookRotation(target-origin));
+                world.Subject=target;
+                view.fieldOfView=63;
+                return;
+            }
             var second=Race.partner;
+            if(Race.ride==null) chairLook=0;
             if(Race.ride!=null) { SpeedBlur(0); RideCamera(Race.ride); return; }
             if(second!=null && world.PartnerCamera==null)
             {

@@ -36,6 +36,13 @@ namespace Alpenglow
 
         void OnPreprocessModel()
         {
+            if(assetPath.StartsWith(DayOutfits.Folder,StringComparison.Ordinal))
+            {
+                var kit=(ModelImporter)assetImporter;
+                kit.isReadable=true;
+                kit.importAnimation=false;
+                return;
+            }
             if(!assetPath.StartsWith(Folder,StringComparison.Ordinal) || assetPath.EndsWith("_LOD2.fbx",StringComparison.Ordinal)) return;
             var importer=(ModelImporter)assetImporter;
             importer.optimizeMeshPolygons=false;
@@ -44,6 +51,13 @@ namespace Alpenglow
 
         void OnPostprocessModel(GameObject root)
         {
+            if(assetPath.StartsWith(DayOutfits.Folder,StringComparison.Ordinal))
+            {
+                context.DependsOnSourceAsset("Assets/Editor/DayOutfits.cs");
+                context.DependsOnSourceAsset("Assets/Editor/CharacterMotion.cs");
+                DayLunch(root);
+                return;
+            }
             if(!assetPath.StartsWith(Folder,StringComparison.Ordinal)) return;
             context.DependsOnSourceAsset(Sets);
             context.DependsOnSourceAsset("Assets/Editor/CharacterMotion.cs");

@@ -36,8 +36,9 @@ namespace Alpenglow
             return q.CarrierDistance(Repeat(d,q.length));
         }
 
-        public void Update(Season g,float blend,SkiLiftRide ride)
+        public void Update(Season g,float blend,SkiLiftRide ride,SkiDay day=null)
         {
+            if(day!=null) ride=null;
             double now=ride?.seconds??((g.s.elapsed-1.0+blend)/Season.Hz);
             // Fast-forward can skip several seconds. Keep the existing swing
             // and bound the catch-up work instead of restarting every frame.
@@ -68,7 +69,11 @@ namespace Alpenglow
                 slot.passengers++;
                 slot.size+=AlpineWorld.GuestScale(p);
             }
-            if(ride!=null) Board(ride.passenger);
+            if(day!=null)
+            {
+                foreach(var p in day.team) if(day.Here(p.slot) && p.run.ride!=null) Board(p.Body);
+            }
+            else if(ride!=null) Board(ride.passenger);
             else foreach(var p in g.s.people)
                 if(p.mode==Activity.Lift) Board(p);
 
@@ -85,7 +90,7 @@ namespace Alpenglow
                 var line=lines[lift.id];
                 for(int i=0;i<line.Length;i++)
                 {
-                    float d=Distance(lift,i,blend,ride);
+                    float d=Distance(lift,i,blend,day?.RideFor(lift)??ride);
                     Advance(ref line[i],q,d,(float)now+lift.id*13.727f,delta,force,limit);
                 }
             }

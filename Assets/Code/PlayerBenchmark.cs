@@ -166,6 +166,145 @@ namespace Alpenglow
             Application.Quit();
         }
 
+        // Three independent Mac processes share only an ephemeral loopback invitation.
+        IEnumerator DayTest(string folder,WaitForEndOfFrame end)
+        {
+            string role=Environment.GetEnvironmentVariable("ALPENGLOW_RIDER");
+            if(!int.TryParse(role,out identity) || identity<0 || identity>2) { Application.Quit(1); yield break; }
+            string file=Path.Combine(folder,"invite");
+            double deadline=Time.realtimeSinceStartupAsDouble+130;
+            OpenQuick();
+            dayMenu=true;
+            yield return end;
+            Debug.Log("Ski day LAN interfaces "+(DayRoom.Addresses().Count-1));
+            InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+            var keys=InputSystem.AddDevice<Keyboard>();
+            if(identity==2)
+            {
+                JoinDay(System.Net.IPAddress.Loopback);
+                File.WriteAllText(file,room.Code);
+            }
+            else
+            {
+                while(!File.Exists(file) && Time.realtimeSinceStartupAsDouble<deadline) yield return end;
+                yield return end;
+                invite=File.ReadAllText(file);
+                JoinDay(null);
+            }
+            int full=0,ride=0,finish=0,rest=0;
+            bool partyShot=false,tucking=false,chairShot=false,sawTuck=false,correctWinner=false;
+            bool ski=false,queue=false,shared=false,race=false,verified=false;
+            void Shot(string name)
+            {
+                if(identity==2 && !Application.isBatchMode)
+                    ScreenCapture.CaptureScreenshot(Path.Combine(folder,name+".png"));
+            }
+            while(room!=null && Time.realtimeSinceStartupAsDouble<deadline)
+            {
+                yield return end;
+                if(room==null || Race==null || !room.Ready) continue;
+                if(Day.Lobby)
+                {
+                    if(room.Host && Day.Active==7 && ++full==30)
+                    {
+                        Shot("Lobby");
+                        room.Waiting=false;
+                    }
+                    continue;
+                }
+                bool tuck=race && identity==0 && !Race.finished;
+                if(tucking!=tuck)
+                {
+                    tucking=tuck;
+                    InputSystem.QueueStateEvent(keys,tuck?new KeyboardState(Key.W):new KeyboardState());
+                }
+                if(!ski && Race.Elapsed>3)
+                {
+                    ski=world.Helmet;
+                    if(ski) Shot("Helmet");
+                }
+                if(!queue && Local.queue!=null) { queue=true; Shot("Queue"); }
+                if(!shared && Race.ride!=null && Race.ride.Progress>.3f &&
+                    Array.TrueForAll(Day.team,p=>p.run.ride?.lift==Race.ride.lift))
+                {
+                    shared=true; ride=Day.Tick; Shot("Lift");
+                    standings=needsHud=true;
+                }
+                if(shared && standings && Day.Tick>ride+20)
+                {
+                    if(identity==2) Shot("Board");
+                    standings=false; needsHud=true;
+                    CycleCamera(); CycleCamera();
+                }
+                if(shared && !chairShot && Day.Tick>ride+38)
+                {
+                    Shot("Chair"); chairShot=true;
+                }
+                if(shared && Day.Tick>ride+60 && !race)
+                {
+                    if(freeView!=1) CycleCamera();
+                    if(identity==2 || Day.Invite>=0) commands|=DayKey.Race;
+                    race=Day.Racing==7;
+                    if(race) { finish=Day.Tick+100; Debug.Log("Race joined "+identity+" at "+Day.Tick); }
+                }
+                if(!race || Day.Tick<finish) continue;
+                if(Day.Racing!=0)
+                {
+                    sawTuck|=Day.team[0].Body.tuck>.65f && Day.team[1].Body.tuck<.05f;
+                    if(identity==2 && !verified && Race.Elapsed>7) { Shot("Race"); verified=true; }
+                    continue;
+                }
+                if(rest==0 && Local.AtBase && Local.completed==2 && Day.Active==7)
+                {
+                    var a=Day.team[0]; var b=Day.team[1]; var c=Day.team[2];
+                    bool Wins(DayRider p,DayRider q,DayRider r)=>p.run.Score<q.run.Score && p.run.Score<r.run.Score;
+                    correctWinner=Array.TrueForAll(Day.team,p=>p.run.finished && !p.run.timeout) &&
+                        a.wins==(Wins(a,b,c)?1:0) && b.wins==(Wins(b,a,c)?1:0) && c.wins==(Wins(c,b,a)?1:0);
+                    Debug.Log($"Results {a.run.Score}/{b.run.Score}/{c.run.Score} wins={a.wins}/{b.wins}/{c.wins} falls={a.falls}/{b.falls}/{c.falls} tuck={sawTuck} correct={correctWinner}");
+                    rest=Day.Tick;
+                    commands|=DayKey.Hut;
+                }
+                if(rest==0) continue;
+                if(Day.Tick-rest>45 && Local.stop?.mode==Activity.Break)
+                {
+                    Shot("Hut"); commands|=DayKey.Party;
+                }
+                if(Day.Tick-rest>90 && Local.stop?.Dancing==true && (Day.Finds&SkiDay.Friends)!=0)
+                {
+                    if(!partyShot)
+                    {
+                        if(!Array.TrueForAll(Day.team,p=>p.stop?.Dancing==true)) continue;
+                        var outfits=Resources.Load<MotionLibrary>("DayRiders");
+                        foreach(var p in Day.team)
+                        {
+                            var actor=world.Rider(p.Body);
+                            var skin=actor?.Root.GetComponentInChildren<LODGroup>().GetLODs()[0].renderers[0] as SkinnedMeshRenderer;
+                            if(!skin || actor.Id!=p.Name || actor.Level!=0 || skin.sharedMesh!=outfits.Find(p.Name).party)
+                            {
+                                Debug.LogError("Day failed at dance floor for "+p.Name);
+                                Application.Quit(1);
+                                yield break;
+                            }
+                        }
+                        Shot("Party"); partyShot=true;
+                    }
+                    if(Day.Tick-rest<125 || room.Host && Day.Active!=4) continue;
+                    bool ok=ski && queue && shared && SavePath==null && sawTuck && correctWinner;
+
+                    Debug.Log($"DAY role={identity} helmet={ski} queue={queue} shared={shared} race={race} tick={Day.Tick} ok={ok}");
+                    if(room.Host) File.Delete(file);
+                    InputSystem.RemoveDevice(keys);
+                    yield return end;
+                    LeaveDay();
+                    yield return end;
+                    Application.Quit(ok?0:1);
+                    yield break;
+                }
+            }
+            Debug.LogError($"Day failed {identity} {Notice} {room?.day.Tick} {room?.day.Active} ski={ski} queue={queue} ride={ride}");
+            Application.Quit(1);
+        }
+
         IEnumerator Start()
         {
             if(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ALPENGLOW_PLAYTEST")) ||
@@ -177,6 +316,11 @@ namespace Alpenglow
             var samples=new FrameSample[15000];
             var end=new WaitForEndOfFrame();
             yield return end;
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-alpenglowDay")>=0)
+            {
+                yield return DayTest(folder,end);
+                yield break;
+            }
             if(Array.IndexOf(Environment.GetCommandLineArgs(),"-alpenglowSurface")>=0)
             {
                 yield return SurfaceTest(folder,end);

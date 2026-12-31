@@ -15,7 +15,7 @@ namespace Alpenglow
         public sealed class Cell
         {
             public readonly int key;
-            public int aged,clearance;
+            public int aged,clearance,plan;
             public Vector2 lane;
             // Visual distance from the edge. Stretch the fade at both ends
             // and keep the most interior sample where pistes overlap.
@@ -139,19 +139,27 @@ namespace Alpenglow
         }
         // Practice snow lives only on the quick-play mountain. Both the contact
         // solver and the rendered triangles sample the same reshaped cells.
+        public bool Mixed {get;private set;}
         public bool PracticePowder { get; private set; }
         public void PracticeSnow(int surface)
         {
-            PracticePowder=surface==4;
+            Mixed=surface==5; PracticePowder=surface==4;
             foreach(var c in data.Values)
             {
+                int kind=surface==5?c.plan switch {1 or 6=>1,2=>2,5=>3,3 or 7=>4,_=>0}:surface;
                 float d=c.lane.y;
                 c.jumpHeight=0;
                 float flat=SmoothStep(0,1,(d-12)/12)*c.edge;
-                c.fresh=surface==0 || surface==4?1:0;
-                c.icy=surface==2?flat*.97f:0;
-                c.rough=surface==1?flat:0;
-                if(surface==3)
+                c.fresh=kind==0 || kind==4?1:0;
+                c.icy=kind==2?flat*.97f:0;
+                c.rough=kind==1?flat:0;
+                if(Mixed && kind==4)
+                {
+                    // A narrower lip outside the default line, mirrored in the two powder bowls.
+                    float side=c.lane.x*(c.plan==3?1:-1);
+                    c.jumpHeight=flat*(c.plan==3?1.32f:1)*JumpFace(d,(side-(c.plan==3?7.5f:5f))*1.65f,float.PositiveInfinity);
+                }
+                if(kind==3)
                 {
                     c.jumpHeight=flat*JumpFace(d,c.lane.x,float.PositiveInfinity);
                     c.fresh=.92f;
@@ -168,6 +176,7 @@ namespace Alpenglow
             float patch=Clamp01(.52f+.33f*Sin(x*.14f+z*.18f)+.26f*Cos(z*.32f-x*.19f)+.15f*Sin(x*.66f+z*.37f));
             float scatter=.5f+.29f*Sin(x*.62f-z*.43f)+.21f*Cos(z*.89f+x*.47f);
             c.edge=edge;
+            c.plan=r.plan;
             c.lane=new Vector2(side,d);
             c.exposure=(.32f+patch*.94f+.23f*scatter)*(.58f+slope*.55f);
             c.zone=(.17f+slope*1.2f)*(1.14f-patch*.84f)*margin;

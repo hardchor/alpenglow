@@ -93,11 +93,11 @@ namespace Alpenglow
         public const float TerminalMargin=12;
         float Duration=>Clamp(lift.cable.span/24,8,16);
 
-        public SkiLiftRide(Lift lift,Visitor skier)
+        public SkiLiftRide(Lift lift,Visitor skier,int seat=0)
         {
             this.lift=lift;
             passenger=new Visitor{mode=Activity.Lift,id=skier.id,profile=skier.profile,jacket=skier.jacket,
-                board=skier.board,seat=0,plan=new[]{new Leg{lift=lift.id}},heading=lift.cable.Uphill};
+                board=skier.board,seat=seat,plan=new[]{new Leg{lift=lift.id}},heading=lift.cable.Uphill};
             Advance(0);
         }
 
@@ -169,11 +169,13 @@ namespace Alpenglow
             public Vector2 pos,heading;
             public float speed,tuck,bank,brake,spin,metres,push,phase,skid,plume;
             public Jump jump;
+            public Activity mode;
+            public float time,recovery;
         }
         List<Sample> samples;
         void RecordFrame()
         {
-            samples.Add(new Sample{pos=rider.pos,heading=rider.heading,bank=rider.bank,speed=rider.speed,
+            samples.Add(new Sample{mode=rider.mode,time=rider.time,recovery=rider.recovery,pos=rider.pos,heading=rider.heading,bank=rider.bank,speed=rider.speed,
                 push=rider.push,phase=rider.phase,skid=rider.skid,plume=rider.plume,
                 tuck=rider.tuck,brake=rider.braking,spin=Form.spin,jump=rider.jump,metres=rider.metres});
         }
@@ -213,6 +215,7 @@ namespace Alpenglow
             ghost.tuck=Lerp(a.tuck,b.tuck,t);
             ghost.metres=Lerp(a.metres,b.metres,t);
             ghost.technique.lastSpin=ghost.technique.spin=LerpAngle(a.spin,b.spin,t);
+            ghost.mode=a.mode; ghost.time=a.time; ghost.recovery=a.recovery;
             ghost.jump=a.jump;
             if(a.jump.flying && b.jump.flying) ghost.jump.height=Lerp(a.jump.height,b.jump.height,t);
             return true;
@@ -289,10 +292,23 @@ namespace Alpenglow
             ticks++;
             rider.previous=true; rider.lastPos=rider.pos; rider.lastMode=Activity.Ski;
             rider.lastHeading=rider.heading; rider.lastBank=rider.bank;
+            if(rider.mode==Activity.Fall)
+            {
+                rider.time+=Season.Dt;
+                if(rider.time>=rider.recovery)
+                {
+                    rider.Enter(Activity.Ski);
+                    rider.heading=course.run.path.Direction(rider.metres);
+                    progress=ticks; mark=rider.metres;
+                }
+                RecordFrame();
+                return;
+            }
             game.Ski(rider,new Control(rider.id,input.turn,input.tuck,input.brake,input.skate),true);
             peak=Max(peak,rider.speed);
             var near=course.run.path.Closest(rider.pos,Max(course.leg.start,rider.metres-7),Min(course.leg.end,rider.metres+7));
             rider.metres=near.metres;
+            if(!Balance(input)) { RecordFrame(); return; }
             Style(input);
             float outside=near.gap-course.run.width*.5f;
             bool crash=!Form.guided && (outside>1?game.GladeBlocked(rider.pos):!game.GateSpace(rider.pos,1));
@@ -319,7 +335,14 @@ namespace Alpenglow
                 rider.heading=course.run.path.Direction(near.metres); rider.speed=0; rider.bank=rider.push=rider.tuck=rider.skid=rider.plume=0;
                 Form.chain=0; Form.spin=Form.edge=Form.glade=Form.boost=0;
                 progress=ticks;
+                if(crash) LoseEdge("Obstacle");
+                CleanMetres=0;
                 penalty+=2; Flash(crash?"Obstacle    +2 s":"Reset to piste    +2 s");
+            }
+            else
+            {
+                CleanMetres+=Vector2.Distance(rider.pos,rider.lastPos);
+                Longest=Max(Longest,CleanMetres);
             }
             RecordFrame();
             if((Form.guided || outside<=0) && (rider.metres>=course.leg.end-.3f || course.finish.Along(rider.pos)>=0 && rider.metres>course.leg.end-3))
