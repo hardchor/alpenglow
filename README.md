@@ -2,9 +2,9 @@
 
 Build a ski resort in Austria’s Glemmtal, then ski or snowboard down the pistes you designed.
 
-**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.75.0-beta.7500/Alpenglow-0.75.0-7500-arm64.zip)** · Apple Silicon · macOS 12+ · 224 MiB
+**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.76.0-beta.7600/Alpenglow-0.76.0-7600-arm64.zip)** · Apple Silicon · macOS 12+ · 230 MiB
 
-[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.75.0-beta.7500) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
+[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.76.0-beta.7600) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
 
 ![A snowboarder follows fresh tracks down to Saalbach, with the river and village below](.github/screenshots/saalbach.jpg)
 
@@ -36,9 +36,21 @@ After 17:00, open **Play → Groom a piste**. Choose **Drive the AG 660** during
 
 In the resort, press **?** for the field guide or **P** to take a postcard like the one above.
 
+## Ski day with friends
+
+![Three friends sharing the Eagle Dive chair in Ski Day](.github/screenshots/ski-day.png)
+
+Choose **Free ski → Ski day with friends**. Ski as Josh or Burkhard, or snowboard as Paul. Explore eight pistes together or choose **Ride with two computer riders**. Your saved resort stays separate.
+
+To host, pick your Wi-Fi or VPN address and choose **Host a ski day → Copy invite**. Each friend needs the same build and a different rider. Paste the invitation and select **Join with code**. The host presses **Enter** to start. When the host leaves, the room closes.
+
+Use a trusted private network. Traffic is unencrypted and the invitation contains the host's network address. Send it privately. Leave router ports closed.
+
+Press **R** to propose a race. Friends can press **R** within ten seconds to join or keep exploring. **Tab** shows the map and scores. At the base, **M** matches a friend's route, **H** takes you to the hut and **P** takes you to après-ski. Ease off the tuck on ice and bumps to keep your clean streak going.
+
 ## Install on Mac
 
-1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.75.0-beta.7500). Check its SHA-256 checksum against the release notes.
+1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.76.0-beta.7600). Check its SHA-256 checksum against the release notes.
 2. Unzip it and move **Alpenglow Season** to Applications before opening it.
 
 > [!IMPORTANT]
