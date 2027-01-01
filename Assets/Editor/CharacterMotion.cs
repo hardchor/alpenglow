@@ -218,8 +218,10 @@ namespace Alpenglow
                 if(head) return new Link(0,new Vector3(0,.68f,.055f),right*7);
                 if(part=="Cocoa" || !l && (arm || glove))
                 {
+                    // Match the near rim to the lips after the seven-degree nod.
+                    // Ski Day uses a taller seated head than the crowd.
                     var mug=new Link(0,new Vector3(-.12f,.55f,.51f),-right*21+forward*7,
-                        new Vector3(.089f,.164f,-.157f));
+                        id=="DayLunch"?new Vector3(.113f,.254f,-.157f):new Vector3(.089f,.164f,-.157f));
                     return Arm(mug,new Vector3(-.35f,.36f,.16f));
                 }
                 if(l && (arm || glove)) return Arm(new Link(1,zero,zero,up*.031f),new Vector3(.35f,.36f,.16f));

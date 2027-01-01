@@ -111,11 +111,57 @@ namespace Alpenglow
                 }
                 Check(kit.party && kit.party!=near.sharedMesh && kit.party.bindposes.Length==near.bones.Length,
                     "bare head on dance floor "+rider.Name);
+                // The right half of the palette is the continuous face chart.
+                // A missing unwrap leaves the rider wearing garment swatches.
+                bool Portrait(Mesh mesh,bool eyes)
+                {
+                    var uv=mesh.uv;
+                    return Array.Exists(uv,p=>p.x<.5f) &&
+                        Array.Exists(uv,p=>p.x>.72f && p.x<.78f && p.y>.30f && p.y<.37f) &&
+                        (!eyes || Array.Exists(uv,p=>p.x>.78f && p.x<.81f && p.y>.52f && p.y<.56f));
+                }
+                var palette=near.sharedMaterial.GetTexture("_BaseMap");
+                Check(palette && palette.width==2*palette.height && Portrait(near.sharedMesh,false) &&
+                    Portrait(((SkinnedMeshRenderer)lods[1].renderers[0]).sharedMesh,false),
+                    "face under goggles "+rider.Name);
                 var meal=Resources.Load<GameObject>("Models/"+rider.Name+"Lunch");
+                var lunch=meal.GetComponentInChildren<MeshFilter>();
+                CheckSip(lunch,rider.Name);
+                Check(Portrait(kit.party,true) && Portrait(lunch.sharedMesh,true),
+                    "bare face at lunch and après-ski "+rider.Name);
                 Check(meal.GetComponentInChildren<MeshRenderer>().sharedMaterial==near.sharedMaterial &&
-                    meal.GetComponentInChildren<MeshFilter>().sharedMesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord4),
+                    lunch.sharedMesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord4),
                     "matching jacket and articulated lunch "+rider.Name);
             }
+        }
+
+        // Measure the imported mesh at the top of the sip. The rim and the
+        // lower lip rotate about different hinges in the jacket shader.
+        static void CheckSip(MeshFilter lunch,string name)
+        {
+            var mesh=lunch.sharedMesh;
+            var verts=mesh.vertices;
+            var uv=mesh.uv;
+            var pivot=new System.Collections.Generic.List<Vector4>();
+            var spin=new System.Collections.Generic.List<Vector4>();
+            var shift=new System.Collections.Generic.List<Vector4>();
+            mesh.GetUVs(2,pivot); mesh.GetUVs(3,spin); mesh.GetUVs(4,shift);
+            var local=lunch.transform.localToWorldMatrix;
+            Vector3 Raised(int i)
+            {
+                Vector3 centre=pivot[i];
+                var tilt=Quaternion.AngleAxis(spin[i].w*Rad2Deg,spin[i]);
+                return local.MultiplyPoint3x4(centre+tilt*(verts[i]-centre)+(Vector3)shift[i]);
+            }
+            int lip=Array.FindIndex(uv,q=>Abs(q.x-.75f)<.001f && Abs(q.y-.33f)<.006f);
+            float gap=float.PositiveInfinity;
+            for(int i=0;i<verts.Length && lip>=0;i++)
+            {
+                var point=local.MultiplyPoint3x4(verts[i]);
+                if(point.y<.545f || point.y>.556f || shift[i].w!=0 || shift[i].sqrMagnitude<.01f) continue;
+                gap=Min(gap,Vector3.Distance(Raised(lip),Raised(i)));
+            }
+            Check(gap<.025f,$"mug meets lower lip {name} ({gap:F3} m)");
         }
 
         static void SharedDay()
