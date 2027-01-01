@@ -1,0 +1,5 @@
+{
+    "name": "Alpenglow.SkiNetwork",
+    "rootNamespace": "Alpenglow",
+    "references": ["PurrNet.Cheetah.Runtime", "PurrNet.Cheetah.Api"]
+}

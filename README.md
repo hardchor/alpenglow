@@ -72,6 +72,8 @@ Select **Updates…** to check manually. Sparkle asks about automatic checks on 
 2. Let Package Manager resolve the dependencies. Open [Glemmtal.unity](Assets/Scenes/Glemmtal.unity) and enter Play mode.
 3. For a standalone player, install the Unity CLI and run `sh Tools/build-mac.sh` from the project root. The [build script](Tools/build-mac.sh) writes to the sibling `Main` directory.
 
+Online rooms use [PurrNet Cheetah](https://github.com/PurrNet/Cheetah-Unity). The first build downloads the matching compiler. For a fork, link your own free project in **Edit → Project Settings → PurrNet Cheetah** before building. Only the public project key belongs in source control.
+
 The source project includes the original synthesised score and a smaller set of sound effects. The distributed beta uses licensed recordings in the compiled player. The source omits the studio recordings, including the narrator, and hides the narration switch. Audio checks that require those recordings need the full sound library.
 
 Local builds run without an updater. The native bridge requires a separate packaging step. Forks must use their own identifiers, feed URL and signing key. Never sign a fork for this project’s update channel.
@@ -89,5 +91,6 @@ Third-party material retains its own terms. The CC licence excludes the addition
 - [Glemmtal terrain and location credits](Assets/StreamingAssets/Notices/Terrain.txt) include Copernicus DEM GLO-30 and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - [Manrope](Assets/StreamingAssets/Notices/main-OFL.txt) and [Barlow Condensed](Assets/StreamingAssets/Notices/head-OFL.txt) use the SIL Open Font License.
 - [Audio credits](Assets/StreamingAssets/Notices/Audio.txt) apply to the additional recordings in the binary release.
+- [PurrNet Cheetah](Assets/StreamingAssets/Cheetah-LICENSE.md) connects the players in an online room.
 - The Mac updater uses [Sparkle 2.11.0](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.0). Its licence accompanies the packaged app in Contents/Resources/Sparkle-LICENSE.txt.
 - Unity and its packages retain their respective licences. The Unity Editor and package cache are excluded.

@@ -172,24 +172,42 @@ namespace Alpenglow
             string role=Environment.GetEnvironmentVariable("ALPENGLOW_RIDER");
             if(!int.TryParse(role,out identity) || identity<0 || identity>2) { Application.Quit(1); yield break; }
             string file=Path.Combine(folder,"invite");
-            double deadline=Time.realtimeSinceStartupAsDouble+130;
+            bool online=Array.IndexOf(Environment.GetCommandLineArgs(),"-alpenglowOnline")>=0;
+            double deadline=Time.realtimeSinceStartupAsDouble+(online?200:130);
             OpenQuick();
             dayMenu=true;
             yield return end;
-            Debug.Log("Ski day LAN interfaces "+(DayRoom.Addresses().Count-1));
+            if(!online) Debug.Log("Ski day LAN interfaces "+(DayRoom.Addresses().Count-1));
             InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
             var keys=InputSystem.AddDevice<Keyboard>();
             if(identity==2)
             {
-                JoinDay(System.Net.IPAddress.Loopback);
+                if(online) JoinDay(null,online:true,host:true);
+                else JoinDay(System.Net.IPAddress.Loopback);
+                while(room!=null && !room.Ready && Time.realtimeSinceStartupAsDouble<deadline) yield return end;
+                if(room==null || !room.Ready || string.IsNullOrEmpty(room.Code))
+                { Debug.LogError("Host failed "+Notice); Application.Quit(1); yield break; }
+                Debug.Log("Day host ready online="+room.Online);
                 File.WriteAllText(file,room.Code);
             }
             else
             {
                 while(!File.Exists(file) && Time.realtimeSinceStartupAsDouble<deadline) yield return end;
                 yield return end;
+                if(!File.Exists(file)) { Debug.LogError("No invitation"); Application.Quit(1); yield break; }
                 invite=File.ReadAllText(file);
-                JoinDay(null);
+                if(online && identity==0)
+                {
+                    identity=2;
+                    JoinDay(null,online:true);
+                    while(room!=null && !room.Ready && Time.realtimeSinceStartupAsDouble<deadline) yield return end;
+                    if(room!=null || Notice==null || !Notice.Contains("rider is taken"))
+                    { Debug.LogError("Seat conflict failed "+Notice); Application.Quit(1); yield break; }
+                    Debug.Log("Duplicate seat rejected");
+                    identity=0;
+                    yield return new WaitForSecondsRealtime(1);
+                }
+                JoinDay(null,online:online);
             }
             int full=0,ride=0,finish=0,rest=0;
             bool hutShot=false,partyShot=false,tucking=false,chairShot=false,sawTuck=false,correctWinner=false;
@@ -322,6 +340,11 @@ namespace Alpenglow
                     }
                     if(Day.Tick-rest<125 || room.Host && Day.Active!=4) continue;
                     bool ok=ski && queue && shared && SavePath==null && sawTuck && correctWinner;
+                    if(online)
+                    {
+                        Debug.Log($"Online checked through tick {room.Checked} linked={SkiRelay.Linked}");
+                        ok&=room.Online && room.Checked>0 && Day.Tick-room.Checked<3*Season.Hz;
+                    }
 
                     Debug.Log($"DAY role={identity} helmet={ski} queue={queue} shared={shared} race={race} tick={Day.Tick} ok={ok}");
                     if(room.Host) File.Delete(file);

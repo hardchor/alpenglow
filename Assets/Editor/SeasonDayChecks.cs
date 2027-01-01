@@ -37,6 +37,7 @@ namespace Alpenglow
             SharedDay();
             DayDiscoveries();
             RoomReplay();
+            RelayRoster();
             LongDay();
             Debug.Log("PASS ski day "+count);
         }
@@ -243,6 +244,28 @@ namespace Alpenglow
             practice.Step(race);
             for(int i=0;i<20;i++) practice.Step(0);
             Check(day.Racing==7,"computer riders accept an invitation");
+        }
+
+        static void RelayRoster()
+        {
+            // Different clients see different parts of the lobby. No one skis
+            // until the first confirmed command, regardless of arrival order.
+            var host=new SkiDay(v);
+            var guest=new SkiDay(v);
+            host.SetLobby(4);
+            host.SetLobby(5);
+            host.SetLobby(4);
+            host.SetLobby(7);
+            guest.SetLobby(7);
+            Check(host.Tick==0 && guest.Tick==0 && host.Lobby && host.Active==7,"lobby preserves the first tick");
+            for(int i=0;i<900;i++)
+            {
+                var f=new DayFrame(i<600?7:6,i<50?256:0,i==140?1<<18:0,0);
+                host.Step(f);
+                guest.Step(f);
+                if(host.Digest()!=guest.Digest()) throw new Exception("Online roster drift at "+i);
+            }
+            Check(host.Active==6 && !host.Lobby && host.Tick==900,"guest leaves without interrupting the run");
         }
 
         static void RoomReplay()
