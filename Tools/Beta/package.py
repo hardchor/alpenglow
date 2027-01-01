@@ -62,6 +62,16 @@ def package(player, destination, archive, smoke, old, prepare_only):
             '-framework','Cocoa','-F'+str(sdk),'-framework','Sparkle',
             '-Wl,-rpath,@loader_path/../Frameworks','-install_name','@rpath/'+plugin.name,
             HERE/'Updates.m','-o',plugin)
+        # Cheetah records compiler paths in local symbols and temporary install names.
+        purr = contents/'Resources/Data/StreamingAssets/Purr'
+        for library in sorted(purr.glob('*.dylib')):
+            run('xcrun','strip','-S','-x',library)
+            run('xcrun','install_name_tool','-id','@rpath/'+library.name,library)
+            run('codesign','--force','--sign','-',library)
+            run('codesign','--verify','--all-architectures','--strict',library)
+            data = library.read_bytes().lower()
+            if b'/users/' in data or b'/private/tmp/' in data:
+                raise ValueError('Local paths remain in '+library.name)
         for obj in [plugin, app]:
             run('codesign','--force','--sign','-',obj)
         run('codesign','--verify','--deep','--strict',app)
