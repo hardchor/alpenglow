@@ -5,14 +5,14 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Alpenglow · Mac beta</title>
     <sparkle:bundleIdentifier>io.github.hardchor.alpenglow.beta</sparkle:bundleIdentifier>
     <item>
-      <title>Alpenglow 0.76.1 · Beta 7601</title>
-      <sparkle:version>7601</sparkle:version>
-      <sparkle:shortVersionString>0.76.1</sparkle:shortVersionString>
+      <title>Alpenglow 0.77.0 · Beta 7700</title>
+      <sparkle:version>7700</sparkle:version>
+      <sparkle:shortVersionString>0.77.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/hardchor/alpenglow/releases/download/v0.76.1-beta.7601/Alpenglow-0.76.1-7601-arm64.zip" length="243245325" type="application/octet-stream" sparkle:edSignature="xMK+D4QWNYL+F8oHes88O4TzMYTr4eE6CnDpsQRdIwqieLaD7KZNK9fD587tsOLW+YaFDmsDLu+RKGOeb6hiCA=="></enclosure>
+      <enclosure url="https://github.com/hardchor/alpenglow/releases/download/v0.77.0-beta.7700/Alpenglow-0.77.0-7700-arm64.zip" length="247402112" type="application/octet-stream" sparkle:edSignature="ebtIkL6UHxL5AbIKz50muVBG/spjx6ToPb83ZQiwG/sd5xR9dX6nBTeUTutIoixezXUI4nYQzM8FP2sa2UdyCA=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: qUFqPlvbm80UgNBKNMF16G6rXYbix94xhFy6/QysBHXRA+kkxt89f/xZ1yhgPmhuSjeWUEEGMVUWEBouLj9kDw==
+edSignature: ttduj0lwOQTF77yyROzJMzhVjIRoSvaMM1ZUZKVXao+H7X20zMguN3sbPciBcCEHx0czg05L3tes3HE+spAHDA==
 length: 1108
 -->

@@ -2,9 +2,9 @@
 
 Build a ski resort in Austria’s Glemmtal, then ski or snowboard down the pistes you designed.
 
-**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.76.1-beta.7601/Alpenglow-0.76.1-7601-arm64.zip)** · Apple Silicon · macOS 12+ · 232 MiB
+**[Download the Mac beta](https://github.com/hardchor/alpenglow/releases/download/v0.77.0-beta.7700/Alpenglow-0.77.0-7700-arm64.zip)** · Apple Silicon · macOS 12+ · 236 MiB
 
-[Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.76.1-beta.7601) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
+[Multiplayer](#ski-day-with-friends) · [Installation](#install-on-mac) · [Release notes](https://github.com/hardchor/alpenglow/releases/tag/v0.77.0-beta.7700) · [Build from source](#build-from-source) · [Report a bug](https://github.com/hardchor/alpenglow/issues/new)
 
 ![A snowboarder follows fresh tracks down to Saalbach, with the river and village below](.github/screenshots/saalbach.jpg)
 
@@ -38,21 +38,37 @@ In the resort, press **?** for the field guide or **P** to take a postcard like 
 
 ## Ski day with friends
 
-The three friends have new faces in 0.76.1. Look for them on the chairlift and at the hut.
-
 ![Three friends sharing the Eagle Dive chair in Ski Day](.github/screenshots/ski-day.png)
 
-Choose **Free ski → Ski day with friends**. Ski as Josh or Burkhard, or snowboard as Paul. Explore eight pistes together or choose **Ride with two computer riders**. Your saved resort stays separate.
+Play online with up to two friends. Everyone needs the same Mac build. You can play from different networks without a VPN, port forwarding or a PurrNet account.
 
-To host, pick your Wi-Fi or VPN address and choose **Host a ski day → Copy invite**. Each friend needs the same build and a different rider. Paste the invitation and select **Join with code**. The host presses **Enter** to start. When the host leaves, the room closes.
+1. From the **title screen**, choose **Free ski → Ski day with friends → Online**. Each person picks a different rider. Josh and Burkhard ski. Paul snowboards.
+2. **Host** — Select **Open online room → Copy invite**. Send the code privately to your friends.
+3. **Friends** — Paste the code under **Join a friend** and select **Join with code**. If a rider is taken, choose another and retry.
+4. **Host** — Wait for everyone to show **Ready** on the **First chair** screen. Press **Enter** to start skiing.
 
-Use a trusted private network. Traffic is unencrypted and the invitation contains the host's network address. Send it privately. Leave router ports closed.
+Everyone starts in Helmet view. Take different routes or try to cover all eight pistes together. Sunset takes 24 minutes. You can keep skiing afterwards. Your saved resort stays separate.
 
-Press **R** to propose a race. Friends can press **R** within ten seconds to join or keep exploring. **Tab** shows the map and scores. At the base, **M** matches a friend's route, **H** takes you to the hut and **P** takes you to après-ski. Ease off the tuck on ice and bumps to keep your clean streak going.
+| Action | Keys |
+|---|---|
+| Steer, tuck, brake | **A / D**, **W**, **S** |
+| Spin at takeoff | Hold **Shift** |
+| Switch camera or steering mode | **C** or **G** |
+| See friends, scores and longest clean descent | **Tab** |
+| Propose or join a race | Press **R**. Friends have ten seconds to press **R** or keep exploring. |
+| Regroup at the base | **Space** to wait, **M** to match a friend’s route, **Enter** to leave |
+| Choose the next piste | **A / D** at the base. Queue together for the same route to share a chair if seats are available. |
+| Skip a lift ride | Everyone riding that lift presses **Enter**. |
+| Visit the hut or après-ski | **H** or **P** at the base |
+| Leave | **Esc**, then **Enter** |
+
+The host leaving ends the room. To add someone after the start or rejoin after a disconnect, open a new online room. If steering feels delayed, check each player’s connection.
+
+**Other ways to play** — Select **Ride with two computer riders** for offline practice. For **LAN**, use a trusted private network or VPN. Select the host’s network address and choose **Host a ski day → Copy invite**. Friends select **LAN** and join with the invitation. LAN allows late arrivals. Its traffic is unencrypted and the invitation includes the host’s address.
 
 ## Install on Mac
 
-1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.76.1-beta.7601). Check its SHA-256 checksum against the release notes.
+1. Download the **arm64 ZIP** from the [beta release](https://github.com/hardchor/alpenglow/releases/tag/v0.77.0-beta.7700). Check its SHA-256 checksum against the release notes.
 2. Unzip it and move **Alpenglow Season** to Applications before opening it.
 
 > [!IMPORTANT]
