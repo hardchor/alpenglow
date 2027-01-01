@@ -192,12 +192,43 @@ namespace Alpenglow
                 JoinDay(null);
             }
             int full=0,ride=0,finish=0,rest=0;
-            bool partyShot=false,tucking=false,chairShot=false,sawTuck=false,correctWinner=false;
+            bool hutShot=false,partyShot=false,tucking=false,chairShot=false,sawTuck=false,correctWinner=false;
             bool ski=false,queue=false,shared=false,race=false,verified=false;
             void Shot(string name)
             {
-                if(identity==2 && !Application.isBatchMode)
-                    ScreenCapture.CaptureScreenshot(Path.Combine(folder,name+".png"));
+                if(identity!=2) return;
+                string path=Path.Combine(folder,name+".png");
+                if(!Application.isBatchMode) { ScreenCapture.CaptureScreenshot(path); return; }
+                // A locked display has no back buffer. Render just the game camera
+                // for portrait checks, without the overlay or invitation text.
+                if(name!="Chair" && name!="Hut" && name!="Party" ||
+                    Array.IndexOf(Environment.GetCommandLineArgs(),"-alpenglowPortraits")<0) return;
+                StartCoroutine(Portrait(path));
+            }
+            IEnumerator Portrait(string path)
+            {
+                // Capture after Update submits the chair, table and seated riders,
+                // before Unity discards the frame's instanced geometry.
+                yield return null;
+                var previous=view.targetTexture;
+                var active=RenderTexture.active;
+                var target=RenderTexture.GetTemporary(1920,1200,24);
+                var shot=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+                try
+                {
+                    view.targetTexture=target;
+                    view.Render();
+                    RenderTexture.active=target;
+                    shot.ReadPixels(new Rect(0,0,target.width,target.height),0,0);
+                    File.WriteAllBytes(path,shot.EncodeToPNG());
+                }
+                finally
+                {
+                    RenderTexture.active=active;
+                    view.targetTexture=previous;
+                    RenderTexture.ReleaseTemporary(target);
+                    Destroy(shot);
+                }
             }
             while(room!=null && Time.realtimeSinceStartupAsDouble<deadline)
             {
@@ -265,9 +296,10 @@ namespace Alpenglow
                     commands|=DayKey.Hut;
                 }
                 if(rest==0) continue;
-                if(Day.Tick-rest>45 && Local.stop?.mode==Activity.Break)
+                if(Day.Tick-rest>24 && Local.stop?.mode==Activity.Break)
                 {
-                    Shot("Hut"); commands|=DayKey.Party;
+                    if(!hutShot) { Shot("Hut"); hutShot=true; }
+                    if(Day.Tick-rest>45) commands|=DayKey.Party;
                 }
                 if(Day.Tick-rest>90 && Local.stop?.Dancing==true && (Day.Finds&SkiDay.Friends)!=0)
                 {

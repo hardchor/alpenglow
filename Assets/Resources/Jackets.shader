@@ -58,7 +58,9 @@ Shader "Alpenglow/Kit"
             {
                 float4 pose=UNITY_ACCESS_INSTANCED_PROP(Actors,_Gesture);
                 float s,c;
-                v.p.xyz+=v.flex.xyz*abs(pose[(uint)v.flex.w]);
+                // Metal can repeat the last UV channel when TEXCOORD5 is absent.
+                // Applying that value as flex would double the hand and cup travel.
+                if(_Rig>1.5) v.p.xyz+=v.flex.xyz*abs(pose[(uint)v.flex.w]);
                 // The board and both bindings share a pivot. Each ski has its own.
                 // Keep the artist's toe-in, then open the beginner's wedge.
                 if(_SkiUp.w>0 && v.ski.w!=0)

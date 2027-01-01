@@ -344,7 +344,8 @@ namespace Alpenglow
                             var uniform=new Material(skier){name=id+" · kit",enableInstancing=true};
                             uniform.SetTexture("_BaseMap",batch.material.GetTexture("_BaseMap"));
                             uniform.SetFloat("_Board",id=="Villager"?2:id.StartsWith("Snowboarder",StringComparison.Ordinal)?1:0);
-                            uniform.SetFloat("_Rig",moving?1:0);
+                            bool flex=mesh.HasVertexAttribute(VertexAttribute.TexCoord5);
+                            uniform.SetFloat("_Rig",moving?(flex?2:1):0);
                             if(moving && mesh.HasVertexAttribute(VertexAttribute.TexCoord6))
                             {
                                 var up=local.inverse.MultiplyVector(Vector3.up);
