@@ -12,7 +12,7 @@ namespace Alpenglow
         SkiDay Day=>room.day;
         DayRider Local=>Day.team[room.seat];
         DayKey commands;
-        bool dayMenu,standings,exitDay,oldBackground,oldPair;
+        bool lan,dayMenu,standings,exitDay,oldBackground,oldPair;
         int identity=2,address,oldView,displayState;
         string invite="";
         float copyUntil;
@@ -23,37 +23,47 @@ namespace Alpenglow
             if(room!=null)
             {
                 Section("Joining ski day");
-                Live(body,()=>Day.Tick>0?$"Replaying the day   ·   {Day.Tick/30} s":"Connecting…");
+                Live(body,()=>room.Status);
                 Act("Cancel",()=>LeaveDay());
                 return;
             }
             Section("Ski day with friends");
             Tabs("rider",identity,i=>identity=i,"Josh","Paul","Burkhard");
             Note((identity==1?"Snowboard":"Skis")+"   ·   Helmet view   ·   C to switch");
-            var ips=DayRoom.Addresses();
-            address=Clamp(address,0,ips.Count-1);
-            if(ips.Count>1)
-                Line("Host address",ips[address].ToString(),()=>{ address=(address+1)%ips.Count; needsHud=true; });
-            Note(address==ips.Count-1?"This Mac only. Choose a Wi-Fi address to invite another Mac.":
-                "Use the same build on a trusted network. Click the address to switch networks. Share the code privately.");
-            Act("Host a ski day",()=>JoinDay(ips[address]),"primary large","day-host");
+            Tabs("connection",lan?1:0,i=>{ lan=i==1; invite=""; needsHud=true; },"Online","LAN");
+            if(lan)
+            {
+                var ips=DayRoom.Addresses();
+                address=Clamp(address,0,ips.Count-1);
+                if(ips.Count>1)
+                    Line("Host address",ips[address].ToString(),()=>{ address=(address+1)%ips.Count; needsHud=true; });
+                Note(address==ips.Count-1?"This Mac only. Select Wi-Fi to invite friends.":
+                    "Trusted network or VPN only. Keep the invitation private.");
+                Act("Host a ski day",()=>JoinDay(ips[address]),"primary large","day-host");
+            }
+            else
+            {
+                Note((SkiRelay.Linked?"PurrNet":"PurrNet test relay")+"   ·   Three riders\nShare your code privately. Join before the host starts.");
+                Act("Open online room",()=>JoinDay(null,online:true,host:true),"primary large","day-host");
+            }
             Section("Join a friend");
             nameField=Add(body,new TextField{name="day-code",maxLength=85,value=invite},"tour-name");
             nameField.RegisterValueChangedCallback(e=>invite=e.newValue);
-            Act("Join with code",()=>JoinDay(null),"positive","day-join");
+            Act("Join with code",()=>JoinDay(null,online:!lan),"positive","day-join");
             Section("Practice");
             Act("Ride with two computer riders",()=>JoinDay(null,true),"","day-guides");
             Note("Ski all eight pistes, chase a clean descent or race your friends. Stay as long as you like.");
             Note("WASD   Ride      Shift   Spin      G   Steering\nTab   Map and scores      Esc   Leave");
             Act("Back",()=>{ dayMenu=false; needsHud=true; });
         }
-        void JoinDay(System.Net.IPAddress ip,bool guides=false)
+        void JoinDay(System.Net.IPAddress ip,bool guides=false,bool online=false,bool host=false)
         {
             if(room!=null) return;
             try
             {
                 var day=new SkiDay(map);
-                room=guides?new DayRoom(day,identity):ip!=null?new DayRoom(day,identity,ip){Waiting=true}:new DayRoom(day,identity,invite);
+                room=online?DayRoom.OpenOnline(day,identity,host?null:invite):
+                    guides?new DayRoom(day,identity):ip!=null?new DayRoom(day,identity,ip){Waiting=true}:new DayRoom(day,identity,invite);
             }
             catch(Exception e) { Notify(e.Message); return; }
             oldView=freeView; oldPair=paired;
@@ -87,7 +97,7 @@ namespace Alpenglow
             pending+=delta*Season.Hz;
             try
             {
-                if(room.Host)
+                if(room.Host && !room.Online)
                 {
                     while(pending>=1)
                     {

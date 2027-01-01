@@ -342,6 +342,25 @@ namespace Alpenglow
             }
             return hash;
         }
+        // Online rosters can change before the first confirmed downhill tick.
+        public void SetLobby(int riders)
+        {
+            if(Tick!=0 || riders<1 || riders>7) throw new InvalidOperationException("Invalid lobby update.");
+            SetRiders(riders|8);
+        }
+        void SetRiders(int mask)
+        {
+            for(int i=0;i<3;i++) if(!Here(i) && (mask&(1<<i))!=0)
+            {
+                // Keep earned records when the same named seat reconnects.
+                var old=team[i];
+                team[i]=new DayRider(i) {points=old.points,completed=old.completed,best=old.best,vertical=old.vertical,
+                    wins=old.wins,falls=old.falls,visited=old.visited,finds=old.finds};
+                Start(team[i],0,90);
+            }
+            Active=mask&7;
+            Lobby=(mask&8)!=0;
+        }
         public void Step(DayFrame frame)
         {
             Tick++;
@@ -357,16 +376,7 @@ namespace Alpenglow
                 game.Weather.sun=snow?.26f:.97f;
                 game.Weather.wind=snow?32:10;
             }
-            for(int i=0;i<3;i++) if(!Here(i) && (frame.mask&(1<<i))!=0)
-            {
-                // Keep earned records when the same named seat reconnects.
-                var old=team[i];
-                team[i]=new DayRider(i) {points=old.points,completed=old.completed,best=old.best,vertical=old.vertical,
-                    wins=old.wins,falls=old.falls,visited=old.visited,finds=old.finds};
-                Start(team[i],0,90);
-            }
-            Active=frame.mask&7;
-            Lobby=(frame.mask&8)!=0;
+            SetRiders(frame.mask);
             if(Lobby) { opening=Tick; return; }
             Challenges(frame);
             foreach(var p in team)

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Alpenglow
 {
-    // Private LAN only. A guest sends intent for one seat. The host orders it
+    // LAN guests send intent for one seat. The host orders it
     // once per physics tick and streams that exact timeline to every guest.
     public sealed class DayRoom : IDisposable
     {
@@ -16,11 +16,24 @@ namespace Alpenglow
         const int Size=24, Protocol=0x414C5002;
         public readonly SkiDay day;
         public readonly int seat;
-        public readonly string Code;
-        public bool Host=>server==null;
-        public bool Practice=>Host && listener==null;
+        readonly SkiRelay relay;
+        readonly string code;
+        public string Code=>relay?.Code??code;
+        public bool Online=>relay!=null;
+        public int Checked=>relay?.Checked??0;
+        public string Status=>relay?.Status??(day.Tick>0?$"Replaying the day   ·   {day.Tick/30} s":"Connecting…");
+        public static DayRoom OpenOnline(SkiDay day,int seat,string invitation)=>
+            new(day,seat,new SkiRelay(day,seat,invitation));
+
+        DayRoom(SkiDay day,int seat,SkiRelay relay):this(day,seat)
+        {
+            Waiting=true;
+            this.relay=relay;
+        }
+        public bool Host=>relay?.Host??(server==null);
+        public bool Practice=>!Online && Host && listener==null;
         public bool Waiting;
-        public bool Ready=>day.Here(seat) && (Host || accepted && day.Tick>=joiningAt);
+        public bool Ready=>relay?.Ready??(day.Here(seat) && (Host || accepted && day.Tick>=joiningAt));
         readonly TcpListener listener;
         readonly List<Peer> guests=new();
         readonly Peer server;
@@ -111,7 +124,7 @@ namespace Alpenglow
             ticket=Guid.NewGuid().ToByteArray();
             listener=new TcpListener(ip,0);
             listener.Start(6);
-            Code=listener.LocalEndpoint+"/"+new Guid(ticket).ToString("N");
+            code=listener.LocalEndpoint+"/"+new Guid(ticket).ToString("N");
         }
         public DayRoom(SkiDay day,int seat,string code)
         {
@@ -197,6 +210,7 @@ namespace Alpenglow
         readonly byte[] outgoing=new byte[Size];
         public void Pump(int command)
         {
+            if(Online) { relay.Pump(command,Waiting); return; }
             if(!connecting.IsCompleted)
             {
                 if(Now-server.heard>8) throw new TimeoutException("Host unreachable. Check the network and code.");
@@ -232,6 +246,7 @@ namespace Alpenglow
         }
         public void Dispose()
         {
+            relay?.Dispose();
             listener?.Stop(); server?.Dispose();
             foreach(var p in guests) p.Dispose();
             history.Dispose();

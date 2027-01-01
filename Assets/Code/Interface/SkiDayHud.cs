@@ -34,10 +34,11 @@ namespace Alpenglow
                         (p==me?"You":Day.Here(p.slot)?"Ready":"Open"),Day.Here(p.slot)?"bold teal":"");
                 if(room.Host)
                 {
+                    if(room.Online) Label(panel,"Room   "+room.Code,"bold teal");
                     var copy=Button(panel,"Copy invite",CopyCode);
                     reads.Add(()=>copy.text=Time.unscaledTime<copyUntil?"Copied":"Copy invite");
                     Button(panel,"Start skiing   Enter",()=>room.Waiting=false,"primary large");
-                    Label(panel,"Friends can join later with the same code.","mini");
+                    Label(panel,room.Online?"Wait for everyone before starting.":"Friends can join later with the same code.","mini");
                 }
                 else Label(panel,"Waiting for the host to start.");
                 Button(panel,"Leave   Esc",()=>LeaveDay());
@@ -116,7 +117,7 @@ namespace Alpenglow
                 Live(frame,()=>$"Runs {p.completed}  ·  Wins {p.wins}  ·  Clean {p.Best:0} m  ·  Falls {p.falls+(p.run.finished?0:p.run.Falls)}","mini");
             }
             Live(frame,()=>Day.Tip,"mini mint day-hint");
-            if(room.Host && !room.Practice)
+            if(room.Host && !room.Practice && !room.Online)
             {
                 var button=Button(frame,"Copy invite",CopyCode,"invert");
                 reads.Add(()=>button.text=Time.unscaledTime<copyUntil?"Copied":"Copy invite");
